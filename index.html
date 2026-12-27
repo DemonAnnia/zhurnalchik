@@ -4,18 +4,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Журнальчик: помощник учителя для МЭШ</title>
 <meta name="description" content="Отметки, «Н», ДЗ и четвертные прямо рядом с журналом МЭШ. Бесплатно, неофициально.">
-<link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
-<main>
+<link rel="icon" href="img/icon.png?v=0.43.2">
+<link rel="stylesheet" href="style.css?v=0.43.2">
+<div class="bar">
+  <div>
+    <a class="home" href="#top"><img src="img/icon.png?v=0.43.2" alt="" width="30" height="30">Журнальчик</a>
+    <nav aria-label="Страницы">
+      <a href="instruktsiya.html">Как пользоваться</a>
+      <a href="#obnovlenie">Как обновить</a>
+      <a class="btn" href="#ustanovka">Установить</a>
+    </nav>
+  </div>
+</div>
+<main id="top">
   <header>
     <div>
-      <img src="img/icon.png" alt="" width="64" height="64">
       <h1>Журнальчик</h1>
       <p class="lead">Отметки, «Н», ДЗ и четвертные в одной панели рядом с журналом МЭШ.</p>
       <p class="soft">Для учителей Москвы. Работает на компьютере в Яндекс Браузере и Chrome. Бесплатно, неофициально.</p>
-      <p><a class="btn" href="#ustanovka">Установить за три шага</a> <a class="btn quiet" href="instruktsiya.html">Как пользоваться</a></p>
+      <p class="actions"><a class="btn" href="#ustanovka">Установить за три шага</a> <a class="btn quiet" href="instruktsiya.html">Как пользоваться</a></p>
     </div>
-    <div class="crop"><img class="shot" src="img/urok.png" alt="Список класса: у каждого ученика кнопки 5, 4, 3, 2 и Н"></div>
+    <div class="crop"><img class="shot" src="img/urok.png?v=0.43.2" alt="Список класса: у каждого ученика кнопки 5, 4, 3, 2 и Н"></div>
   </header>
 
   <h2>Что умеет</h2>
@@ -23,17 +32,17 @@
     <div>
       <h3>Урок в одно нажатие</h3>
       <p>Нажми цифру у ученика, и отметка сразу в МЭШ. Можно и голосом: «Иванову 5, Петрова нет».</p>
-      <div class="crop"><img class="shot" src="img/uroki.png" alt="Список уроков дня"></div>
+      <div class="crop"><img class="shot" src="img/uroki.png?v=0.43.2" alt="Список уроков дня"></div>
     </div>
     <div>
       <h3>Ничего не забыть</h3>
       <p>«Дела» покажут, где не задано ДЗ и у кого подходит срок точки.</p>
-      <div class="crop"><img class="shot" src="img/dela.png" alt="Вкладка «Дела»"></div>
+      <div class="crop"><img class="shot" src="img/dela.png?v=0.43.2" alt="Вкладка «Дела»"></div>
     </div>
     <div>
       <h3>Закрыть четверть</h3>
       <p>Видно, кому не хватает отметок. Четвертные ставятся по среднему, но сначала покажут список.</p>
-      <div class="crop"><img class="shot" src="img/chetvert.png" alt="Вкладка «Четверть»"></div>
+      <div class="crop"><img class="shot" src="img/chetvert.png?v=0.43.2" alt="Вкладка «Четверть»"></div>
     </div>
   </div>
   <p class="soft" style="margin-top:12px">На снимках выдуманные ученики.</p>
@@ -70,7 +79,7 @@
   <h2 id="obnovlenie">Как обновить</h2>
   <p>Обычно ничего делать не нужно: Tampermonkey сам находит новую версию в течение суток, и она появляется, когда обновишь страницу МЭШ (F5).</p>
   <p>Нужна сразу? Нажми кнопку, в окне Tampermonkey подтверди обновление и нажми F5 в МЭШ. Настройки останутся.</p>
-  <p><a class="btn" href="zhurnalchik.user.js">Обновить до 0.43.1</a></p>
+  <p><a class="btn" href="zhurnalchik.user.js">Обновить до 0.43.2</a></p>
   <p class="soft">Какая версия стоит у тебя, написано внизу «Настроек» Журнальчика.</p>
 
   <h2 id="dannye">Что с данными</h2>
@@ -89,6 +98,6 @@
   <details><summary>Что-то сломалось</summary><p>«Настройки» → «Помощь» → «Скопировать отчёт об ошибке», и отправь его тому, кто дал тебе эту ссылку. Имён учеников и входа в отчёте нет.</p></details>
   <details><summary>Как удалить</summary><p>Значок Tampermonkey → «Панель управления» → корзина в строке Журнальчика. Всё, что уже стоит в МЭШ, останется.</p></details>
 
-  <footer>Журнальчик 0.43.1.</footer>
+  <footer>Журнальчик 0.43.2.</footer>
 </main>
 </html>
