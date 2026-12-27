@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнальчик: помощник учителя для МЭШ</title>
+<meta name="description" content="Отметки, «Н», ДЗ и четвертные прямо рядом с журналом МЭШ. Бесплатно, неофициально.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --ink: #1b2333; --soft: #5a6478; --blue: #1d4ed8; --line: #dbe2ee; --tint: #f3f6fd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 72px; }
+  header { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding: 48px 0 40px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+  h2 { font-size: 27px; line-height: 1.2; margin: 56px 0 18px; letter-spacing: -0.01em; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--blue); }
+  .soft { color: var(--soft); }
+  .lead { font-size: 20px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: #1a43ba; }
+  .btn.quiet { background: #fff; color: var(--blue); border: 1px solid #b9c7ea; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; }
+  .shot { display: block; width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+  .crop { max-height: 440px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+  .crop .shot { border: 0; border-radius: 0; }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .steps li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(n); width: 44px; height: 44px; border-radius: 50%; background: var(--tint); color: var(--blue); font-weight: 700; font-size: 20px; display: grid; place-items: center; }
+  .steps .btn { margin-top: 6px; }
+  code { background: var(--tint); border-radius: 5px; padding: 2px 6px; font-size: 0.92em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .switch { display: inline-flex; align-items: center; gap: 12px; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
+  .switch i { width: 38px; height: 22px; border-radius: 11px; background: var(--blue); position: relative; flex: none; }
+  .switch i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ul { margin: 10px 0 0; }
+  footer { margin-top: 48px; font-size: 15px; color: var(--soft); }
+  @media (max-width: 760px) {
+    header { grid-template-columns: 1fr; padding-top: 32px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>
+<main>
+  <header>
+    <div>
+      <img src="img/icon.png" alt="" width="64" height="64">
+      <h1>Журнальчик</h1>
+      <p class="lead">Отметки, «Н», ДЗ и четвертные в одной панели рядом с журналом МЭШ.</p>
+      <p class="soft">Для учителей Москвы. Работает на компьютере в Яндекс Браузере и Chrome. Бесплатно, неофициально.</p>
+      <p><a class="btn" href="#ustanovka">Установить за три шага</a></p>
+    </div>
+    <div class="crop"><img class="shot" src="img/urok.png" alt="Список класса: у каждого ученика кнопки 5, 4, 3, 2 и Н"></div>
+  </header>
+
+  <h2>Что умеет</h2>
+  <div class="grid">
+    <div>
+      <h3>Урок в одно нажатие</h3>
+      <p>Нажми цифру у ученика, и отметка сразу в МЭШ. Можно и голосом: «Иванову 5, Петрова нет».</p>
+      <div class="crop"><img class="shot" src="img/uroki.png" alt="Список уроков дня"></div>
+    </div>
+    <div>
+      <h3>Ничего не забыть</h3>
+      <p>«Дела» покажут, где не задано ДЗ и у кого подходит срок точки.</p>
+      <div class="crop"><img class="shot" src="img/dela.png" alt="Вкладка «Дела»"></div>
+    </div>
+    <div>
+      <h3>Закрыть четверть</h3>
+      <p>Видно, кому не хватает отметок. Четвертные ставятся по среднему, но сначала покажут список.</p>
+      <div class="crop"><img class="shot" src="img/chetvert.png" alt="Вкладка «Четверть»"></div>
+    </div>
+  </div>
+  <p class="soft" style="margin-top:12px">На снимках выдуманные ученики.</p>
+
+  <h2 id="ustanovka">Как установить</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Поставь Tampermonkey</h3>
+        <p>Это бесплатное расширение, которое запускает Журнальчик. Открой страницу и нажми «Добавить» или «Установить».</p>
+        <a class="btn quiet" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">Открыть Tampermonkey</a>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Разреши ему запускать программы</h3>
+        <p>Вставь в адресную строку <code>browser://extensions</code> (в Chrome <code>chrome://extensions</code>), найди Tampermonkey, нажми «Подробнее» и включи:</p>
+        <div class="switch"><i aria-hidden="true"></i> Разрешить пользовательские скрипты</div>
+        <p class="soft">Нет такой строки? Включи «Режим разработчика» на странице расширений, это то же самое.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Поставь Журнальчик</h3>
+        <p>Нажми кнопку. Откроется окно Tampermonkey, там нажми «Установить».</p>
+        <a class="btn" href="zhurnalchik.user.js">Установить Журнальчик</a>
+      </div>
+    </li>
+  </ol>
+  <p>Готово. Открой <a href="https://school.mos.ru/" target="_blank" rel="noopener">school.mos.ru</a>, войди как обычно и нажми F5. Справа появится кнопка «Журнальчик». Обновления Tampermonkey проверяет сам.</p>
+  <p><a href="instruktsiya.html">Как пользоваться</a>: вся инструкция на одной странице. Она же внутри программы, знак «?».</p>
+
+  <h2 id="dannye">Что с данными</h2>
+  <ul>
+    <li>Своего сервера у Журнальчика нет. Он обращается только к МЭШ, от имени учителя, который уже вошёл.</li>
+    <li>Логин и пароль не спрашивает и не видит. Вход, как всегда, на странице mos.ru.</li>
+    <li>Настройки, заготовки ДЗ, отложенные отметки и точки хранятся в этом браузере, вместе с именами учеников. Чужой компьютер? Не пользуйся или потом очисти данные сайта.</li>
+    <li>Для голосовых команд браузер может отправлять запись голоса своему сервису распознавания. Не хочешь, пиши команду текстом.</li>
+  </ul>
+
+  <h2>Вопросы</h2>
+  <details><summary>Это официальная программа?</summary><p>Нет. К МЭШ и Департаменту образования она отношения не имеет. Прежде чем пользоваться на работе, уточни в своей школе, можно ли.</p></details>
+  <details><summary>Можно ли ей доверять отметки?</summary><p>После каждой записи она перечитывает журнал и говорит «готово», только если отметка там есть. Но первые дни проверяй сама в журнале МЭШ.</p></details>
+  <details><summary>Кнопка «Журнальчик» не появилась</summary><p>Проверь второй шаг, потом нажми F5 на странице МЭШ. Не помогло: нажми на значок Tampermonkey и посмотри, включён ли Журнальчик.</p></details>
+  <details><summary>Столбцы журнала не помещаются</summary><p>Уменьши страницу: Ctrl и «−». Или потяни левый край панели, чтобы сделать её уже.</p></details>
+  <details><summary>Что-то сломалось</summary><p>«Настройки» → «Помощь» → «Скопировать отчёт об ошибке», и отправь его тому, кто дал тебе эту ссылку. Имён учеников и входа в отчёте нет.</p></details>
+  <details><summary>Как удалить</summary><p>Значок Tampermonkey → «Панель управления» → корзина в строке Журнальчика. Всё, что уже стоит в МЭШ, останется.</p></details>
+
+  <footer>Журнальчик 0.42.3. Начинался с идеи проекта <a href="https://github.com/myratmyradov1997/mesh-pult" rel="noopener">mesh-pult</a> (лицензия MIT).</footer>
+</main>
+</html>

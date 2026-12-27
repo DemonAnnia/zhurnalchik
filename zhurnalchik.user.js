@@ -1,0 +1,15851 @@
+// ==UserScript==
+// @name         Журнальчик для МЭШ
+// @namespace    zhurnalchik
+// @version      0.42.3
+// @description  Отметки, «Н», ДЗ и подсчёт отметок за четверть прямо в журнале МЭШ. Быстро и без лишних окон. Неофициальное расширение.
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAA5WElEQVR4Xu2dCZwU1bX/f/dWVW+zDwwwiDCsCiiCAypKBJeoUaPm6YBLfKKIRo1G/btG8x/m+dSIGqJJXEhQTHwuTEw0f0PyXEHcFXdQkU222WD26e7prqr7/5xbVbPBzHTPdPfMQH0/tgxDd9Xtuufce+6555wLuLi4uLgcmLCB9bUFQ/EihvWT2ezKPIY5c2TzG8vWDrDvcWCSnl8o5DdftQqrh1QJrCgyLQlk1u9d9oEQDLPfVFEkFPf57KdQ38r+FSkfyNT++UgFmz17lbJ6zhwTjJkAdGrnpKKvPOGcMcMUPVwgmDFSGGY2YzwAJvz983u4tEOwkBBmkCm8lgllm6Fiq69mV/n6UhZpeV+x4LNXreKrV88xUjEzpFzjusYW/NUnSIEnRl5Ume/xsRME2HFMmCcypowChJ+pPjCuAUwBY7yb67r0B4QwAWFAmFEIPUymT0gI43sw/rqAucaEf9WWZRkVTltnz35TTbYi9B8FoCmwlBn05cddtCFTBAafzQXOEEI/hatpOVzxwNRD8uFBPkhB9qMQAiIVI4VLIhCMMeo1MDlqyf80cNUPYTTDiIb2MK78r2ni396G6N/Xlw5tlHdtIxuJph8oAC1swVDCzFGXbPF5lMyLwfm1XPUfTq0TJPRG1BSAyQBOj856CKwftN2l5whr4SvkD7JvmaJxpgbkACeM0GemyR7GzqpnNv57QjOZRihJ/GDXt0JUtEJB6Vw56o9ZUHm6yr13c9U31TQiEHrQFIzRqoi7wn6gQBM6TCYEY2qAM8VDA+Bnuhm5Y/OyISut2aBVZhJB3ymAPa2NWLAt18fSfsO55xKaH009aLRMkS4HLraJy9WAQmph6pGnwg1NN+4oHVmdSJOobxTAFv4xl+2ariiBZYoamGI015K3hwZ7d0Xr0opcOQOKN5sb0eAXhhlcsPmJ4R8nSglSL2zk0y9lxphLK3+kKmmvc65N0ZtrdWtR5Aq/SwdsuSAZ4Yo2hWRm7PyKU0mGyEvU2+eV2hmAGrz6BH3s/PKzFY//OQjhE0bEAGPuJpdL9whhMMWjCMaCZjh0waY/D/uHI1Pdf3jfpGwGKCKzZ/UJ+rjLKk5RNP/zEIZPGM200eUKv0tsMKaQzDBhBrg38NyYy8pPIpmSstVDUjMD2Cv3MZdVTVe59hoYsizh5ylTQJf9CGGaTPFyAVFtRqM/3LR8yCc99Q4lXwCLizlKi8wRC2pzOWOlUNQsYZLZ4wq/Sw9hnAuz2WDck8sUXjppQW0uSueaUtbiJO4PxIdgResnM9qp9Yvw44ons8CMBnUZv+Di0iu4YkabdMWTOaZZhB+nLbWi9YvIoonLqonrzXFjmz7jL6uYz73ZTxrNdQZzbX6XBCKEMBRvpqKH6y7Z9OTQP8frHk2eAthb1+MuLRsMxfMZ51q+0JtFX7k6rbDzBD55l+4RFOmQZIQwmeplQo/sZCHvtA3PZOzBIiu0JpY799qP2jW0qV31S1XLGm5GqsnuT5npQ5FC3BZ4GUhkWi+X1EHPn1Z6bfvBjgBKHIxxYYQN7ssdoaP2DrDMG1Ace15BcsZEOfozs+CyXaNU5vmSMZ4OQa7a5AewOQ87agChiJBC7/cweDTAqzGoSV71uFjoJtAcFYhEBUIRQOGAz8Og2UMgDUoJxARTmBB6ozCUyZuWD9ruyGB390jODLDeUiyVqT9XPJkZRqROZ2DJuZcNCT6pV1PYCi8cmsMxZ4wHxxyiYcwwBXnZHMNyOAK+5Oi8S3uCYYHyGhOVtSa2lBt4/5soPt8SRUUNbf0AaT4mlSBBMwIXQjcUT3aGEa77GYA7HBnsjiRIA00/TIy6pCZbU6LfMsUzBGaUNDFpYy+NLuGIQDgKTBurYuFpAcyZ4kFOehK+nkuPqWkUWPVFBH/8dxCfbtLh06xZweh2nI4JE1zjQm+uiJqeQ79/KqfWSrHsOt848aNyMRSUQPco0dOYljZERJtI5ZMq/PVBgXHDFVx5egDnzfLBY38rmmXp4UrfGD2KmJ6jS6Kg508jPP1JgxQNSD851oszjvLi+bfCWLoyiC0VBjL8CVECDiNick/6UDXSdAqAFY4sdvV9Eq0AJGNOVOd5nCvCgFyNJ0UB6KHSqHLyVA2/uSITQ7Kt25DQOyaRa/P3HR09bzLYX0AOUBef6MOpR3pw/eP1eOPzqFSOBMwEJuMqbbGeJxXAkkVqRqcrjgQPitaUM+aK6iyu65sZ13IhopSymOD7WCNKXZPAWTO9+O0VGXIq1Q1AUdyRvr8jZ2YDUBVrzXbD0ga8/EEzstJ6rQSkANw0orsV5I359gnW0J0ZlNiRmVIbSeWajWmM8xzL85NoJWsV/uMP1/DwzyzhJ28PPdCEa5pLwqE+or6iPqPF8O+uysDxh2moCwo5sPUCLkwdnCuDDFFzpLyOLZOd0bvbdaCwbK10cjFuHqV4sihlncIeevF99obmElrwjs1X8NDPMuFRLeF3I4sGHtRn1Hfknn7oqkzprSPXdW/sBQGhc08mA6JH0xNxZDIlCjCmptBez/NxdMPEunotyI5UOMOSKzIwNJu7wj/AcZSA+vI3CzNk30q56em42SJ0lgy2yuS+SegMUGqXNQHHaGFE6Tsk9Ppk39M0ee4sL6ZP0KzFbkLv4NIXUB9SXx51iIbzZnlR3ySg9FABSOZI9sDFaPouLTKZfAWwtp9nFwsVQuQLIYs9JJSoDuTncFx1RkDOBD18Ri79EOmqEZB9OySbyZ38niJlT2BIaznNzkMjEj5+7qwm5WU+xxuaKGjR1BgSOG26FwVDFfmw3NF//4H6kvqU+pb6mPqa+rxnyGppaeOGde/mj2cfgMpUAZAx1/uglAHFAtXfeYU3O4vJZP7Yg5IsOh/TLS8Pw8yJWos/OeHa69Kn0B4B7dvOmuTBM2+Gexq8yKj8IgOyPEalBqC5qy8VgwIUcxRNZlYBKymgXa5tPeMWhaM7azwy54XT5eMxVGjbUJY9bLd1QFeIGMCwHIbjJmpWpKcr/fsd5AKlvj12oibjtmiTkzYyuxS4jtjixhg8kbrunardKAClmJWYKAXGnfaQ14iIbESCWbrgGuUnt723EArjesQMrXkqgw8/jjMSfqrjGasC0PsV0hsfmKJCGFQwmG7BqIQkohGBgqEqBmdZku9EfbrsR9jCOyiLY2SegsraKDQvedOT9x07UwC7KSXmyKPvLeSqZ4HeGDnZNMVwUyj0GS7siIdWTBi0mg9VgG16UbOvEPPwT+FCXNHA/YOAtFHg2RPAFK1FiUwDGJxlG4WWXrjsZzhdSn9SWAuFVHcdyNB79qUATjvEyGMX/5oryo2RqKKFwxEEfAo0Te1+o0KqbOxqS+80DQPBxhD0mj1IC2yBWvsNeP4s8MAwcESgC2CYE+tDewGuAuyXkDuUDJe8LEUOesnu5g4KYB9BtGoOH6l//LSiBuY11tdiwtg8/ZTZ0/iEMXksO8sPTeXdiHece3kCCIUj2Flehw8+2YY3392EcF0ZvNGVEMNPgppTAMMIIdsOb07mlOjStzh9OyiT4oJoVzi5KtBeAej8rZISc+Sx/kcVLWNeU2NtdP68GeqCC49RszN80A1TNirhEiiTWRhmTB2Js089DGu/2IGSJa9i+/bd8O96A6bvTIDnQuGxzyouAxuaBVLR260KUFSkoKTEGDHzvnNULXBFfV2tfvlFR6nXL5zNGpsiqK0PWdqYpLh60vygsE7KmT5lBJYUn4Vrf/UiKsp3Qyt/B8g63TX8XRJOqzOxtNSkMiaKwhY1NoXEyT8Yz66ZP4vVNzTDME0oCgfnDJyO+EjCi65N96AXKdu40YNxx3UnQvH4YDTugtmwRXqJXFwSia0AsqKWGL19c6Ew2RRNNXHRuYV0+BZMYUqhTyWqqqCuIYSZhQU4/ugxaGoKA43brD0CSSomR5cDAUsBCsukf9FU+Im6qbHxBYONCWPyEA5HofTVjpOwZoSZ0wvAVQ1mU5l9sJqLS+KwFCA9Xw6pKuf5Ud3E6JGD4PepMPvQ3SI3v6IGCkbkIC3ghaE3A0aXu9ouLnFjKcCQ9VIBBIRGx9HQyJts91MsUKNU2gtndox4EiJMXQ5sLAWovFoa+SZQo6gK9tQ0iUiUTiFNre3fDtrsUhj21AQRieh0hCCdk3Ng95ZLwrEXwavkhYUp1mncwIZNVUpdfUgKYF9ZQTQTqQrH+g0VCAbDUPw5YK4CuCQYSwFWL7LSD1S8oXIjWLmnib22ZoPISPPKza9UY5pChlzsrm7C629vlEnv8A9t4wbtw5nJZb/CngGYoMMFvl99S7kAnvEF0tmyZ983Pl+/C7nZfui6mbKZgISf9gQCfg1/ePIdbNxSCV9aBljmOLhrAJdE0zGqnplBUawgUl7faKi33fOy8dk6UoKATEaRQWt0ZquZ+Jc8IhlAwO+RC98HH1uFF1Z+iXSfAMuZAiWQBxg9PgvNxWWftIZClJSYQDHf/umtuw46+t4LfF7fyl2VQf81t7+gL7jwKOWMkyaxjDQfVI0nZWOMTK1I1MAXX+/EY395H+99/D3SvAZY9kSoQwohaiMAc3eCXRJLh2jQEhkOsbN07qoRM+46zetLeypiqgVLlr6N51781Bg/Ok/kyNmg63Qs0YNK0KFwFDvK6vDd5gqEQ2GkBzxgOUdAGTbTzhJL7BdPBM6s5dAfXMfxMNDbnwj2zgeQqY9Fyo6PfvVW3ozFMwMe44Y0v3Zpdb2e9/bachhyUdyFNAoBI0oV6eKTWMrwItPH6w8gPW80eO7h4BkFtt2f+oV4Z5imKU3Afe2VkEDR85ExU321g94NA739iaaTjLBSg6JDq0pvKQdwa37hA/d7AvqZmqZMhDCzmAAl5raXcEG7VaYpFM3D0o+8gFF6l5DHIMTmsuEKBPeBBfJlEozMKTYpOpQ+LotmJPq7xwUJDrWDBNuRbcMw0ByR9Y/g8WhQFEXGMRHW+yl3uX8kLw/09ieLznOCS0upuApDUSkvK527G8DyWBpRLAR/5sq6sxmj41DjyAmmbTfSIdrtNXVKEUtGTd0eQcLjCPI3Gzbirbc/xEcff4ZtO3aismq3VIC8vMEYOeIgzJg+FbNnHY1DJoxtUYS+VoKB3v5k0k1SPBMohaUIsxcps2nLYMhkAcqS70jlJEYhFcvnb83wqAEGTodyxaEAso68Uw3CPu6lH+AIz7ffbcLDjzyBl1e+hpraOin0mmaN+sS27bvwwYdrseJv/w+DcrJxxo9OxrVXXYoJ48e0E8BUM9Dbn2xiKItCMIHV0Fd32RqrNLp20aMmVCeb2TFfYkAaSrFZS6mCTBwS8L+9tBI3//K/UbW7GhnpacjJzpJNIJvfWUgqilcue6JRHY1NTVj+9Ar872urcP89v8LZZ54i1wa0bkglA739qSC1PTKAoJGThP/xPz2Ny6+6GcFgCLk5WdIFTIJFL3oPKQClSzQ2BhGNRjFsaB5GjRyBwbk5qKiswuVX/R8sfeJ/pPA764JUMNDbnypcBdgHjtnw8r9ewy+L70Ug4Jfmjq4bey3FyeMTCjXjyGmH4+/PL8Pbr/8dq199AS+uWIYfnjhbzgq//L/3ymvRWiAVSjDQ259KXAXoAAkPLcY3bd6KG25ZBE3zdCq4JNDBUBiHTz4ULzz7Rxw9Y5pUloDfjyOmTMazy3+POT+YKc2im26/C5u3fC+vnUwlGOjtTzWuAuwDEtIlv/sTKiqq4PN5uhRYChm/4bqFcm1Agu6sC+hnzaPhphuuRGZmBnbtKpeL6FRslg309qcSVwHaICj/mXM5+pPJkpGRLs2ezpQkquvIyspA4bQpVvi2SmnUljuXfqbfTZk8CTk52fD7ffjHy69g46at8h4dd2ETwUBvf1/gKkAbDCo5B+DVN9agpqYWqtq1k8yqaU+BgZ3vVFNFDUs5VOyprsWbb70r70GL6EQz0NvfF7gK0AbHTfnBh590uwnnCHVdXT0+/PhTOerreqsJRD/T7z77Yh0qK6vkIpq8ybSBRjj7B4lkoLe/L3AVwMZyZ1I5PhO7yiuhqXTQTffhF1TU94HfPo7qmlop5I4JRD+T6/Tu+x5qMaM0VcP323fKe1i73t1fP1YGevv7ClcBOhBpjqCqao8cobsTUDJ9yLbf8N1mnDN3Af7fylexs6wc5eWVeOW11Tj3goX4aO3nSEsLtGxK0bXpHslioLc/1cS4E+zSGaQE5Pr8+pvvcNmVNyIrK1OO7vX1DdANQwq/45rsjwz09vcWdwboAEV1DhqUA8M0YnZZOjOBz+eTZg/tCns8HqQFLOEnLPPKkNemeySLgd7+VOMqgI1jk5PpM3zYUOhRaxEbK05YhBMS3dE7JBfJUR3D84e2mFfxXL87Bnr7+wpXAdpgJfsAxx4zvVv7vzPaBsh1hP6Nrk0490okA739fYGrAG2gOkjESSfMQnZ2lnRlJgraUKNrnjRnlrykc69EMtDb3xe4CtAGcmmSKTNubAHOO+d01Nc3drsZFgu0CUaLYromXdtaFCf+0Q/09vcFie+F/QAyVa6/diEOHpGPcDjcq4wuCnsIhcMYMSIf1/98YY9Nq3gY6O1PJa4CdMCJ0zl4xHAsub9Exvu0TSmMB7qWzBswTDx0fwkOPni4FM5kpkgO9PanGlcB9oETt3/qybNxT8ltCIVCiEQi0pSJxTFkBcOpiESicgb59V2345STZ9sVI5L/yAd6+1NJ8ntjgOKM3lcu+CmWL/2tDGmmcAerJIoiX/QeJ/SBfnZ+TzNGdU2N/Myflz2MBfMvsHeCU/e4B3r7U4W7E9wFJNAkzD8+44eYPOkQ/Pb3f8RLL//vPpPiydShlEgK76HUyUv/cx6uu3oBxo4e1ZKemGoGevtTgasA3eCYE2NGj8TDD96Fq6+8BGve/hAf2mVRqqp2yzTJIf20LMpAb3+ycRUgBiwhsiI3D50wTr4WXnahHPXJzqd/8dqFsRzaFqLqawZ6+5OJqwAxQsnvRNvSgmRi+P1WXSCiP5dGHOjtTxauAkjJbfnfPmh/Mnjb0oj7Ki7rlEZsqxStULpksrqyPe3b1nrfeNsf7/MZaBy4CuAko5BExlKUq+37bboLZtvX/kFP9xTiIdb7dtn+BDyfgcCBpwDUsVLo7aGYbPtgGGZ9ExCJAk4SPBW59WjgWWmA3wdZvrp1WI8pZdLZlKL6oQQtlJ1FabI2wxzhpxmgonK3VO6h9n2drLEuSdHz6S/EowDMshUWdTKJlzKgWEQbG7jHF7DtinhT/pJsHzidS62rbYAor4aorIYINluCTyfRO/nt5LKn2CCq9BDwgQ3JARuWC5adYQl/F3WvHUH7aO1n+GXxfdiydZvs7zGjR+HuRbdiRuERSSmV6JRfpBzlOxYtxpYt26QCkCv27pLbMP1Iq3pFpyN/ip5PfyIGBSjmKJrMrHMDpIB2KdVpUxcFoztrIM/IkBXU4xFqqpBrWmcLJNpYlk1hELvrYG7ZBVFVYwk9bU7R7iydR4zWBW2L8WsKiIYmqTDYvFMqAi8YDjY4a59K4IzAaz/9Ev9x/kI0NgXh9/nk5T5e+7lMnVyyuBhzz/1xS6ZYd6ZUdzgh2JQU//xf/4Ebby1BKBSWCTrEh2s/x7nnL5TV6qZNPWzfZliKnk9/oxsFKOagU2NKgXGnPeQ1IiIbkWCWLrjGmNJOEYRQGNcjZmjNUxk8/1iFKVp81aG5Kk+BZIoPTFEhDMqbjVeBOsG+jLlpB8xvtwEU92+bOPIe9O+dLYRJf0lBqAo0FcMt2wOjsgb8kFHgYw9q10RndCUluOveJWhoaEROTmtYNdUZos2yq667XRbduvbqy2SDe7MuoAR7xd6RfviRZSi5ewm8Xo+8l0kl5gFkZ2WgpqYOd/36Ifz12aUtyTMtipei59Mf6UwB7GG7xBx59L2FXPUs0BsjJ5umGG4KhT7DxV6ntpgwOGCEKsA2v6TZV4h5+KdQXjpTg/sHAWmjwLMnIG4l6gwGmN98bwm/RwU01ZplYq3K0FY57M+aX20Gojr4oaPa3ZWEqnL3Hny1/lsEAgGrnqg9VNC+gUphFAE/7ixZjLLyStxdcmtL2IITWhELTsYZuWLJ9Llz0X14ZOlTyMxMl7Nu27pD1AbKW/5q3TfYs6cGeYNz23uJUvh8+hv7UgBHaMXIYxf/mivKjZGoooXDEQR8ijy/t1vrRPZ47Pa/PH3SMBBsDEGv2YO0wBaotd+A58+yTosRPayiYJtSoqIa5nfbAa8Wn+DvC0eavZq8JsvNlGZRW2WiCtJcxvvv/QzolE1SEkqe/8PSp/DNtxvxf++4EVOnTJJ3I8F14ousQ0NsY8xWwlZzx4pH+vSzr1ByzxJZcIuu2VVGGrWn3YiU6ufTreCkng4KIBiKFzGsmsNH6h8/raiBeY31tZgwNk8/ZfY0PmFMHsvO8kNTeTfiHec3FUAoHMHO8jp88Mk2vPnuJoTryuCNroQYfhLUnAIAoR4/HbGjssef7Q6xvcJSABsSwMGDcnHY5EPwxqp39plZ5ghpdlYm3lzzLj4+7wtcfcV/4qorLkFWZka7Wzr+fMtcscouErV19Xjk8afw2B//jIamJnmtzqrNkaI0NDbhuJkzZFJ+x/2LVD6f/kZ7BSDhLykxRx7rf1TRMuY1NdZG58+boS648Bg1O8MnjzI1yG0Yq+kQK9IryTBj6kicfephWPvFDpQseRXbt++Gf9cbMH1nAjw3/vuSsBgmzPpGa7GbyHbTtShEoqEJnCo/kB3exp6/87ZfyHghCocmm3xfOcAksJkZGTJZ/t4Hfo+/vfRvnH7qCfJ0GQq+8/u8LQJPQhsKN0sz5p//eg0rX3kTGzZsQnp6GjIz0rsQfi7bQMV777z1Onm9dmuOFD6f/kirAhQVKSgpMUbMvO8cVQtcUV9Xq19+0VHq9Qtns8amCGrrQ1ZntN8YTRgkT0Hb1Jk+ZQSWFJ+Fa3/1IirKd0MrfwfIOj3xnqEk4MTdHDn1cDzx+G+w8OqbQOajz+fdp5CSEnCFIzsrC99v244HHnocf3zyWeQPy0P+sKEYcVC+bOWOnWUoK6+Q64a6+gakBfxydiFh7izBnkb+cLgZPq8Hf3r0AVmynWKakrUHMRBpVYDSUnlGsFK2dVFjU0ic/IPx7Jr5s1h9Q7M8uyvZx/tYM7s9vdeHMG70YNxx3Ym4YdE/YDTugsm3AMqR8T1jspsVDp6RBrMx3Lr4TQTUYNMAT0+zvERtXLcUd0OCfcpJx+OZ5X/A/IU3yPyAzqpNWzFEhqwlRC5TKqi1fccubNm6vSUxnxJsKMyCSi7S6TPk/emqwC69t76hEYNzc/Hk0t9I88c5MqnVXuub59OfsDM0yN0JMXr75kJhsimaauKicwup1jdMKhkep0nfW6jz6hpCmFlYgOOPHoOmpjDQuM3aI5DEvsCWajWSjl2N2SEVO1QKfeTQfb7f8s4YUvD+vmIZDps8EXuqa+RA0tnzJEUg4SdkYa20gBzl6UU/0+8Iek9nZRvp2nQPqkQ95bBJ0ve/T+FvQ188n/6CpQCFZXIHyFT4ibqpsfEFg40JY/IQDkelj7lPEFZHzpxeAK5qMJvKIPRwfE2xZV5uXo0bYYU6SI3ohTI4n22Oymu2LID3cU3HRXnYpEOkIF50/k+k+RKJRqU7tCsnsePm7HgeWafQQeOKIq9N9/jp+T+R95w0cYK1V2CfZtmOPn4+/QFLutPz5ZCqcp4f1U2MHjkIfp8qXXZ9BXkRo1EDBSNykBbwwtCbAaO5Z82h9eqho8Anj7Fmkahd76clEK4bpAPGlhb6LCW2HzbG2gPo5hE5h+PRyZKPPXwfHvvdfRiUmyvTK+mzJJi92Qmmz0rhNiGvSR6opb9fjEcf/rX0DMnD8robxPrw+fQ11hpgyHrHy6zRyEOd1ptOSRTUKJVCFCiEgS5Kh2j3BOskC7lzy7LSYW7ZCVFVC0R0KwTCCY5rFxXq7BALyIA53QQ0BWxoLviYg+xQiNhCNpygOHq25593Fo47ZrrctX12xUsyvTIjPQBVpXqhdNhG69GrnUF9Y8X3W2cS0IhP7tMrF16MX1y9QC6cnYK8MS14+/j59CWWAlRezejwaxOoUVQFe2qaRCRqyvOv+gw5OjLsqQkiEtHBmRdQvD1vjh3ARjE8yuAsiD31coNM7Km1guEoPIJezmkvNGraIRAs4AUblAU2bJDc+JLYsTOx4mxukUlDJVfo/ODzi87B0ieexmtvvC0P0aCFLnmLnOR6OQi1CUt2Fssk9OTdoZItQ4fk4cenn4wrFlyMI6ceJpuz12I3Fvr4+fQVthdoldWnplincQMbNlUpdfUhZGX65LE7vTGZewp1tqpwrN9QgWAwDMU/DKw3CkDYI51cvA7KlC85ulNaY1MYgur2h+0YJPLBez1gaT4ZFh1vOHRnOOcO0PcrnHY4Hv/dffL0yH+9sgrvvv8RPv18nTyeiU6eceJ8pFDbpkx6ejpyc7Ix9YjDZJ3RH50yR0aZEs6o3+PTZ/rB80k1lgKsXmQAJYCKN1TdCFbuafa/tmaDmD93BttdE5Q7v6mEzAAKudhd3YTX394In4eh0T9UBstZ9GJmah9bYAm2zwNGr66+ZLsEkV7c3y6V7mxI0XchAb7mykvki+z49V9vkLFEu3dXoykYlO8hv//gwbk4bNKhmDRxvFQCBytfOUH+/X7wfFKJPQMwgeJi/n3JLeWjjlv8jC+QfvmyZ9/Xpx12kHr4xHzU1IbsdUHym2Zt1DAE/BoeePRNbNxSiZzsDDRljrPXADFEcMdCRyHubMHvvK+XQr8vHPucvrNcrCqKFOxZxx4lX93po9xE47xlPZBQ+sHzSQUdh3ZmBkWxgkh5faOh3nbPy8Zn63YhNzsAVbEWouQZsjossS/Hrx3we+TC98HHVuGFlV8i3SfAcqZACeQBRuKqNe9Fy0LYzhZz/kwBpPDWEautp06SnU9RnLTLSy/6mX7nnENA76XPOMnuSacPn08yaR1OS0pMoJhv//TWXQcdfe8FPq9v5a7KoP+a21/QF1x4lHLGSZNYRpoPqtb5Rk5voDijSNTAF1/vxGN/eR/vffw90rwGWPZEqEMKIWojAHNMoP2XtpXmXJJPB3uiRIZD7Cydu2rEjLtO8/rSnoqYasGSpW/juRc/NcaPzhM5cjboek0gZDpYfITCUewoq8N3mysQDoWRHvCA5RwBZdhMO0ssvuu5uMTC3oIqUx+LlB0f/eqtvBmLZwY8xg1pfu3S6no97+215XbgVRfSSHEt0Ya4Iy9pLUqmj9cfQHreaPDcw8EzCmy7v/ODqF1cekMnI3WpQdGhVaW3lAO4Nb/wgfs9Af1MTVMmQphZTIAOxG2vBYJ2q0xTKJqHpR95AaP0LiHdE7EtnbkCwX1ggXwrCYbR7ia5JK0Nn263XF1cekDnpkppKZVJYCgq5WWlc6mux/JYrl8sBH/myrqzGVOzhEmxN7HJv5PsIWi319RlpGUyPC8uLm3pxlZnAqWwFGH2ImU2bRkMmSxo13gvKicxCqlYPn9rhkcNMHDaVY1DAWTkgRNa0KZuj4tLEolxscoEVkNf3WVDBEmt0C561IRKNrtjusQ4A7SLw3FxSQ2p3eJ1celnuArgckDjKoDLAU2MawCXZCEX/jZ9Gn5+gOIqQB9B4c2Uv9s28YjyrwmrqJZLKnAVIMXIEZ+Sfew0xVA0LJXBr3mhcKs4r1WIwFWCVOAqQAoh4ZdmDgP++fVqrPjiFXy26xs0RUIYmT0M4waNxGUzfoJjRh0hd77td7skEVcBUoRTOToYDeOml+/HUx//Q470PtWq/lbVWI13tn6Kv331Gq6aeT4WnXIVOLi1uxLrXopL3LgKkAJkLVAIRAwd85+/E3/78hXkpQ9qMXfIJPIoKtI8fmkO3f3642hsbsKSs26VStIfChTsr7iGZpKxkogsm/62lb/B3796DUMzBsMwDflylIMSjXS7nv+wjMH4w3vP4YWvXpOfM3paDcOlW1wFSDIk5LS4feS95/Dou89jcFoOol1ktllzhYBH0fD4eyvk58kUckkO7pNNIiS8Klfwr2/W4PaVDyHTR6e2dJ/bQO8hr9BX5d9ha81OK4G+pSykSyJxFSBJkMDSyL+uYhOufOG/pNuT/P5tN746w0qiYNANHWUNe5LUQhfCVYAkQPY82e67m2pxyXO/RG2oHl5Fi7/UJGPwqft/HnRf4ipAgrGqWwg061Es/Gsx1lV8h3RvAEYcJgyZPLQgzvFnYtygg2ULXVdocnAVIIF09Pj88+u3kOPPavHuxAqZS43NQZx2yCxk+zOl8riu0OTgKkACcTw+j5LH573nMSgtO27hJ0FvjkYwNGMQfn7cBc4Jpi5JwlWABOF4fFZ+8xZui8Pj0xYnhy5sRHD/mTdh/OBREG5cUFI54BSAzIm2G1DyqKE47PN94Xh8viz/Lm6PT1vIa1QTqsftJ1yO8484zY4YPeC6KKUcME/XKb2oMC4FTVZgA5P2Nv1Obj91Vh+0C9p6fC5dcSfqQg098vjQfsGeYB0umHo67jjpCmsDTJ4BEDt9VTusr+6bCA6IWCAnEI1YvfkjvLHxQ2yu3glTGBiemYezJp2IH4w+UkZpxhOK7Hh8aGdXenzKv+vholdBXbgRxxVMxe/O+aWMDSI3aryeH6u6uZAV31MF6ehAXqDv9wrgCP/Ougr8/MV78MamDxGKhOWISxJDB8796YO/4YyJs7H4jBswPHNITErgeHxoNrn5Xw9Kj8/gHix6SdApJ+Dg7GF4ct5/I8ObBoNO6YmxGrVTeSwYjqKqJojGYAR0zFVPZrN4IcGn0vlUxjIvJ4CATxtwi/b9WgGkEDCgomE3zv3Ljfhk53oM8mchTfO1JKY4YQYrPv83vq7chBU/fRBjBx3c7nCKfeEsesnj84d3nuuxx0c3dWhcxbKiuzAqe3iLJylWaNQv292InZUNsmwl45ZplxoEIrohlY6U76AhGcgfnJ6aWyeI/XoN4GRf3fTyg1i7Yx2GpOXIBS9tMjmLX/qZ7Pi8tBx8XbkZ5//PzdhVXynXBp3F37R6fNbYHp+0mGJ82uJ4fEJ6szR7yPyhtjhZYbFSUd2EbWV18u1UW9VKs2xz7FmSf6b7yXPcANkOas9AYr9VALmIZByvbnwPf1/3OgYHsmU8fmdETR3Zvkysq9iIC/7nFhnGQJ/vqATtPT4ldoyPtYiOh3Yen6k/alGqWHDW6qGwju3l9S3plT1YwycE5740aFB7qF1EX7UnHvZbBXB4c+OHiOgRsBjciWSOkBJ8sP1LXPzsbahvbrKVwBLuzj0+3Ud4tqXV43NGG49P/F1RVdskz1WI4aulBGoHtYfaNVCIZw1A55cAWNSJgVnKgGIRbWzgHl/AruYc36gYeyHd7nGOH9pZVwlVUekA0u4/RKewmzpyA1lysTz/+Tvw9AW/hl/ztcwEzQn0+Py+hx4f+0BHNDRFoHDWb0ZaGieoPdSuGE+Q7XNiUIBijqLJzDo3QMp+l1KdNnVRMLqzBvKMDFlBPZ4FGVVMMK25M0YvSHfIy8SphxSGTGEM/1y/GleULsKT8+6SMwGZLbetvD9hHh8rSC52j09bTMNEVO/huclJhtpFs2Wsnqy+pBsFKOagU2NKgXGnPeQ1IiIbkWCWLrjGmNJOrIRQGNcjZmjNUxk8/1iFKVp81aG5Kk+BZIoPjEZswz6uNC4FasU6IV3ByOx8OarH6xlxlGDFF/+G3+PFH88rwSPvWlldPY3xMWyPz5+K/qtHHp+2OEcp9UechfhAoDMFsIftEnPk0fcWctWzQG+MnGyaYrgpFPoM39ukMGFwwAhVgG1+SbOvEPPwTzY6nanB/YOAtFHg2RMQtxLtgxPHHo3frnk6/lh8aQ4ZyA1k47nP/oXqYD0+2v6VTFyPJaurnbDa82Aw2ow/FZVgVsE0eW25F9FDaJfY71XRHKEd4/6x4KTZlhLefF5VKsFAYF8K4LRcjDx28a+5otwYiSpaOBxBwKfI83u7/W52THysyE0lw0CwMQS9Zg/SAlug1n4Dnj/LOi1G0GwQHzT60zQ8e+x0nDlxNv725atWPi4dvhEH5PVJ8wTw72/fRkDzWeuJON0b1JY9TbW484c/k6EOjhu1pzgWYnaGH9X1YSixjzNJh545tYtIoCWbNDoogGAoXsSwag4fqX/8tKIG5jXW12LC2Dz9lNnT+IQxeSw7yy93/7o2q7tVkfYIIBSOYGd5HT74ZBvefHcTwnVl8EZXQgw/CWpOAYBQjx4C2e6/+fHNWF+5CZurdyDdE5ACGA+kBJneNNm58Qp/i8dn2hm4syXGJ36PT7sZxR6iBmf7sbuuCQ2NUahq3y6GqU26LpCZ7pXtIuKUgj6hvQKQ8JeUmCOP9T+qaBnzmhpro/PnzVAXXHiMmp3hky4ugwJN4hwBu8WOJ5kxdSTOPvUwrP1iB0qWvIrt23fDv+sNmL4zAZ4b931pGibhzc/MwzMX3odzll+HqqZq+FV/3KVGehIxSiM/xfiQydNTj09XkBk0dkQuNnxfjaZQRJ7emfJzRqxKjzL8Is3vwdgR2XEH8fUlrQpQVKSgpMQYMfO+c1QtcEV9Xa1++UVHqdcvnM0amyKorQ9ZQU/WfwmHdCpomzrTp4zAkuKzcO2vXkRF+W5o5e8AWaf3aEiRdXVMA5OHjsMzFy7GuX++Hg2RoMy1pd3gZNE2xueJeXe1pEVS5Gki8WoKDi3IxY6KBtTUh+UgRTNVqqBBRlE4huamYcTQDGhqz9c1fUGrApSWyjOClbKtixqbQuLkH4xn18yfxeobmuUuJ33JZGJNl5ZqkbKNGz0Yd1x3Im5Y9A8Yjbtg8i2AcmSPmkAjMS06Zxx8mPTrz336/yCiR6HJRPXEK4GV02vF+CTC49MdJHSjD8rG8Dxd+uBlMFy8vt8eQJ41GQyX5oHPE4NHvR9it9pyd47evrnQ4MoUTTVw0bmFFDRvb/0nV/g7oqoK6hpCmFlYgOOPHoPXV30B8G2AmGq/Nd79BUhbnJTg+DHTsXze3bjomVulkKpcTagStI3xWXbefyXE4xMrXo8qXy6xY0l2YZmct0yFn6ibGhtfMNiYMCYP4XC0Jc4k5Qhrap05vQBc1WA2lUHo4V41w1ECSjYnvz6FQlPZwUS67HoT45MIyPpJ9WsgYylAer40GlXO82n6HD1yEPw+GhlTZ0t2hEzlaNRAwYgcpAW8MPRmwGju9bMmJaA1wX8cfrKMwgxFmuX3TERSR6JifHpDsqM/93X9gYylAEPWS0kXEBq5+WjkTYRA9BZqlAy1lRXVqIHxuS87g0ZpUoKLC3+MB868CY2RoLRn490tbkuyPT4uycFSgMqr5erTBGoUVcGemiYRiZq9EoheQ4FVCsOemiAiER2cKYDi7fVlHaQSCBM/mzkXJadcg9pwfY9NofYen/+WHh9ahvaHQcSla+zV7Sr5LmGKdRo3sGFTlVJXH5IC2FdWEM1E5Ndev6ECwWAYij8HLIEKQDgu0ptnXypfVJHBObooVtp6fJbJGJ98K6srwe5Ol+RgKcDqRZZtoeINlRvByj1N7LU1G0RGmlf6lVONaQoZcrG7ugmvv70RPg8D/ENlsJxFYnYi6CoUNk2u0LtOvRZXH3s+qoN1Mcfo7J3VZcX4xJvV5dJ32DMAEygu5t+vvqVcAM/4Auls2bPvG5+v34XcbD90mWSdmkaS8NMOZ8Cv4Q9PvoONWyrhS8sAyxyXsDVAW6Tlb7t7H/zxzZg//RzsCdZCU7rf0KFFLwXJyTo+cWZ1ufQPOjr4mRkUxQoi5fWNhnrbPS8bn60jJQhAJXPIzooiIU30y4mxCfg9cuH74GOr8MLKL5HuE2A5U6AE8oAuUhp7Q8sCWAC/P+cOFB1+KiobamTg277seJkHq6gob9yDC6f1LqvLpW9p3TUpKTGBYr7901t3HXT0vRf4vL6VuyqD/mtuf0FfcOFRyhknTWIZaT6ompV4nWjI1IpEDXzx9U489pf38d7H3yPNa4BlT4Q6pBCiNgKw5JUKJ0G31h0q/li0SP792c9WItOXBi/lKdjfmVymYT2CYKQe/1l4llQYoid1fFz6ng7bhiUyHGJn6dxVI2bcdZrXl/ZUxFQLlix9G8+9+KkxfnSeyJGzQdc7w0Kmg8VHKBzFjrI6fLe5AuFQWNaaYTlHQBk2084Si+96PcEyhYRMgfzzBfdg+sGT8dj7K7CtpgzNRgQUakanOh6cnY8bjr8Ylx91rryNPNA0CYOCS/LZW1Bl6mORsuOjX72VN2PxzIDHuCHNr11aXa/nvb22XNae6TLHUAgY0YYeRG5aPn+vP4D0vNHguYeDZxTYdr8p172pWI/LU1zsjbFfzPopLj7yx3j1u/es3GLOMWbQwfjB6EJk+dJbzDZX+BNPKvqa6GSkLjUoOrSq9JZyALfmFz5wvyegn6lpykQIM4sJaGAy4bcVQZJjmkLRPCz9yAsYpXcJWaQvNnuJKxDcBxbIt5JgyO9vUiKM5WuhSaem0bplsgdbR6ApWpQS5OcdcdpePUz/Fq/L1KV7nL6tbaQNWbsOQxLp3FQpLTVAATlFpbysdO5uAMtjaUexEPyZK+vOZkzNEmY0ZvmXZ6DI0dcAKGuLklbsp0EeKKpBWdNouWTjrBnbY0jArVqbTnSltVyWIcApDhA8UHD6trqBjpaNu55B3HRjqzOBUliKMHuRMpu2DIZMFqAs+Y5UTmIUUrF8/tYMjxpg4GZ8SfEyscKpBmGXM7OhcV9TgLJqa7si2TNAW0gpFZqNXFKC07e7qg3Z58le+sW4WGUCq6Gv7vIRCJJaoV30qAmVRmpnmyg2C6irVCYK2feoDN/u0LGr2sTwXNq8St1M4JIanD7dvtvAhh267PMkpGu0I+GB/nVZBjlSyGeZMPW1guKAPfUC762PSpMoiclcLn0E9Sn17Yff6NjTIGSfxz0DyA/IEJ4IyWJ3XyXhCuCtaiY7JWjNZR0Wyr2A7EHdBD74lsocuqP//ggtq6hv3/s6Ir1APVvrMfJJ0+MJ2rLYJQlXgKE5B1PdkSbLpolbfzuFiqBl+Bhe+TSCbZVGSw0al/0DGv1JYqhvX/ssgnQ/HRTek+/W4nhssmUxVQpgjfZrl7IoA6uUbswEo6lAebWJx/9FCfqJVC+XvkaKLQMe/WcQ5bWmXAD3GJI9hnKSResanVsiiZ0BioW8nmBii9wGkCkGiYOmxcwAQ+maMD7dROma7lpgf4BGf+rLTzZGUbqmGZl+BqOHxgPJHJdRw3wjPZuiItGlKiVUAWbDvp4pvk1Wx5BdGNEFbni8ARW1prQb3QXxwIX6jvqQ+vL6xxugm7YJ30MFaME0pAJszlnbpYwnVAFWt4z47D0z0iAYS7wdRK4yv4dhw04Dv3i0HrpB4dOpCZNwSSxyoUtnCugCv3isHht3GbJvexN6zxhTzUi9ALQPpEmeX9jlSiKhCoASS28Vxj4RplHFuEaWem91eS/owWWnM6xZF8W1jzagpoHCEiwlSPzdXBIN9RH1lRXeYuLnjzZgzVdRZKWzXsYACcE4ReAYVQozPpHttmWyMxKrALSOLy7m3z6R1yAY3mWKj8LKerSW7w7yENB64O/vNuPCxXX4ersuHygtpFxF6J84gk99RH21fpuOixbX4cX3mmVfGr2UFJI1KXMM75IMkix2F4qWYAWgGWCOdU1h/lUIk+azRN+jBRL03AyGdd/rmHdPHR56KYiGoGhRBDKX6D30p1PSNNU1cw7k+znP3ekDR/AbQkL21bx76/DVVl32YfdbVjEgBLdkjv3VereUxS4tkBjjFOLBCokYc0V1FteNb7iiDRNmlLxBSVMEy44EGsMCk0epuPrMAH44zSNHFZf+Q31Q4NVPI3jk5aActNJ9dMJkwpwYJuMaN41ouakqh25emlsnY9i62YxNjoSQ66mUGeMWVC5WPNk3G5FagyVjY6ANzu5wsFnI0eTgPAUzJ2o4frIHBcMU6VqjdYOHliUuSScSFTKkuT4ksLXcwFvrInjv6yi2V1HRACDgpeSjxK3ZBKArnizViNTfv3HZ4FscGezui8YYDBcnk6xpJ6objzBRdw3nil8I8uwmL45T2pe2h4ioqDHxzJthlL4VRoBGGg5oKoUyx/ldXHoECXdUFzJ8JRgWiBqW0NOoTyTE5GlBCM5UxYjUN+iC/0H+2pbB7kieONCmWAkzx11W9ZDizbrOjNQYoKyXFOHMCI5iOLa4S+pwyihSXos8PimBI357TIN7chU9XP3QpieHXu/IXizfNDkzQKtmMtPTeDci9XO54hsi9GYzpgN7E4Aj+IRcfMgiQAm4sEvs2MtPmReYcGe4Da16VR8zInXlJhf3WnZ/7MT15rix1wJjL6tcqHqzlxrNtUYyNsdcDlwEhKF4shWjuX7BxicGPxGr7e+Q3DGxFCbFYmw6OG+ZEa79h+LNVoQQ8Z1S5+LSGULQwlcxwnte2vjEoOWW8McXf5ZcBQATpZMWCVoLAL7LjUj9Fq4FyPHV7ercxaVrTINpaarZ3LAxzKOXAczEClk+JC5jK8kKQFvRVq2hjU9mVgnFPA+mUcu4V6EKEm4Xu/QIYZokQ8KMVJtm87wdy0ZWk4ztVakkBpKvAETpXEOaQkuHfGIa4XkCLMIUD3eVwCVuSPgVLx1gEWZG89xNyw/6RIY8y3pW8ZPcRXBHZr+pYvUJ+vhLy38CLfAUg8gQerMOFn8lOZcDEGEaTPUrQqDRjDb8dNPyg15yZKqnTyO1CkDYSjDmkp3HKVpaKVd9+UakjrxDdiibi0tHBGHSgtc0wruMSNPczU8d9E5vhZ9IjQnUltUn6NRw+gI6InOMaOMa1ZergMkySD2axlz2Z4RBskEyQrKihxtPSJTw940CEKQERULZ8qchG7KUrSeZzY33ADzCtQyFNjbky+XAxpYDSyZY1AzX30uysuUvIzZIdyfJUAJIvQnUFjtcgn41fkHZUYJ571YU78n0dzPaRIeUkUvLNY0OGGQ6kzxejWtpMpbfMMKvMdF8x3fL8j+Uj6GNzCSCvlUAiVV/1FnFj19Q8x/g7CbOtZkUQGrqTZRboMuqAZRb0HKUY/IC61xSgZ27JyiNi4SA6vlwlatpshy+aTa/LwzjgY1PDH5BtobcnKVFcfv5u6MfKIBNO80WbNwVdecxEz+FiJ7CPVk+WTnUCJMu2OcFCDlDCKugaFybHy59BaWJy3mdKiFzOgyacRVM8clgLTNSGwbzvCI4nt64NOuvLf2a4FG/Lf1HARzs+CHnrwWX7ThEFb4fCYUVctM8BowdBMDPVB/Nk7KMunQgufR75NJOGKCq4UIPU3tDEGInGP9AmMbHpgf/3Pz4kO86k4Vk0P8UoMUsArfiOlpH93HXCq/ZXDNU0VEgmDFSGGY2YzwAJvzJeDguCUawkBBmkCm8lgllm6H6tnKvv2Lj71hz653IJN6775NFP1WANhQLTvWGZMkVGVPkst/Rh33c/xWgHbRcAjC3lM+uzGOYM0f+a2PZ2gH2PQ5M0vMLrbXaqlVYPaRKYNI6gZJF7hrOxcXFxaUP+P9mzhVpw4SEygAAAABJRU5ErkJggg==
+// @match        https://school.mos.ru/*
+// @run-at       document-start
+// @inject-into  page
+// @grant        none
+// @noframes
+// @downloadURL  https://demonannia.github.io/zhurnalchik/zhurnalchik.user.js
+// @updateURL    https://demonannia.github.io/zhurnalchik/zhurnalchik.user.js
+// ==/UserScript==
+
+/*
+MIT License
+
+Copyright (c) 2026 Myrat Myradov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+// Собрано из src/core. Правки вносить там, затем npm run build.
+(() => {
+
+// ===== src/core/text.js =====
+/**
+ * Разбор команд учителя. Без сети и без страницы, поэтому проверяется обычными тестами.
+ * Этот файл: приведение текста к одному виду и словари.
+ */
+
+/** Нижний регистр, ё → е. */
+const norm = s =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .trim();
+
+const GRADE_WORDS = {
+  2: 2,
+  3: 3,
+  4: 4,
+  5: 5,
+  два: 2,
+  двойка: 2,
+  двойку: 2,
+  двойки: 2,
+  три: 3,
+  тройка: 3,
+  тройку: 3,
+  тройки: 3,
+  четыре: 4,
+  четверка: 4,
+  четверку: 4,
+  четверки: 4,
+  пять: 5,
+  пятерка: 5,
+  пятерку: 5,
+  пятерки: 5,
+  отлично: 5,
+  хорошо: 4,
+  удовлетворительно: 3,
+  неудовлетворительно: 2,
+  н: "Н",
+  нет: "Н",
+  нету: "Н",
+  энка: "Н",
+  энку: "Н",
+  отсутствует: "Н",
+  отсутствуют: "Н",
+  отсутствовал: "Н",
+  отсутствовала: "Н",
+  отсутствовали: "Н",
+};
+
+const DELETE_WORDS = new Set("убери убрать уберите удали удалить удалите сними снять снимите сотри стереть".split(" "));
+
+const SET_WORDS = new Set("поставь поставьте поставить ставь выставь выставить отметь отметить добавь".split(" "));
+
+const STOP_WORDS = new Set(
+  (
+    "поставь поставьте поставить ставь ставим выставь выставить отметь отметить запиши запишите добавь " +
+    "и а по за на в во у с пожалуйста оценку оценки оценка отметку отметки отметка балл балла баллов ученику ученице ученикам класс класса классе " +
+    "урок урока уроке сегодня еще также потом"
+  ).split(" "),
+);
+
+const ORDINALS = {
+  первый: 1,
+  первом: 1,
+  второй: 2,
+  втором: 2,
+  третий: 3,
+  третьем: 3,
+  четвертый: 4,
+  четвертом: 4,
+  пятый: 5,
+  пятом: 5,
+  шестой: 6,
+  шестом: 6,
+  седьмой: 7,
+  седьмом: 7,
+  восьмой: 8,
+  восьмом: 8,
+};
+
+// ===== src/core/names.js =====
+/**
+ * Падежные формы имён и фамилий, поиск с опечаткой.
+ */
+
+const IRREGULAR_STEMS = { павел: ["павл"], лев: ["льв", "лев"], петр: ["петр"] };
+
+// Все падежные формы одного слова (фамилии или имени)
+function forms(w) {
+  w = norm(w);
+  const out = new Set([w]);
+  const add = (st, ends) => ends.split(" ").forEach(e => out.add(st + e));
+  if (w.includes("-")) {
+    const [a, ...r] = w.split("-");
+    const A = forms(a);
+    const B = forms(r.join("-"));
+    for (const x of A) {
+      for (const y of B) {
+        out.add(x + "-" + y);
+      }
+    }
+    return out;
+  }
+  if (IRREGULAR_STEMS[w]) {
+    IRREGULAR_STEMS[w].forEach(st => add(st, "а у ом ем е"));
+    return out;
+  }
+  if (/(ов|ев|ин|ын)а$/.test(w)) {
+    add(w.slice(0, -1), "ой у ою ы е");
+  } else if (/(ов|ев|ин|ын)$/.test(w)) {
+    add(w, "а у ым ом е");
+  } else if (/[а-я]{2}(ий|ый|ой)$/.test(w) && !/(лий|рий|гений|сений|ений|тий|вий|дий)$/.test(w)) {
+    add(w.slice(0, -2), "ого его ому ему ым им ом ем");
+  } else if (/(ая|яя)$/.test(w)) {
+    add(w.slice(0, -2), "ой ую ою ей юю");
+  } else if (/[ая]$/.test(w)) {
+    add(w.slice(0, -1), "ы и е у ю ой ей");
+  } else if (/[йь]$/.test(w)) {
+    add(w.slice(0, -1), "я ю ем е и");
+  } else if (/[бвгджзклмнпрстфхцчшщ]$/.test(w)) {
+    add(w, "а у ом ем е");
+    const m = w.match(/^(.+)(ец|ок|ек)$/); // Кравец → Кравцу
+    if (m) {
+      add(m[1] + m[2][1], "а у ом ем е");
+    }
+  }
+  return out;
+}
+
+/** Расстояние Левенштейна, не дальше max. */
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) {
+    return max + 1;
+  }
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i];
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    p = c;
+  }
+  return p[b.length];
+}
+
+// students: [{id, name:"Фамилия Имя ...", groupId}]
+function buildNameIndex(students) {
+  return students.map(s => {
+    const [last, first] = norm(s.name).split(/\s+/);
+    return { s, last: forms(last), first: first && !/\./.test(first) && first.length > 1 ? forms(first) : new Set() };
+  });
+}
+
+// ===== src/core/classes.js =====
+/**
+ * Номер и буква класса в тексте: «10-И», «9 м».
+ */
+
+/** «Информатика 10-И 2гр» → «10-и». */
+const classOf = g => {
+  const m = norm(g).match(/(?:^|[^\d])(\d{1,2})\s*-?\s*([а-я])(?![а-я])/);
+  return m ? m[1] + "-" + m[2] : null;
+};
+
+/** Вынуть класс из текста. */
+const extractClass = text => {
+  let cls = null;
+  const t = text.replace(/(^|[^\dа-я:.])(\d{1,2})(\s*-\s*|)([а-я])(?=[\s,.;:!?]|$)/, (m, p, n, sep, l) => {
+    if (+n < 1 || +n > 11) {
+      return m;
+    }
+    cls = n + "-" + l;
+    return p + " ";
+  });
+  if (cls) {
+    return [cls, t];
+  }
+  // «9 м» с пробелом (так пишет голосовой ввод): только 6–11, чтобы не спутать с оценкой
+  const t2 = text.replace(/(^|[^\dа-я:.])([6-9]|1[01])\s+([а-я])(?=[\s,.;:!?]|$)/, (m, p, n, l) => {
+    cls = n + "-" + l;
+    return p + " ";
+  });
+  return [cls, t2];
+};
+
+/** Ученик, для которого группа создана: «Лисицына О.», у обычной группы null. */
+const pupilOfGroup = group => {
+  const mark = groupMark(group);
+  return mark && !/^\dгр$/.test(mark) ? mark : null;
+};
+
+/** Чем группа отличается от другой такой же: «Лисицына О.» у индивидуальной, «1гр» у подгруппы, иначе null. */
+const groupMark = group => {
+  const full = group.match(/([А-ЯЁ][а-яё-]+) ([А-ЯЁ])[а-яё]+ [А-ЯЁ][а-яё]+(?:вна|вич|ична|ьич|оглы|кызы)(?![а-яё])/);
+  const short = group.match(/инд\.? ([А-ЯЁ][а-яё-]+) ([А-ЯЁ])\./i);
+  const pupil = full || short;
+  if (pupil) {
+    return `${pupil[1]} ${pupil[2]}.`;
+  }
+  const part = group.match(/(\d)\s*гр/i);
+  return part ? part[1] + "гр" : null;
+};
+
+// ===== src/core/work-forms.js =====
+/**
+ * Виды работ в команде и какие из них требуют фото.
+ */
+
+// Виды работ в команде: «за виртуальный практикум», «за устный», «за дз», «за вп»
+const formWords = f =>
+  norm(f)
+    .split(/[^а-я\d]+/)
+    .filter(Boolean);
+
+/** Слова совпадают началом. */
+const isSimilarWord = (a, b) => {
+  if (a === b) {
+    return true;
+  }
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) {
+    i++;
+  }
+  return i >= Math.max(4, Math.min(a.length, b.length) - 2);
+};
+
+function findForms(t, names) {
+  const ws = [...t.matchAll(/[а-я\d]+/g)].map(m => ({ w: m[0], a: m.index, b: m.index + m[0].length }));
+  const out = [];
+  const list = [...new Set(names)].map(n => ({
+    n,
+    f: formWords(n),
+    ini: formWords(n)
+      .map(x => x[0])
+      .join(""),
+  }));
+  for (let i = 0; i < ws.length; i++) {
+    const za = ws[i].w === "за" || ws[i].w === "по";
+    const j = za ? i + 1 : i;
+    if (!ws[j] || (ws[j].w in GRADE_WORDS && /\d/.test(ws[j].w))) {
+      continue;
+    }
+    const w = ws[j].w;
+    const hit = (n, last) => {
+      out.push({ n, a: ws[i].a, b: ws[last].b });
+      i = last;
+    };
+    const full = list
+      .filter(x => x.f.length && x.f.every((q, k) => ws[j + k] && isSimilarWord(ws[j + k].w, q)))
+      .sort((a, b) => b.f.length - a.f.length)[0];
+    if (full) {
+      hit(full.n, j + full.f.length - 1);
+      continue;
+    }
+    if (!za) {
+      continue;
+    }
+    const alias =
+      w === "дз" || /^домашк/.test(w) ? "домашнее задание" : w === "цдз" ? "цифровое домашнее задание" : null;
+    let c = alias ? list.filter(x => x.f.join(" ") === alias) : [];
+    if (!c.length) {
+      c = list.filter(x => w.length > 1 && w.length < 5 && x.ini === w);
+    }
+    if (!c.length && w.length >= 4) {
+      c = list.filter(x => isSimilarWord(w, x.f[0]));
+      if (!c.length) {
+        c = list.filter(x => x.f.some(q => isSimilarWord(w, q)));
+      }
+    }
+    if (c.length > 1) {
+      return {
+        error: `Уточни вид работы: ${c
+          .slice(0, 4)
+          .map(x => x.n)
+          .join(" или ")}?`,
+      };
+    }
+    if (c.length) {
+      let last = j;
+      while (!alias && ws[last + 1] && c[0].f.some(q => isSimilarWord(ws[last + 1].w, q))) {
+        last++;
+      }
+      hit(c[0].n, last);
+    }
+  }
+  return { found: out };
+}
+
+// Формы контроля, по которым нужно загружать работы учеников (памятка «Формы контроля и выгрузка», 14 форм)
+const PHOTO_FORMS = new Set([
+  "решение задач",
+  "тест",
+  "кратковременный письменный опрос",
+  "терминологический диктант",
+  "словарный диктант",
+  "изложение",
+  "математический диктант",
+  "диктант",
+  "географический диктант",
+  "осложненное списывание",
+  "комбинированная работа",
+  "сочинение",
+  "эссе",
+  "личное письмо/открытка",
+]);
+
+const needsPhoto = name => {
+  const n = norm(name)
+    .replace(/\s*\/\s*/g, "/")
+    .replace(/\s+/g, " ");
+  return PHOTO_FORMS.has(n) || n === "личное письмо";
+};
+
+const isControl = name => /^контрольная/.test(norm(name));
+
+// ===== src/core/points.js =====
+/**
+ * «Точка» в командах: «Иванову точка 2 до 29», «всем точка 2 до 15 января».
+ * Точка — предполагаемая оценка со сроком: не сдал к этому дню, и МЭШ сам делает её обычной.
+ */
+
+const MONTH_STEMS = "январ феврал март апрел ма июн июл август сентябр октябр ноябр декабр".split(" ");
+
+/** Вынуть «точку» и срок из текста: { text, point: { d, m, y } | {} } либо { error }; без точки — { text }. */
+function extractPoint(raw) {
+  let text = norm(raw);
+  const word = /(^|[\s,])(?:с\s+)?(?:точка|точку|точки|точкой)(?=[\s,.!]|$)/;
+  if (!word.test(text)) {
+    return { text: raw };
+  }
+  text = text.replace(word, "$1");
+  const due = text.match(
+    new RegExp(
+      `(^|\\s)(?:до|к)\\s+(\\d{1,2})(?:[./](\\d{1,2})(?:[./](\\d{2,4}))?|(?:-?го)?\\s+(${MONTH_STEMS.join("|")})[а-я]*)?(?:\\s*-?\\s*(?:числа|го))?(?=[\\s,;.!]|$)`,
+    ),
+  );
+  if (!due) {
+    return /(^|\s)до(\s|$)/.test(text)
+      ? { error: "Не поняла срок точки. Напиши так: точка 2 до 29 или до 15.01" }
+      : { text, point: {} };
+  }
+  const month = due[3] ? +due[3] : due[5] ? MONTH_STEMS.indexOf(due[5]) + 1 : null;
+  const year = due[4] ? +due[4] + (due[4].length === 2 ? 2000 : 0) : null;
+  return { text: text.replace(due[0], " "), point: { d: +due[2], m: month, y: year } };
+}
+
+/** Срок точки днём «ГГГГ-ММ-ДД»: ближайший подходящий после today, null — такого нет. */
+function pointDay({ d, m, y }, today) {
+  const [year, month] = today.split("-").map(Number);
+  for (let k = 0; k < 13; k++) {
+    const at = new Date(Date.UTC(year, month - 1 + k, d));
+    const day = at.toISOString().slice(0, 10);
+    const fits =
+      at.getUTCDate() === d && (!m || at.getUTCMonth() + 1 === m) && (!y || at.getUTCFullYear() === y) && day > today;
+    if (fits) {
+      return day;
+    }
+  }
+  return null;
+}
+
+// ===== src/core/parse-command.js =====
+/**
+ * Текст команды → список действий. Любая неоднозначность — ошибка, а не догадка.
+ */
+
+/** raw — текст, students — ученики, formNames — виды работ. Возвращает { items } или { error }, у точки ещё point. */
+function parse(raw, students, formNames = []) {
+  const cut = extractPoint(raw);
+  if (!cut.point && !cut.error) {
+    return parseCommand(raw, students, formNames);
+  }
+  // «ДЗ: дорисовать точку» — это задание, а не отметка
+  const asIs = parseCommand(raw, students, formNames);
+  if (asIs.kind === "hw" || asIs.kind === "nohw") {
+    return asIs;
+  }
+  if (cut.error) {
+    return cut;
+  }
+  const r = parseCommand(cut.text, students, formNames);
+  if (r.error) {
+    return r;
+  }
+  if (r.items.some(i => i.del)) {
+    return { error: "Убрать точку можно в строке ученика: нажми на неё." };
+  }
+  if (r.items.some(i => i.grade === "Н")) {
+    return { error: "Точка бывает только у отметки, не у «Н»." };
+  }
+  return { ...r, point: cut.point };
+}
+
+function parseCommand(raw, students, formNames = []) {
+  let t = norm(raw)
+    .replace(/[«»"']/g, " ")
+    .replace(/[–—]/g, "-");
+  if (!t) {
+    return { error: "Напиши команду, например: поставь Казаковой 5" };
+  }
+
+  const nohw = t.match(/без\s*(д\s*\/?\s*з(?![а-я])|домашн[а-я]*(\s+задани[а-я]*)?|домашк[а-я]*)/);
+  if (nohw) {
+    const [cls, rest] = extractClass(" " + t.replace(nohw[0], " ") + " ");
+    const junk = rest.split(/[^а-я\d]+/).filter(x => x && !STOP_WORDS.has(x));
+    if (junk.length) {
+      return { error: `Не поняла: «${junk[0]}». Напиши так: без дз 9-М` };
+    }
+    return { kind: "nohw", cls };
+  }
+  const hw = t.match(
+    /^(?:(?:задай|запиши|поставь|добавь)\s+)?(д\s*\/?\s*з(?![а-я])|домашн[а-я]*(?:\s+задани[а-я]*)?|домашк[а-я]*)[\s:]*/,
+  );
+  if (hw) {
+    const orig = String(raw).trim().slice(hw[0].length);
+    const cl = "(\\d{1,2})\\s*-?\\s*([а-яА-ЯёЁ])(?![а-яА-ЯёЁ])";
+    const more = /^\s*(?:,|и\s)\s*(\d{1,2})-?([а-яА-ЯёЁ])(?![а-яА-ЯёЁ])/;
+    const m = orig.match(new RegExp("^\\s*(?:для\\s+)?" + cl));
+    const classes = [];
+    let rest = orig;
+    if (m) {
+      classes.push(m[1] + "-" + norm(m[2]));
+      rest = orig.slice(m[0].length);
+      for (let q; (q = rest.match(more)); rest = rest.slice(q[0].length)) {
+        classes.push(q[1] + "-" + norm(q[2]));
+      }
+      rest = rest.replace(/^\s*(?:класс[а-я]*)?\s*[:,.\-–—]?\s*/, "");
+    }
+    const text = rest.replace(/^[:\s]+/, "").trim();
+    if (!text) {
+      return { error: "Напиши и само задание: дз 9-М: §12, №3" };
+    }
+    return { kind: "hw", cls: classes[0] || null, classes: [...new Set(classes)], text };
+  }
+
+  if (/(^|\s)не\s/.test(t)) {
+    return { error: "Команды с «не» не выполняю, чтобы не ошибиться. Напиши, что нужно поставить." };
+  }
+  if (/(^|\s)(исправь|замени|поменяй|отмени)/.test(t)) {
+    return { error: "Чтобы исправить, убери старое и поставь новое: «Казакова убрать 4, Казакова 5»." };
+  }
+
+  let lesson = null;
+  const found = extractClass(" " + t + " ");
+  const cls = found[0];
+  t = found[1];
+  t = t.replace(/(\d{1,2})[:.](\d\d)(?!\d)/, (m, h, mi) => {
+    lesson = { time: h.padStart(2, "0") + ":" + mi };
+    return " ";
+  });
+  if (!lesson) {
+    t = t.replace(/(^|\s)(\d)(?:\s*-?\s*(?:й|ый|ой|ом|м|ем))?\s+урок[а-я]*/, (m, p, n) => {
+      lesson = { n: +n };
+      return " ";
+    });
+  }
+  t = t.replace(/(^|\s)([а-я]+)\s+урок[а-я]*/, (m, p, w) => (ORDINALS[w] ? ((lesson = { n: ORDINALS[w] }), " ") : m));
+
+  t = t.replace(/([а-я]{3,})(\d)/g, "$1 $2"); // «герасимович5»
+  const idx = buildNameIndex(students);
+  const vocab = [];
+  idx.forEach(e => {
+    for (const f of e.last) {
+      vocab.push([f, e]);
+    }
+  });
+
+  const read = t => {
+    const tokens = []; // {g} | {n:{word,cands,fuzzy}} | {sep}
+    for (const part of t.split(/([,;\n]+)/)) {
+      if (/^[,;\n]+$/.test(part)) {
+        tokens.push({ sep: 1 });
+        continue;
+      }
+      const ws = part
+        .split(/[^а-я\d-]+/)
+        .map(w => w.replace(/^-+|-+$/g, ""))
+        .filter(Boolean);
+      for (let i = 0; i < ws.length; i++) {
+        const w = ws[i];
+        if (DELETE_WORDS.has(w)) {
+          tokens.push({ del: 1 });
+          continue;
+        }
+        if (SET_WORDS.has(w)) {
+          tokens.push({ set: 1 });
+          continue;
+        }
+        if (w in GRADE_WORDS) {
+          tokens.push({ g: GRADE_WORDS[w] });
+          continue;
+        }
+        const byLast = idx.filter(e => e.last.has(w));
+        const byFirst = idx.filter(e => e.first.has(w));
+        if (byLast.length || byFirst.length) {
+          const nx = ws[i + 1];
+          let both = [];
+          if (nx) {
+            both = byLast.filter(e => e.first.has(nx)).concat(byFirst.filter(e => e.last.has(nx)));
+          }
+          if (both.length) {
+            tokens.push({ n: { word: w + " " + nx, cands: both.map(e => e.s) } });
+            i++;
+          } else {
+            tokens.push({ n: { word: w, cands: (byLast.length ? byLast : byFirst).map(e => e.s) } });
+          }
+          continue;
+        }
+        if (STOP_WORDS.has(w)) {
+          continue;
+        }
+        if (/^\d+$/.test(w)) {
+          return { error: `«${w}» — такой отметки нет. Можно 2, 3, 4, 5 или Н.` };
+        }
+        // Начало фамилии или имени: «герас 5»
+        if (w.length >= 3) {
+          const st = idx.filter(e =>
+            norm(e.s.name)
+              .split(/\s+/)
+              .slice(0, 2)
+              .some(x => x.startsWith(w)),
+          );
+          if (st.length) {
+            tokens.push({ n: { word: w, cands: st.map(e => e.s) } });
+            continue;
+          }
+        }
+        const max = w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0;
+        let best = max + 1;
+        let near = new Set();
+        if (max) {
+          for (const [f, e] of vocab) {
+            const d = editDistance(w, f, max);
+            if (d < best) {
+              best = d;
+              near = new Set([e.s]);
+            } else if (d === best && d <= max) {
+              near.add(e.s);
+            }
+          }
+        }
+        if (near.size) {
+          tokens.push({ n: { word: w, cands: [...near], fuzzy: true } });
+          continue;
+        }
+        return { error: `Не нашла «${w}» среди учеников этого дня. Ничего не отправляла.` };
+      }
+    }
+    return { tokens };
+  };
+
+  // «две пятёрки» → 5 5
+  t = t.replace(
+    /(^|\s)(две|два|2|три|3)\s+(двойки|тройки|четверки|пятерки)(?=[\s,;.!]|$)/g,
+    (m, p, k, g) =>
+      p +
+      Array(/^(три|3)$/.test(k) ? 3 : 2)
+        .fill(GRADE_WORDS[g])
+        .join(" "),
+  );
+
+  const marks = (t, prev) => {
+    // «всем 5», «всем 5 кроме Иванова», «Иванову 4, остальным 5»
+    let all = null;
+    const num = Object.keys(GRADE_WORDS)
+      .filter(k => GRADE_WORDS[k] !== "Н")
+      .sort((a, b) => b.length - a.length)
+      .join("|");
+    const who = "(?:всем|всему|все|остальным|остальные)(?:\\s+(?:классу|ученикам|по))*";
+    if (/(^|[\s,;])(всем|всему|все|остальным|остальные)(?=[\s,;]|$)/.test(t)) {
+      const m =
+        t.match(new RegExp(`(^|[\\s,;])${who}\\s+(${num})(?=[\\s,;.!]|$)`)) ||
+        t.match(new RegExp(`(^|[\\s,;])(${num})\\s+${who}(?=[\\s,;.!]|$)`));
+      if (!m) {
+        return { error: "Всем сразу можно поставить только отметку: «всем 5» или «всем 5 кроме Иванова»." };
+      }
+      all = { grade: GRADE_WORDS[m[2]], except: [] };
+      t = t.replace(m[0], " , ");
+      const ex = t.match(/(^|[\s,;])(?:кроме|без)\s+(.+)$/);
+      if (ex) {
+        t = t.slice(0, ex.index);
+        const q = read(ex[2]);
+        if (q.error) {
+          return q;
+        }
+        if (q.tokens.some(x => x.g !== undefined || x.del || x.set) || !q.tokens.some(x => x.n)) {
+          return {
+            error: "После «кроме» напиши только фамилии. Другую отметку поставь так: «Иванову 4, остальным 5».",
+          };
+        }
+        all.except = q.tokens.filter(x => x.n).map(x => x.n);
+      }
+    }
+    const got = read(t);
+    if (got.error) {
+      return got;
+    }
+    let tokens = got.tokens;
+    // «Иванову за дз 5, за устный 4» — фамилия берётся из предыдущей части
+    if (prev && !all && !tokens.some(x => x.n)) {
+      tokens = [...prev, ...tokens];
+    }
+    if (all && tokens.some(x => x.del)) {
+      return { error: "Убирать у всех сразу не умею, это слишком легко сделать случайно." };
+    }
+    if (all && !tokens.some(x => x.n || x.g !== undefined)) {
+      return { items: [], all, names: [] };
+    }
+
+    // Соединяем отметки с фамилиями. Любая неоднозначность — ошибка, а не догадка.
+    const pair = seq => {
+      seq = seq.filter(x => x.n || x.g !== undefined);
+      const out = [];
+      if (!seq.length) {
+        return out;
+      }
+      if (seq[0].n) {
+        let buf = [];
+        let last = null;
+        for (const x of seq) {
+          if (x.n) {
+            if (last) {
+              buf = [];
+              last = null;
+            }
+            buf.push(x.n);
+          } else {
+            if (!buf.length) {
+              return null;
+            }
+            buf.forEach(n => out.push({ ...n, grade: x.g }));
+            last = x;
+          }
+        }
+        return last ? out : null;
+      }
+      let g = [];
+      let got = false;
+      for (const x of seq) {
+        if (x.g !== undefined) {
+          if (got) {
+            g = [];
+            got = false;
+          }
+          g.push(x.g);
+        } else {
+          got = true;
+          g.forEach(v => out.push({ ...x.n, grade: v }));
+        }
+      }
+      return got ? out : null;
+    };
+    const segs = [[]];
+    tokens.forEach(x => (x.sep ? segs.push([]) : segs[segs.length - 1].push(x)));
+    const full = segs.filter(s => s.length);
+    let items = null;
+    if (full.length && full.every(s => s.some(x => x.n) && s.some(x => x.g !== undefined))) {
+      const op = full.map(s => [s.some(x => x.del), s.some(x => x.set)]);
+      if (
+        op.some(([d, a]) => d && a) ||
+        (full.length > 1 && full[0][0].del && op.slice(1).some(([d, a]) => !d && !a))
+      ) {
+        return { error: "Не поняла, что убрать, а что поставить. Напиши так: Казакова убрать Н, Иванов 5" };
+      }
+      const ps = full.map((s, i) => {
+        const q = pair(s);
+        return q && q.map(x => ({ ...x, del: op[i][0] }));
+      });
+      if (ps.every(Boolean)) {
+        items = ps.flat();
+      }
+    }
+    if (!items) {
+      items = pair(tokens);
+      if (items && tokens.some(x => x.del)) {
+        if (!tokens[0].del || tokens.some(x => x.set)) {
+          return { error: "Не поняла, что убрать, а что поставить. Напиши так: Казакова убрать Н, Иванов 5" };
+        }
+        items = items.map(x => ({ ...x, del: true }));
+      }
+    }
+    if (!tokens.some(x => x.n)) {
+      return { error: "Не вижу фамилии. Пример: поставь Казаковой 5" };
+    }
+    if (!tokens.some(x => x.g !== undefined)) {
+      return { error: "Не вижу отметки. Пример: поставь Казаковой 5" };
+    }
+    if (!items || !items.length) {
+      return { error: "Не поняла, кому какая отметка. Напиши через запятую: Казаковой 5, Иванову 4" };
+    }
+    return { items, all, names: tokens.filter(x => x.n) };
+  };
+
+  const ff = findForms(t, formNames);
+  if (ff.error) {
+    return ff;
+  }
+  const F = ff.found;
+  if (F.length < 2) {
+    if (F.length) {
+      t = t.slice(0, F[0].a) + " " + t.slice(F[0].b);
+    }
+    const m = marks(t);
+    if (m.error) {
+      return m;
+    }
+    return { kind: "marks", items: m.items, cls, lesson, all: m.all, form: F.length ? F[0].n : null, pool: students };
+  }
+  // Несколько видов работ: каждая часть — со своим видом
+  const cuts = [0];
+  let has = false;
+  let pos = 0;
+  for (const f of F) {
+    const c = t.slice(pos, f.a).search(/[,;\n][^,;\n]*$/);
+    if (c >= 0) {
+      cuts.push(pos + c + 1);
+      has = false;
+    }
+    if (has) {
+      cuts.push(f.a);
+    }
+    has = true;
+    pos = f.b;
+  }
+  cuts.push(t.length);
+  let items = [];
+  let prev = null;
+  for (let k = 0; k + 1 < cuts.length; k++) {
+    const a = cuts[k];
+    const b = cuts[k + 1];
+    const f = F.filter(x => x.a >= a && x.b <= b);
+    if (f.length !== 1) {
+      return {
+        error: "Не поняла, какая отметка за какой вид работы. Напиши через запятую: Иванову за дз 5, за устный ответ 4",
+      };
+    }
+    const m = marks(t.slice(a, f[0].a) + " " + t.slice(f[0].b, b), prev);
+    if (m.error) {
+      return m;
+    }
+    if (m.all) {
+      return { error: "«Всем» пиши отдельной командой для каждого вида работы." };
+    }
+    items = items.concat(m.items.map(x => ({ ...x, form: f[0].n })));
+    prev = m.names;
+  }
+  return { kind: "marks", items, cls, lesson, all: null, form: null, pool: students };
+}
+
+// ===== src/core/pick-lesson.js =====
+/**
+ * К какому уроку дня относится команда.
+ */
+
+/** «09:35» → минуты от полуночи. */
+const mins = s => {
+  const [h, m] = String(s || "")
+    .split(":")
+    .map(Number);
+  return h * 60 + m;
+};
+
+// Номер урока — по школьному расписанию (l.num); если МЭШ его не дал, считаем по времени
+const nth = (all, l) => l.num || [...new Set(all.map(x => x.begin))].indexOf(l.begin) + 1;
+
+function pickLesson(ls, all, hint, selectedId, now) {
+  if (hint) {
+    const l = hint.time ? ls.find(x => x.begin === hint.time) : ls.find(x => nth(all, x) === hint.n);
+    return l ? { lesson: l } : { error: "У этого класса в этот день нет такого урока. Проверь номер или время." };
+  }
+  const sel = ls.find(x => x.id === selectedId);
+  if (sel) {
+    return { lesson: sel };
+  }
+  const cur = ls.find(x => mins(x.begin) <= now && now <= mins(x.end));
+  if (cur) {
+    return { lesson: cur };
+  }
+  const past = ls.filter(x => mins(x.end) < now);
+  return { lesson: past.length ? past[past.length - 1] : ls[0] };
+}
+
+// lessons: [{id, groupId, group, begin, end}] по порядку дня
+function resolve(cmd, lessons, selectedId, now) {
+  if (cmd.error) {
+    return cmd;
+  }
+  if (!lessons.length) {
+    return { error: "В этот день уроков в расписании нет." };
+  }
+  if (cmd.kind === "hw" && cmd.classes && cmd.classes.length > 1) {
+    const out = [];
+    for (const c of cmd.classes) {
+      const ls = lessons.filter(l => classOf(l.group) === c);
+      const gs = new Set(ls.map(l => l.groupId));
+      if (gs.size !== 1) {
+        return {
+          error: gs.size
+            ? `У ${c.toUpperCase()} несколько групп в этот день. Запиши им ДЗ отдельно.`
+            : `В этот день нет урока у ${c.toUpperCase()}.`,
+        };
+      }
+      out.push(ls[ls.length - 1]);
+    }
+    return { kind: "hw", lesson: out[0], lessons: out, text: cmd.text };
+  }
+  let pool = lessons;
+  if (cmd.cls) {
+    pool = lessons.filter(l => classOf(l.group) === cmd.cls);
+    if (!pool.length) {
+      return { error: `В этот день нет урока у ${cmd.cls.toUpperCase()}.` };
+    }
+  }
+  const sel = lessons.find(l => l.id === selectedId);
+  let groups = [...new Set(pool.map(l => l.groupId))];
+  if (cmd.kind === "marks") {
+    groups = groups.filter(g =>
+      [...cmd.items, ...(cmd.all ? cmd.all.except : [])].every(it => it.cands.some(c => c.groupId === g)),
+    );
+  }
+  if (!groups.length) {
+    return { error: "Эти ученики не из одного класса. Отправь отдельной командой для каждого класса." };
+  }
+  let gid = groups.length === 1 ? groups[0] : null;
+  if (gid === null && sel && groups.includes(sel.groupId)) {
+    gid = sel.groupId;
+  }
+  if (gid === null) {
+    return { error: "Подходит несколько классов. Добавь класс, например: 9-М" };
+  }
+  const p = pickLesson(
+    lessons.filter(l => l.groupId === gid),
+    lessons,
+    cmd.lesson,
+    selectedId,
+    now,
+  );
+  if (p.error) {
+    return p;
+  }
+  const r = { kind: cmd.kind, lesson: p.lesson, text: cmd.text };
+  if (cmd.point) {
+    r.point = cmd.point;
+  }
+  if (cmd.kind === "marks") {
+    r.items = cmd.items.map(it => ({
+      word: it.word,
+      grade: it.grade,
+      del: !!it.del,
+      form: it.form || cmd.form || null,
+      fuzzy: !!it.fuzzy,
+      cands: it.cands.filter(c => c.groupId === gid),
+    }));
+  }
+  if (cmd.all) {
+    const out = new Set();
+    for (const n of [...cmd.items, ...cmd.all.except]) {
+      const c = n.cands.filter(x => x.groupId === gid);
+      if (c.length > 1) {
+        return { error: `«${n.word}»: таких несколько. Напиши фамилию с именем.` };
+      }
+      out.add(c[0].id);
+    }
+    r.all = cmd.all.grade;
+    for (const st of cmd.pool) {
+      if (st.groupId === gid && !out.has(st.id)) {
+        r.items.push({
+          word: st.name,
+          grade: cmd.all.grade,
+          form: cmd.form || null,
+          del: false,
+          fuzzy: false,
+          all: true,
+          cands: [st],
+        });
+      }
+    }
+  }
+  return r;
+}
+
+// ===== src/core/minimums.js =====
+/**
+ * Список минимумов отметок, который учитель вводит текстом.
+ */
+
+// Минимумы оценок задаёт учитель текстом, по строке на класс: «9-А Информатика 3 за четверть».
+// Вместо класса можно фамилию (индивидуальная программа), предмет и период можно не писать.
+const PERIOD_TYPES = [
+  [/полугод/, "h"],
+  [/триместр/, "t"],
+  [/четверт/, "q"],
+];
+
+function parseMins(text) {
+  const rules = [];
+  const bad = [];
+  for (const raw of String(text || "").split(/\n/)) {
+    const t = norm(raw)
+      .replace(/[–—]/g, "-")
+      .replace(/[|;,\t]+/g, " ")
+      .trim();
+    if (!t) {
+      continue;
+    }
+    const c = t.match(/^(\d{1,2})\s*-?\s*([а-я])(?![а-я])\s*/);
+    const w = c ? null : t.match(/^([а-я-]{3,})\s*/);
+    if (!c && !w) {
+      bad.push(raw.trim());
+      continue;
+    }
+    const rest = t.slice((c || w)[0].length);
+    const n = rest.match(/(^|\s)(\d{1,2})(?!\d|-?[а-я])/);
+    if (!n) {
+      bad.push(raw.trim());
+      continue;
+    }
+    const type = (PERIOD_TYPES.find(([re]) => re.test(rest)) || [])[1] || null;
+    const subj = rest
+      .replace(n[0], " ")
+      .replace(/(^|\s)(за|в|минимум|оценок|отметок|оценки|отметки|четверть|четверти|полугодие|триместр)(?=\s|$)/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    rules.push({
+      cls: c ? c[1] + "-" + c[2] : null,
+      who: w ? w[1].slice(0, Math.max(4, w[1].length - 1)) : null,
+      subj,
+      n: +n[2],
+      type,
+    });
+  }
+  return { rules, bad };
+}
+
+const subjectStem = x => (x.split(/[^а-я]+/).find(w => w.length > 2) || "").slice(0, 7);
+
+/** Какое правило минимума подходит группе. */
+function target(group, subject, rules = []) {
+  const g = norm(group);
+  const sb = norm(subject) || g;
+  const c = classOf(group);
+  const club = /^группа\s/i.test(String(group).trim()); // внеурочка: «Группа Программирование 7И», минимумы предметов к ней не относятся
+  const at = r => (!r.subj ? 900 : (k => (k < 0 ? -1 : k))(sb.indexOf(subjectStem(r.subj)))); // чем раньше в названии предмета, тем точнее
+  const best = rules
+    .filter(r => (r.who ? g.includes(r.who) : !club && r.cls === c) && at(r) >= 0)
+    .sort((a, b) => !!b.who - !!a.who || at(a) - at(b))[0];
+  return {
+    n: best ? best.n : 0,
+    type: (best && best.type) || (c && +c.split("-")[0] >= 10 ? "h" : "q"),
+    own: best ? best.type : null,
+  };
+}
+
+// ===== src/core/periods.js =====
+/**
+ * Учебные периоды из ответа МЭШ.
+ */
+
+// Учебные периоды из ответа МЭШ: ищем список с датами начала и конца, каникулы пропускаем
+const isoDate = v => {
+  if (Array.isArray(v) && v.length >= 3) {
+    return `${v[0]}-${String(v[1]).padStart(2, "0")}-${String(v[2]).padStart(2, "0")}`;
+  }
+  const t = String(v || "");
+  let m = t.match(/^(\d{4})-(\d\d)-(\d\d)/);
+  if (m) {
+    return m[0];
+  }
+  m = t.match(/^(\d\d)\.(\d\d)\.(\d{4})/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+};
+
+const pickDate = (o, re) => {
+  for (const [k, v] of Object.entries(o)) {
+    if (re.test(k)) {
+      const d = isoDate(v);
+      if (d) {
+        return d;
+      }
+    }
+  }
+  return null;
+};
+
+function periodsOf(arr) {
+  if (!Array.isArray(arr) || arr.length < 2 || arr.length > 24) {
+    return null;
+  }
+  const a = arr
+    .filter(o => o && typeof o === "object")
+    .map(o => ({
+      id: o.id,
+      name: String(o.name || o.title || ""),
+      from: pickDate(o, /^(begin|start|from|date_from|date_begin|date_start)(_?date)?$/i),
+      to: pickDate(o, /^(end|finish|to|till|date_to|date_end|date_finish)(_?date)?$/i),
+      off: o.is_vacation === true || /каникул/i.test(o.name || o.title || ""),
+    }));
+  if (a.length !== arr.length || a.some(x => !x.from || !x.to || x.to < x.from)) {
+    return null;
+  }
+  const w = a.filter(x => !x.off).sort((x, y) => x.from.localeCompare(y.from));
+  const days = x => (Date.parse(x.to) - Date.parse(x.from)) / 864e5;
+  if (w.length < 2 || w.length > 6 || w.some((x, k) => days(x) < 20 || (k && x.from <= w[k - 1].to))) {
+    return null;
+  }
+  const breaks = breaksBetween(w);
+  // «1 пг(1)», «1 пг(2)», «2 пг(1)»… — МЭШ разрезает полугодие каникулами, склеиваем обратно по номеру; так же с триместрами
+  for (const [t, re, k] of [
+    ["h", /^\s*(\d)\s*-?\s*(?:е\s+)?(?:пг|полуг)/i, 2],
+    ["t", /^\s*(\d)\s*-?\s*(?:й\s+)?(?:тр|тм)/i, 3],
+  ]) {
+    const nn = w.map(x => (x.name.match(re) || [])[1]);
+    if (nn.some(x => !x)) {
+      continue;
+    }
+    const g = [...new Set(nn)];
+    if (g.length !== k) {
+      continue;
+    }
+    return {
+      type: t,
+      breaks,
+      items: g.map(n => {
+        const z = w.filter((_, j) => nn[j] === n);
+        return {
+          id: z.length === 1 ? z[0].id : undefined,
+          parts: z.map(x => x.id),
+          name: `${n} ${t === "h" ? "полугодие" : "триместр"}`,
+          from: z[0].from,
+          to: z[z.length - 1].to,
+        };
+      }),
+    };
+  }
+  return {
+    type: { 2: "h", 3: "t", 4: "q" }[w.length] || "m",
+    breaks,
+    items: w.map(({ id, name, from, to }) => ({ id, name, from, to })),
+  };
+}
+
+// ===== src/core/school-calendar.js =====
+/**
+ * Проверка учебного календаря, который учитель вводит сам. Дни — строки «ГГГГ-ММ-ДД», промежуток — [с, по].
+ */
+
+const DAY_MS = 864e5;
+
+/** Год, с которого начинается учебный год: и 24.12.2026, и 10.03.2027 → 2026. */
+const schoolYearOf = day => {
+  const [y, m] = day.split("-").map(Number);
+  return m >= 8 ? y : y - 1;
+};
+
+const nextDay = (day, n) => new Date(Date.parse(day) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** Перерывы от трёх дней между идущими подряд периодами: это каникулы. */
+const breaksBetween = items =>
+  items
+    .slice(1)
+    .map((x, k) => [nextDay(items[k].to, 1), nextDay(x.from, -1)])
+    .filter(([from, to]) => Date.parse(to) - Date.parse(from) >= 2 * DAY_MS);
+
+/**
+ * Что не так с промежутками. names — подписи строк, year — учебный год.
+ * Возвращает текст для учителя или null, если всё в порядке.
+ */
+function rangesProblem(ranges, names, year) {
+  for (const [k, [from, to]] of ranges.entries()) {
+    if (!from || !to) {
+      return `${names[k]}: впиши обе даты.`;
+    }
+    if (to < from) {
+      return `${names[k]}: конец раньше начала.`;
+    }
+    if (schoolYearOf(from) !== year || schoolYearOf(to) !== year) {
+      return `${names[k]}: дата не из этого учебного года (${year}/${year + 1}).`;
+    }
+    const other = ranges.findIndex(([a, b], j) => j < k && a <= to && from <= b);
+    if (other >= 0) {
+      return `${names[other]} и ${names[k].toLowerCase()} пересекаются.`;
+    }
+    if (k && from < ranges[k - 1][0]) {
+      return `${names[k]} начинается раньше, чем ${names[k - 1].toLowerCase()}.`;
+    }
+  }
+  return null;
+}
+
+// ===== src/core/occasions.js =====
+/**
+ * Праздники, каникулы и выходные: как сегодня нарисован Журнальчик и что написано в день без уроков.
+ * Добавить праздник: строка здесь и рисунок с тем же ключом в page/panel/mascot-looks.js.
+ */
+
+/** [месяц-день, рисунок, название, поздравление]. */
+const FESTIVALS = [
+  ["01-07", "christmas", "Рождество", "С Рождеством!"],
+  ["02-14", "valentine", "День всех влюблённых", "С Днём всех влюблённых!"],
+  ["02-23", "defender", "День защитника Отечества", "С Днём защитника Отечества!"],
+  ["03-08", "women", "Международный женский день", "С 8 Марта!"],
+  ["05-01", "may", "Праздник Весны и Труда", "С Праздником Весны и Труда!"],
+  ["05-09", "victory", "День Победы", "С Днём Победы!"],
+  ["11-04", "unity", "День народного единства", "С Днём народного единства!"],
+];
+
+/** За сколько дней до праздника Журнальчик уже наряжен: сам праздник обычно нерабочий. */
+const FESTIVAL_EVE = 2;
+
+/** Каникулы по месяцу, в котором они начались. */
+const vacationKind = month =>
+  month === 12 || month === 1
+    ? ["newyear", "Новогодние каникулы"]
+    : month === 2
+      ? ["winter", "Зимние каникулы"]
+      : month <= 5
+        ? ["spring", "Весенние каникулы"]
+        : month <= 8
+          ? ["summer", "Летние каникулы"]
+          : ["autumn", "Осенние каникулы"];
+
+/**
+ * Какой это день. vacation — каникулы [с, по] или null; лето считается каникулами и без них.
+ * { look, hat, festival: { name, greeting } — только в сам праздник, vacation: { name, to }, weekend }
+ * look — ключ рисунка или null, hat — новогодняя шапка.
+ */
+function occasionOf(day, vacation) {
+  const [year, month] = day.split("-").map(Number);
+  const range = vacation || (month >= 6 && month <= 8 ? [`${year}-06-01`, `${year}-08-31`] : null);
+  const near = FESTIVALS.find(([date]) => {
+    const left = (Date.parse(`${year}-${date}`) - Date.parse(day)) / DAY_MS;
+    return left >= 0 && left <= FESTIVAL_EVE;
+  });
+  const kind = range && vacationKind(+range[0].slice(5, 7));
+  const weekend = [0, 6].includes(new Date(Date.parse(day)).getUTCDay());
+  const look = near ? near[1] : kind ? kind[0] : weekend ? "weekend" : null;
+  return {
+    look,
+    hat: (month === 12 || month === 1) && look !== "christmas",
+    festival: near && day.endsWith(near[0]) ? { name: near[2], greeting: near[3] } : null,
+    vacation: kind ? { name: kind[1], to: range[1] } : null,
+    weekend,
+  };
+}
+
+// ===== src/core/exports.js =====
+/**
+ * Что доступно снаружи: window.__meshCore в браузере, module.exports в тестах.
+ */
+
+const api = {
+  norm,
+  parse,
+  resolve,
+  classOf,
+  groupMark,
+  pupilOfGroup,
+  mins,
+  nth,
+  needsPhoto,
+  isControl,
+  target,
+  parseMins,
+  periodsOf,
+  isoDate,
+  schoolYearOf,
+  rangesProblem,
+  occasionOf,
+  pointDay,
+};
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = api;
+} else {
+  Object.defineProperty(window, "__meshCore", { value: api, configurable: true });
+}
+
+})();
+
+// Собрано из src/page. Правки вносить там, затем npm run build.
+(() => {
+if (window.top !== window || window.__meshHelper) return;
+window.__meshHelper = true;
+
+// ===== src/page/base/constants.js =====
+/**
+ * Имя и версия программы, адреса API МЭШ. Версию подставляет сборка из static/manifest.json.
+ */
+
+const VERSION = "0.42.3";
+
+const APP_NAME = "Журнальчик"; // имя программы, меняется только здесь и в manifest.json
+
+console.info(`${APP_NAME} ${VERSION} запущен`);
+
+const FOR_SHARING = true; // версия для других учителей: без кнопок разработки
+const CAN_ZOOM = false; // масштаб вкладки меняет только расширение, не Tampermonkey
+
+/** Отчёт об ошибке: как называется кнопка, что сказать после копирования и что сделать с отчётом. */
+const REPORT = FOR_SHARING
+  ? {
+      button: "Скопировать отчёт об ошибке",
+      copied: "Отчёт скопирован. Отправь его разработчику.",
+      send: "скопируй отчёт об ошибке и отправь его разработчику",
+    }
+  : {
+      button: "Скопировать диагностику для Claude",
+      copied: "Диагностика скопирована. Вставь её в чат с Claude.",
+      send: "скопируй диагностику и пришли её Claude",
+    };
+
+const core = window.__meshCore;
+
+const CORE_API = "/api/ej/core/teacher/v1";
+const PLAN_API = "/api/ej/plan/teacher/v1";
+
+// ===== src/page/base/dates.js =====
+/**
+ * Даты. День везде хранится строкой «ГГГГ-ММ-ДД», время — минутами от полуночи.
+ */
+
+const pad2 = n => String(n).padStart(2, "0");
+
+/** Сегодня, «ГГГГ-ММ-ДД». */
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+};
+
+// Какой день открыт: null — всегда сегодня
+const toIsoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+
+/** Сдвинуть день на n дней. */
+const shiftDay = (day, n) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return toIsoDay(new Date(y, m - 1, d + n));
+};
+
+const viewedDay = () => state.chosenDate || today();
+
+/** «чт, 24 декабря». */
+const dayName = day => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "long" });
+};
+
+/** «чт, 24 дек». */
+const dayShort = day => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d)
+    .toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "short" })
+    .replace(".", "");
+};
+
+const dayPhrase = () => (state.day === today() ? "сегодня" : dayName(state.day));
+
+// «Сейчас» для открытого дня: прошлые уроки уже прошли, будущие ещё нет
+const minuteOfViewedDay = () =>
+  state.day && state.day < today() ? 1440 : state.day && state.day > today() ? -1 : minuteNow();
+
+const minuteNow = () => {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+};
+
+/** «2026-12-24» → «24.12.2026», так даты принимает МЭШ. */
+const toRuDate = d => d.split("-").reverse().join(".");
+
+/** Средний балл с двумя знаками: 4,60. */
+const formatAverage = x => x.toFixed(2).replace(".", ",");
+
+/** Сдвинуть месяц «ГГГГ-ММ» на n месяцев. */
+const shiftMonth = (m, n) => {
+  const [y, k] = m.split("-").map(Number);
+  const d = new Date(y, k - 1 + n, 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+};
+
+const sleep = ms => new Promise(x => setTimeout(x, ms));
+
+// ===== src/page/base/session.js =====
+/**
+ * Вход в МЭШ. Заголовки авторизации берём из запросов самой страницы и держим только в памяти вкладки.
+ */
+
+const authHeaders = {};
+
+/** За сколько миллисекунд от открытия страницы что загрузилось. Для диагностики: видно, кого ждали. */
+const loadTimes = {};
+const noteLoadTime = step => {
+  loadTimes[step] = loadTimes[step] || Date.now() - startedAt;
+};
+
+/** Какие заголовки страницы повторяем в своих запросах. */
+const HEADERS_TO_KEEP = new Set([
+  "authorization",
+  "profile-id",
+  "profile-type",
+  "aid",
+  "x-mes-hostid",
+  "x-mes-subsystem",
+  "x-mes-role",
+  "x-mes-roleid",
+]);
+
+const nativeFetch = window.fetch.bind(window);
+
+/** Адрес принадлежит API этого же сайта. */
+const isApiUrl = u => {
+  try {
+    const x = new URL(u, location.href);
+    return x.origin === location.origin && x.pathname.startsWith("/api/");
+  } catch {
+    return false;
+  }
+};
+
+/** Запомнить заголовок запроса страницы, если он нужен для наших запросов. */
+const learnHeader = (k, v) => {
+  k = String(k).toLowerCase();
+  if (HEADERS_TO_KEEP.has(k) && v) {
+    const was = isLoggedIn();
+    authHeaders[k] = String(v);
+    if (!was && isLoggedIn()) {
+      setTimeout(onReady, 0);
+    }
+    if (k === "authorization" && sessionEnded && sessionEnded.token !== authHeaders[k]) {
+      setTimeout(resumeSession, 0);
+    }
+  }
+};
+
+/** Знаем заголовки входа, значит, можно обращаться к API. */
+const isLoggedIn = () => !!(authHeaders.authorization && authHeaders["profile-id"]);
+
+// Страница входа и всё, что не кабинет учителя: панель сама складывается в кнопку и ничего не двигает.
+// Открыта ли она в кабинете, помним отдельно (state.open), поэтому после входа всё вернётся как было.
+const isGuestPage = () => {
+  const cab = /^\/teacher(\/|$)/.test(location.pathname);
+  return cab ? !isLoggedIn() && Date.now() - startedAt > 7000 : true;
+};
+
+const isPanelWanted = () => (isGuestPage() ? !!state.guestOpen : state.open);
+
+// ===== src/page/base/session-end.js =====
+/**
+ * МЭШ закончил вход (ответ 401). Дальше не шлём ни одного запроса: они всё равно не пройдут,
+ * а учителю показываем один понятный экран (mascot.js) вместо вечного «Считаю…».
+ *
+ * Оживаем сами, если страница получила новый ключ или её собственный запрос прошёл.
+ */
+
+let sessionEnded = null; // { at, token } — token только для сравнения, никуда не выводится
+
+/** Для диагностики: когда и на каком запросе это случилось. Без ключа. */
+let sessionEndInfo = null;
+
+const requestTimes = []; // когда шли наши запросы, за последнюю минуту
+
+/** Сколько минут назад истёк ключ по его собственной отметке; меньше нуля — ещё действует, null — не узнать. */
+function tokenOverdueMinutes(token) {
+  try {
+    const part = token
+      .replace(/^Bearer\s+/i, "")
+      .split(".")[1]
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+    const { exp } = JSON.parse(atob(part));
+    return typeof exp === "number" ? Math.round((Date.now() / 1000 - exp) / 60) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Запомнить, что вход закончился. */
+function onSessionEnd(token, url) {
+  if (sessionEnded) {
+    return;
+  }
+  sessionEnded = { at: Date.now(), token };
+  sessionEndInfo = {
+    at: new Date().toISOString(),
+    url: redactUrl(url),
+    minutes_since_page_opened: Math.round((Date.now() - startedAt) / 60000),
+    token_overdue_minutes: tokenOverdueMinutes(token),
+    our_requests_last_minute: requestTimes.filter(t => Date.now() - t < 60000).length,
+  };
+  setTimeout(render, 0);
+}
+
+/** Снова можно работать: загружаем то, что не успели. */
+function resumeSession() {
+  if (!sessionEnded) {
+    return;
+  }
+  sessionEnded = null;
+  classListAskedAt = 0;
+  state.message = null;
+  Object.keys(markCounts).forEach(g => markCounts[g].err && delete markCounts[g]);
+  if (Array.isArray(state.myClasses) && state.myClasses.some(l => l.err)) {
+    state.myClasses = null;
+  }
+  // Идущая загрузка сама закончится ошибкой, после неё начинаем заново
+  setTimeout(() => loadDay(true), state.loading ? 1500 : 0);
+}
+
+// ===== src/page/base/state.js =====
+/**
+ * Состояние программы.
+ * state — память вкладки, после изменения нужно вызвать render().
+ * settings — настройки учителя в localStorage, ключ «meshHelper:<profile-id>». Описание полей: docs/state-and-settings.md.
+ * saveTabState — то, что должно пережить F5 (sessionStorage).
+ */
+
+/** Память вкладки. */
+const state = {
+  day: null,
+  lessons: [],
+  students: {},
+  forms: {},
+  marks: {},
+  marksLoadedAt: {},
+  selectedLessonId: null,
+  open: false,
+  busy: false,
+  loading: false,
+  message: null,
+  closingPoint: null, // точка, у которой в строке открыто «Сдал на…»
+  journalStale: false, // в МЭШ записали, а таблица на странице ещё старая
+  slowLoad: false, // день грузится дольше пяти секунд
+  lessonsList: false, // на «Уроках» последним был открыт список, а не урок
+  carriedClass: null, // класс с «Четверти», который покажет «Урок»
+  dealOpen: null, // дело, у которого выдвинуты «Завтра» и «Убрать»
+  laterOpen: null, // класс, у которого в «Делах» раскрыт список отложенных; "" — закрыла сама
+  farPointsOpen: false, // в «Делах» раскрыты точки с далёким сроком
+  quarterDeals: null, // что не сделано к концу четверти, см. todo/quarter-deals.js
+  quarterDealsAt: 0,
+  countOpen: null, // ученик, у которого на «Четверти» открыто «Не считать»
+  helpTopic: null, // открытая тема «Как пользоваться», "all" — список тем
+  helpQuery: "",
+  settingsOpen: null, // раскрытый раздел настроек
+  plan: null,
+  undoStack: [],
+  commandText: "",
+  micOn: false,
+  finalsConfirm: null, // группа, для которой открыт предпросмотр «Проставить четвертные»
+  surveyOpen: null, // группа, для которой открыт список «Учебные умения»
+  surveyEdit: null, // правка готовой анкеты, см. learning-actions/survey-editor.js
+  surveyChoice: null, // группа → ученик → номер набора
+  calendarDraft: null, // правка учебного календаря, см. panel/school-calendar-card.js
+};
+
+state.absenceForAllLessons = false;
+
+state.tab = "les";
+
+/** У каждого учителя свои настройки, даже на одном компьютере. */
+const settingsKey = () => (authHeaders["profile-id"] ? "meshHelper:" + authHeaders["profile-id"] : null);
+
+let settingsText = null;
+let settingsValue = {};
+let settingsFresh = null; // ключ, для которого текст уже сверен в этом проходе кода
+
+/**
+ * Настройки текущего учителя. get() вызывается сотни раз за перерисовку, поэтому текст в localStorage
+ * сверяем один раз за проход кода и разбираем, только если он другой (его может поменять и другая вкладка). Менять полученный объект можно, только если дальше идёт set().
+ */
+const settings = {
+  get() {
+    // сразу после F5 вход ещё не узнали, а ширина панели нужна: читаем настройки того, кто был в этой вкладке
+    const k = settingsKey() || state.ownerKey;
+    if (!k) {
+      return {};
+    }
+    if (settingsFresh === k) {
+      return settingsValue;
+    }
+    settingsFresh = k;
+    queueMicrotask(() => (settingsFresh = null));
+    const text = localStorage.getItem(k) || "{}";
+    if (text !== settingsText) {
+      settingsText = text;
+      try {
+        settingsValue = JSON.parse(text);
+      } catch {
+        settingsValue = {};
+      }
+    }
+    return settingsValue;
+  },
+  set(o) {
+    const k = settingsKey();
+    if (k) {
+      settingsText = JSON.stringify(o);
+      settingsValue = o;
+      try {
+        localStorage.setItem(k, settingsText);
+      } catch {}
+    }
+  },
+};
+
+// Вход узнали: подхватываем настройки именно этого учителя
+function loadTeacherSettings() {
+  const k = settingsKey();
+  settingsFresh = settingsText = null;
+  try {
+    const old = localStorage.getItem("meshHelper");
+    if (old && !localStorage.getItem(k)) {
+      localStorage.setItem(k, old);
+    }
+    if (old) {
+      localStorage.removeItem("meshHelper");
+    }
+  } catch {}
+  if (state.ownerKey && state.ownerKey !== k) {
+    state.undoStack = [];
+    state.selectedLessonId = null;
+    state.chosenDate = null;
+  }
+  state.ownerKey = k;
+  state.absenceForAllLessons = !!settings.get().both;
+  state.commandOpen = !!settings.get().cmd;
+}
+
+/** Сохранить то, что должно пережить F5. */
+const saveTabState = () => {
+  try {
+    sessionStorage.setItem(
+      "meshHelperTab",
+      JSON.stringify({
+        uid: state.ownerKey,
+        day: today(),
+        date: state.chosenDate,
+        undo: state.undoStack.slice(-10),
+        tab: state.tab,
+        list: state.lessonsList,
+        open: state.open,
+        sel: state.selectedLessonId,
+        perG: state.quarterGroupId,
+        perAll: state.quarterShowAll,
+        deals: state.quarterDeals,
+        dealsAt: state.quarterDealsAt,
+        asked: Date.now() - journalRequestedAt < 4000,
+      }),
+    );
+  } catch {}
+};
+
+try {
+  const t = JSON.parse(sessionStorage.getItem("meshHelperTab") || "null");
+  if (t && t.day === today()) {
+    state.ownerKey = t.uid;
+    state.undoStack = t.undo || [];
+    state.restored = true; // та же вкладка браузера в тот же день: продолжаем с того же места
+    state.lessonsList = !!t.list;
+    state.open = !!t.open;
+    state.quarterGroupId = t.perG || null;
+    state.quarterShowAll = !!t.perAll;
+    state.quarterDeals = t.deals || null;
+    state.quarterDealsAt = t.dealsAt || 0;
+    state.reloadedForJournal = !!t.asked;
+    state.tab = t.tab === "set" ? "les" : t.tab === "hw" ? "day" : t.tab || "les";
+    state.selectedLessonId = t.sel || null;
+    state.chosenDate = t.date || null;
+  }
+} catch {}
+
+// ===== src/page/base/dom.js =====
+/**
+ * Мелочи для вёрстки. el("div", { className, onclick }, ...дети) — создаёт элемент; false и null среди детей пропускаются.
+ */
+
+/** Постоянные элементы панели. null, пока панель не создана. */
+let ui = null;
+
+/** Создать элемент: атрибуты, обработчики on…, дети. */
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    k.startsWith("on") ? e.addEventListener(k.slice(2), v) : k in e && k !== "list" ? (e[k] = v) : e.setAttribute(k, v);
+  }
+  e.append(...kids.flat(Infinity).filter(x => x != null && x !== false && x !== ""));
+  return e;
+};
+
+/** Скопировать текст и показать сообщение. */
+const copyText = async (t, m) => {
+  try {
+    await navigator.clipboard.writeText(t);
+    state.message = { t: m };
+  } catch {
+    state.message = { bad: 1, t: "Не получилось скопировать. Выдели текст мышкой и нажми Ctrl + C." };
+  }
+  render();
+};
+
+// ===== src/page/mesh-api/redact.js =====
+/**
+ * Очистка данных для отчётов: убираем ключи входа, имена и номера учеников.
+ */
+
+const SECRET_KEYS =
+  /teacher_?name|token|auth|cookie|passw|session|snils|phone|email|birth|(last|first|middle|user|short|full)_?name|fio/i;
+
+const PUPIL_KEYS = /student|pupil|person/i;
+
+/** Копия данных без ключей, имён и номеров; длинные списки укорочены. */
+function redact(v, key = "") {
+  if (Array.isArray(v)) {
+    const limit =
+      v.length <= 12 && v.every(x => x && (x.question_id || x.question_group_id || x.answer_id || x.period_id))
+        ? 12
+        : 3; // анкета нужна целиком
+    const a = v.slice(0, limit).map(x => redact(x, key));
+    if (v.length > limit) {
+      a.push(`…ещё ${v.length - limit}`);
+    }
+    return a;
+  }
+  if (v && typeof v === "object") {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, SECRET_KEYS.test(k) ? "<скрыто>" : redact(x, k)]));
+  }
+  if (PUPIL_KEYS.test(key) && v != null) {
+    return "<ученик>";
+  }
+  if (typeof v === "string") {
+    return /^eyJ/.test(v) ? "<скрыто>" : v.length > 300 ? v.slice(0, 300) + "…" : v;
+  }
+  return v;
+}
+
+const redactText = s => {
+  if (typeof s !== "string") {
+    return s == null ? null : "<не текст>";
+  }
+  if (!s) {
+    return null;
+  }
+  try {
+    return redact(JSON.parse(s));
+  } catch {
+    return "<не JSON, " + s.length + " симв.>";
+  }
+};
+
+const redactUrl = u => {
+  const x = new URL(u, location.href);
+  for (const k of [...x.searchParams.keys()]) {
+    if (SECRET_KEYS.test(k) || PUPIL_KEYS.test(k)) {
+      x.searchParams.set(k, "HIDDEN");
+    }
+  }
+  return x.pathname + x.search;
+};
+
+// ===== src/page/mesh-api/samples.js =====
+/**
+ * Образцы запросов самого МЭШ. По ним узнаём формат, если он нам ещё неизвестен. Всё проходит через redact().
+ */
+
+const surveyRequests = []; // последние запросы анкеты «Учебные умения»
+
+let recording = null; // массив записей, пока включена запись
+
+// Настоящее ДЗ, заданное в самом МЭШ, запоминаем как образец без всяких кнопок (без ключа и имён)
+const isHomeworkRequest = (m, u) =>
+  m !== "GET" && isApiUrl(u) && /homework/i.test(new URL(u, location.href).pathname) && !/homework_absences/.test(u);
+
+const isFinalMarkRequest = (m, u) =>
+  m !== "GET" && isApiUrl(u) && /final_mark|attestation/i.test(new URL(u, location.href).pathname);
+
+/** Нужен ли образец этого запроса. */
+const isWorthSampling = (m, u) =>
+  isSurveyRequest(u) ||
+  (learningForm && m !== "GET" && isApiUrl(u)) ||
+  isHomeworkRequest(m, u) ||
+  isFinalMarkRequest(m, u) ||
+  (m === "POST" && isApiUrl(u) && /\/homework_absences$/.test(new URL(u, location.href).pathname)) ||
+  (m === "POST" && isApiUrl(u) && /\/attachments$/.test(new URL(u, location.href).pathname)) ||
+  (recording && isApiUrl(u) && (m !== "GET" || /homework|attendanc|absence/i.test(u)));
+
+/** Сохранить образец запроса, если он нам нужен. */
+function saveSample(method, url, body, status, resp) {
+  if (isSurveyRequest(url)) {
+    if (method !== "GET" && status < 300) {
+      onSurveySavedInMesh();
+    }
+    surveyRequests.push({ method, url: redactUrl(url), body: redactText(body), status, response: redactText(resp) });
+    if (surveyRequests.length > 6) {
+      surveyRequests.shift();
+    }
+  }
+  if (learningForm && method !== "GET" && !isFinalMarkRequest(method, url) && !isHomeworkRequest(method, url)) {
+    learningRequests.push({ method, url: redactUrl(url), body: redactText(body), status, response: redactText(resp) });
+    if (learningRequests.length > 6) {
+      learningRequests.shift();
+    }
+  }
+  if (isFinalMarkRequest(method, url) && status < 300) {
+    const o = settings.get();
+    o.finSample = [
+      ...(o.finSample || []),
+      { method, url: redactUrl(url), body: redactText(body), status, response: redactText(resp) },
+    ].slice(-4);
+    settings.set(o);
+    render();
+  }
+  if (
+    method === "POST" &&
+    /\/homework_absences$/.test(new URL(url, location.href).pathname) &&
+    status < 300 &&
+    typeof body === "string"
+  ) {
+    try {
+      const b = JSON.parse(body);
+      if (b && b.group_id) {
+        const o = settings.get();
+        o.nohwTpl = b;
+        settings.set(o);
+        Object.keys(homeworkInfo).forEach(k => homeworkInfo[k].p || delete homeworkInfo[k]);
+        render();
+      }
+    } catch {}
+  }
+  if (
+    method === "POST" &&
+    /\/attachments$/.test(new URL(url, location.href).pathname) &&
+    body instanceof FormData &&
+    status < 300
+  ) {
+    const k = [...body.entries()].filter(([, v]) => v instanceof Blob).map(([n]) => n)[0];
+    if (k) {
+      const o = settings.get();
+      o.attKey = k;
+      settings.set(o);
+    }
+  }
+  if (isHomeworkRequest(method, url) && status < 300) {
+    const o = settings.get();
+    o.hwSample = [
+      ...(o.hwSample || []),
+      { method, url: redactUrl(url), body: redactText(body), status, response: redactText(resp) },
+    ].slice(-2);
+    delete o.hwSent;
+    settings.set(o);
+    Object.keys(homeworkInfo).forEach(k => homeworkInfo[k].p || delete homeworkInfo[k]);
+    render();
+  }
+  if (!recording || recording.length >= 40) {
+    return;
+  }
+  recording.push({ method, url: redactUrl(url), body: redactText(body), status, response: redactText(resp) });
+  render();
+}
+
+// ===== src/page/mesh-api/lesson-themes.js =====
+/**
+ * Тема урока (theme_frame_integration_id). Без неё МЭШ не принимает отметку, а прямого запроса для неё нет,
+ * поэтому собираем темы из ответов, которые страница и так получает.
+ */
+
+// Тему урока узнаём из того, что МЭШ сам показывает странице: урок → номер темы. Только в памяти.
+const themeByLesson = {};
+const seenResponses = [];
+const seenWorkForms = [];
+
+let scheduleFlags = {}; // какие подробности сайт запрашивает у расписания
+
+const themeIdIn = v => (v && (v.theme_frame_integration_id || v.topic_theme_frame_integration_id)) || null;
+
+/** Запомнить тему урока. */
+function rememberTheme(lid, t) {
+  if (lid && t) {
+    (themeByLesson[lid] = themeByLesson[lid] || new Set()).add(String(t));
+  }
+}
+
+/** Тема урока, если она уже встречалась. */
+const themeOfLesson = lid => (themeByLesson[lid] && themeByLesson[lid].size === 1 ? +[...themeByLesson[lid]][0] : null);
+
+/** Разобрать ответ МЭШ: темы, периоды, отметки за период. */
+function studyResponse(method, url, text) {
+  if (!text || text.length > 6e6) {
+    return;
+  }
+  const u = new URL(url, location.href);
+  if (!u.pathname.startsWith("/api/ej/")) {
+    return;
+  }
+  let d;
+  try {
+    d = JSON.parse(text);
+  } catch {
+    return;
+  }
+  if (method === "GET") {
+    if (/\/schedule_items$/.test(u.pathname)) {
+      u.searchParams.forEach((v, k) => {
+        if (k.startsWith("with_")) {
+          scheduleFlags[k] = v;
+        }
+      });
+    }
+    if (/\/control_forms$/.test(u.pathname) && u.searchParams.get("subject_id")) {
+      seenWorkForms.push({
+        subject: u.searchParams.get("subject_id"),
+        level: u.searchParams.get("education_level_id"),
+        d: asList(d),
+      });
+    }
+    if (/theme|control_form_id/.test(text)) {
+      seenResponses.push({ url, d });
+      if (seenResponses.length > 60) {
+        seenResponses.shift();
+      }
+    }
+  }
+  if (method === "POST" && /\/marks$/.test(u.pathname) && d && d.subject_id && d.control_form_id) {
+    const o = settings.get();
+    (o.forms = o.forms || {})[d.subject_id] = d.control_form_id;
+    settings.set(o);
+  }
+  if (method === "POST" && /\/marks$/.test(u.pathname) && d && themeIdIn(d) && d.schedule_lesson_id) {
+    saveTheme(d.schedule_lesson_id, +themeIdIn(d));
+    delete state.marksLoadedAt[d.schedule_lesson_id];
+  }
+  if (method !== "GET" && /\/(attendances|marks)(\/\d+)?$/.test(u.pathname)) {
+    state.marksLoadedAt = {};
+  }
+  if (/final/i.test(u.pathname)) {
+    learnFinalMarks(d, url);
+    if (method !== "GET") {
+      Object.keys(finalsLoadedAt).forEach(k => delete finalsLoadedAt[k]);
+      recountSoon();
+      if (state.tab === "per" && !state.quarterShowAll) {
+        setTimeout(() => loadMarkCount(quarterClass(), true), 1200); // итог поставили в самом МЭШ
+      }
+    }
+  }
+  if (method === "GET" && /period/i.test(url + text.slice(0, 4000))) {
+    learnPeriods(d);
+  }
+  if (method === "GET" && /attestation_periods/i.test(u.pathname)) {
+    learnAttestation(d);
+  }
+  if (method === "GET" && /attestation/i.test(u.pathname) && attestationSamples.length < 4) {
+    attestationSamples.push({ url: redactUrl(url), example: redact(asList(d)[0] || d) });
+  }
+  const isSched = /\/schedule_items$/.test(u.pathname);
+  for (const x of asList(d).concat(d && !Array.isArray(d) ? [d] : [])) {
+    if (!x || typeof x !== "object") {
+      continue;
+    }
+    if (x.schedule_lesson_id && x.deleted_by == null) {
+      rememberTheme(x.schedule_lesson_id, themeIdIn(x));
+    } else if (isSched && x.id) {
+      rememberTheme(x.id, themeFromScheduleItem(x));
+    }
+  }
+}
+
+/** Обойти все вложенные объекты ответа. */
+const walkObjects = (v, f) => {
+  if (v && typeof v === "object") {
+    if (!Array.isArray(v)) {
+      f(v);
+    }
+    for (const x of Object.values(v)) {
+      walkObjects(x, f);
+    }
+  }
+};
+
+const seenMarksByLesson = {}; // урок → «сырые» отметки, которые читал сам помощник
+
+// Точное совпадение: объект с темой, где указан один из номеров именно этого урока
+function findExactTheme(l) {
+  const saved = (settings.get().themes || {})[l.id];
+  if (saved) {
+    return saved;
+  }
+  const one = themeOfLesson(l.id);
+  if (one) {
+    return one;
+  }
+  const ids = new Set([l.raw.id, l.raw.calendar_lesson_id, l.raw.lesson_id].filter(Boolean).map(String));
+  const got = new Set();
+  for (const { d } of seenResponses) {
+    walkObjects(d, o => {
+      const t = themeIdIn(o);
+      if (t && Object.entries(o).some(([k, v]) => /(^id|lesson_id|item_id)$/.test(k) && ids.has(String(v)))) {
+        got.add(String(t));
+      }
+    });
+  }
+  return got.size === 1 ? +[...got][0] : null;
+}
+
+// Темы, которые уже встречаются в журнале этого класса: выбирает человек, не программа
+function themeChoices(l) {
+  const m = new Map();
+  const day = s => {
+    const x = String(s || "").match(/^(\d\d)\.(\d\d)\.(\d{4})/);
+    return x ? x[3] + "-" + x[2] + "-" + x[1] : "";
+  };
+  const once = new Set();
+  const add = o => {
+    const t = +themeIdIn(o);
+    if (
+      !t ||
+      o.deleted_by != null ||
+      !o.student_profile_id ||
+      String(o.group_id) !== String(l.groupId) ||
+      once.has(o.id)
+    ) {
+      return;
+    }
+    once.add(o.id);
+    const e = m.get(String(t)) || { t: +t, n: 0, last: "" };
+    e.n++;
+    if (day(o.date) > e.last) {
+      e.last = day(o.date);
+    }
+    m.set(String(t), e);
+  };
+  seenResponses.forEach(x => walkObjects(x.d, add));
+  Object.values(seenMarksByLesson).flat().forEach(add);
+  const name = t => {
+    let nm = "";
+    for (const { d } of seenResponses) {
+      walkObjects(d, o => {
+        if (nm) {
+          return;
+        }
+        const own = String(themeIdIn(o) || "") === String(t) || String(o.integration_id || o.id || "") === String(t);
+        const v =
+          own && (o.theme_name || o.module_name || o.title || o.caption || (o.student_profile_id ? "" : o.name));
+        if (typeof v === "string" && v.length > 3) {
+          nm = v;
+        }
+      });
+    }
+    return nm;
+  };
+  return [...m.values()]
+    .sort((a, b) => b.last.localeCompare(a.last))
+    .map(e => ({
+      t: e.t,
+      label: `${name(e.t) || "Тема " + e.t} · отметок ${e.n}, последняя ${e.last.split("-").reverse().slice(0, 2).join(".")}`,
+    }));
+}
+
+/** Запомнить тему, которую выбрал учитель, до конца дня. */
+function saveTheme(lid, t) {
+  const o = settings.get();
+  if (!o.themes || o.themesDay !== today()) {
+    o.themes = {};
+    o.themesDay = today();
+  }
+  o.themes[lid] = t;
+  settings.set(o);
+}
+
+// Для отчёта: в каких ответах сайта встречается этот номер темы
+function findThemeOccurrences(t) {
+  const out = [];
+  for (const { url, d } of seenResponses) {
+    const paths = new Set();
+    const walk = (v, p) => {
+      if (paths.size > 5) {
+        return;
+      }
+      if (v && typeof v === "object") {
+        for (const [k, x] of Object.entries(v)) {
+          walk(x, p + (Array.isArray(v) ? "[]" : "." + k));
+        }
+      } else if (String(v) === String(t)) {
+        paths.add(p);
+      }
+    };
+    walk(d, "");
+    if (paths.size) {
+      out.push({ url: redactUrl(url), paths: [...paths] });
+    }
+  }
+  return out;
+}
+
+// Номер темы: сначала в планах урока, потом в любом месте данных урока — но только если он там один
+function themeFromScheduleItem(i) {
+  const p = (i.lesson_plan_items || []).find(x => themeIdIn(x));
+  if (p) {
+    return +themeIdIn(p);
+  }
+  const all = new Set();
+  const walk = v => {
+    if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        if (/^(topic_)?theme_frame_integration_id$/.test(k) && x) {
+          all.add(String(x));
+        } else {
+          walk(x);
+        }
+      }
+    }
+  };
+  walk(i);
+  return all.size === 1 ? +[...all][0] : null;
+}
+
+/** Подробные данные урока со всеми вложениями. */
+async function loadGroupScheduleItem(l) {
+  const d = asList(
+    await api("GET", PLAN_API + "/schedule_items", {
+      q: {
+        ...scheduleFlags,
+        academic_year_id: academicYearId(),
+        group_ids: l.groupId,
+        from: state.day,
+        to: state.day,
+        with_group_class_subject_info: true,
+        with_lesson_info: true,
+        with_course_calendar_info: true,
+        page: 1,
+        per_page: 100,
+      },
+    }),
+  );
+  return d.find(x => x.id === l.id) || null;
+}
+
+// ===== src/page/mesh-api/network-hooks.js =====
+/**
+ * Перехват fetch и XMLHttpRequest страницы. Только чтение: узнаём заголовки входа, темы, периоды, итоги. Запросы сайта не меняем.
+ */
+
+/** Запрос самой страницы к журналу прошёл: значит, вход снова действует. */
+const onSiteRequestOk = url => {
+  if (sessionEnded && new URL(url, location.href).pathname.startsWith("/api/ej/")) {
+    resumeSession();
+  }
+};
+
+/** Замена window.fetch: пропускает запрос дальше и читает копию ответа. */
+const hookedFetch = function (input, init) {
+  const url = input instanceof Request ? input.url : String(input);
+  let api = false;
+  let method = "GET";
+  let bodyP = null;
+  try {
+    api = isApiUrl(url);
+    if (api) {
+      method = String((init && init.method) || (input instanceof Request && input.method) || "GET").toUpperCase();
+      if (input instanceof Request) {
+        input.headers.forEach((v, k) => learnHeader(k, v));
+      }
+      if (init && init.headers) {
+        new Headers(init.headers).forEach((v, k) => learnHeader(k, v));
+      }
+      if (isWorthSampling(method, url)) {
+        bodyP =
+          init && init.body != null
+            ? Promise.resolve(init.body)
+            : input instanceof Request
+              ? input.clone().text()
+              : Promise.resolve(null);
+      }
+    }
+  } catch {
+    /* не мешаем сайту */
+  }
+  const p = nativeFetch(input, init);
+  if (api) {
+    p.then(async x => {
+      if (x.ok) {
+        onSiteRequestOk(url);
+        studyResponse(method, url, await x.clone().text());
+      }
+    }).catch(() => {});
+  }
+  if (bodyP) {
+    p.then(async r => {
+      const [b, t] = await Promise.all([bodyP, r.clone().text()]);
+      saveSample(method, url, b, r.status, t);
+    }).catch(() => {});
+  }
+  return p;
+};
+
+// Счётчик посещений Яндекса (Метрика) получает обычный fetch мимо нас: иначе его отказы браузер записывает в «Ошибки» Журнальчика
+let currentFetch = hookedFetch;
+
+const isCalledByMetrika = () => /\/\/mc\.yandex|\/metrika\//i.test(String(new Error().stack));
+
+try {
+  Object.defineProperty(window, "fetch", {
+    configurable: true,
+    enumerable: true,
+    get: () => (isCalledByMetrika() ? nativeFetch : currentFetch),
+    set: v => {
+      currentFetch = v;
+    },
+  });
+} catch {
+  window.fetch = hookedFetch;
+}
+
+const xhrProto = XMLHttpRequest.prototype;
+const nativeOpen = xhrProto.open;
+const nativeSetHeader = xhrProto.setRequestHeader;
+const nativeSend = xhrProto.send;
+const xhrMeta = new WeakMap();
+
+xhrProto.open = function (m, u) {
+  xhrMeta.set(this, { m: String(m).toUpperCase(), u: String(u) });
+  return nativeOpen.apply(this, arguments);
+};
+
+xhrProto.setRequestHeader = function (k, v) {
+  const q = xhrMeta.get(this);
+  if (q && isApiUrl(q.u)) {
+    learnHeader(k, v);
+  }
+  return nativeSetHeader.apply(this, arguments);
+};
+
+xhrProto.send = function (b) {
+  const q = xhrMeta.get(this);
+  if (q && isWorthSampling(q.m, q.u)) {
+    this.addEventListener("load", () => {
+      let t = null;
+      try {
+        t = typeof this.response === "string" ? this.response : JSON.stringify(this.response);
+      } catch {}
+      saveSample(q.m, q.u, b, this.status, t);
+    });
+  }
+  if (q && isApiUrl(q.u)) {
+    this.addEventListener("load", () => {
+      if (this.status < 300) {
+        onSiteRequestOk(q.u);
+        try {
+          studyResponse(q.m, q.u, typeof this.response === "string" ? this.response : JSON.stringify(this.response));
+        } catch {}
+      }
+    });
+  }
+  return nativeSend.apply(this, arguments);
+};
+
+// ===== src/page/mesh-api/client.js =====
+/**
+ * Запросы к API МЭШ. Чтение повторяется при временных сбоях, запись не повторяется никогда.
+ */
+
+let lastFailure = null;
+
+const SESSION_END_TEXT = "вход закончился: обнови страницу МЭШ и войди снова";
+
+/** Ошибка с понятным учителю текстом. status = 0, если ответа не было. */
+class MeshError extends Error {
+  constructor(m, status) {
+    super(m);
+    this.status = status;
+  }
+}
+
+// Чтение при временном сбое сервера (нет ответа, 502–504) повторяем сами. Запись не повторяем никогда
+const isTemporaryFailure = e => e.status === 0 || e.status === 429 || (e.status >= 502 && e.status <= 504);
+
+// Сколько ждать ответа. Зависшее чтение выгоднее быстро бросить и спросить снова, запись не повторяем и ждём долго
+const READ_WAIT = [8000, 12000, 20000];
+const WRITE_WAIT = 20000;
+
+async function api(method, path, o) {
+  for (let n = 0; ; n++) {
+    if (sessionEnded) {
+      throw new MeshError(SESSION_END_TEXT, 401);
+    }
+    const token = authHeaders.authorization;
+    try {
+      return await requestOnce(method, path, { ...o, wait: method === "GET" ? READ_WAIT[n] : WRITE_WAIT });
+    } catch (e) {
+      if (e.status === 401 && token === authHeaders.authorization) {
+        // Анкета живёт в другом разделе МЭШ, её отказ ещё не значит, что закончился весь вход
+        if (path.startsWith("/api/ej/")) {
+          onSessionEnd(token, path);
+        }
+        throw e;
+      }
+      if (e.status === 401 && method === "GET" && n < 2) {
+        continue; // пока ждали ответа, страница получила новый ключ
+      }
+      if (method !== "GET" || n > 1 || !isTemporaryFailure(e)) {
+        throw e;
+      }
+      await new Promise(z => setTimeout(z, [1200, 3500][n]));
+    }
+  }
+}
+
+/** Один запрос к API. method, path, { q — параметры адреса, body, sub — раздел МЭШ }. */
+async function requestOnce(method, path, { q, body, sub = "journalw", wait = WRITE_WAIT } = {}) {
+  const u = new URL(path, location.origin);
+  Object.entries(q || {}).forEach(([k, v]) => u.searchParams.set(k, v));
+  const headers = { ...authHeaders, "x-mes-subsystem": sub, Accept: "application/json" };
+  if (body) {
+    headers["Content-Type"] = "application/json";
+  }
+  requestTimes.push(Date.now());
+  if (requestTimes.length > 300) {
+    requestTimes.shift();
+  }
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), wait);
+  let r;
+  let t;
+  try {
+    r = await nativeFetch(u, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+      credentials: "include",
+      signal: ctl.signal,
+    });
+    t = await r.text();
+  } catch {
+    throw new MeshError("нет связи с МЭШ", 0);
+  } finally {
+    clearTimeout(tm);
+  }
+  if (r.status === 401) {
+    throw new MeshError(SESSION_END_TEXT, 401);
+  }
+  if (!r.ok) {
+    let why = "";
+    try {
+      const d = JSON.parse(t);
+      why =
+        d.message ||
+        d.error_description ||
+        d.description ||
+        d.error ||
+        d.detail ||
+        (d.errors && JSON.stringify(d.errors)) ||
+        "";
+    } catch {}
+    why = String(typeof why === "string" ? why : JSON.stringify(why)).slice(0, 200);
+    if (method !== "GET") {
+      lastFailure = {
+        method,
+        url: redactUrl(u.href),
+        body: body ? redact(body) : null,
+        status: r.status,
+        response: redactText(t) || String(t).slice(0, 300),
+      };
+    }
+    if (method === "GET" && r.status >= 502 && r.status <= 504) {
+      throw new MeshError(`МЭШ сейчас не отвечает (ошибка ${r.status}), это сбой на его стороне`, r.status);
+    }
+    throw new MeshError(`МЭШ ответил ошибкой ${r.status}${why ? ": " + why : ""}`, r.status);
+  }
+  try {
+    return t ? JSON.parse(t) : null;
+  } catch {
+    throw new MeshError("непонятный ответ МЭШ", r.status);
+  }
+}
+
+/** МЭШ отдаёт списки в разном виде, приводим к массиву. */
+const asList = d => (Array.isArray(d) ? d : (d && (d.items || d.data || d.profiles)) || []);
+
+/** Номер учебного года в МЭШ. */
+const academicYearId = () => {
+  if (authHeaders.aid) {
+    return authHeaders.aid;
+  }
+  const d = new Date();
+  return String(d.getFullYear() - (d.getMonth() >= 7 ? 0 : 1) - 2012);
+};
+
+/** Уроки из расписания учителя или группы за период. */
+const loadSchedule = q =>
+  api("GET", PLAN_API + "/schedule_items", {
+    q: { academic_year_id: academicYearId(), with_group_class_subject_info: true, page: 1, per_page: 1000, ...q },
+  }).then(asList);
+
+/** День урока «ГГГГ-ММ-ДД». */
+const dayOfItem = i =>
+  Array.isArray(i.date)
+    ? `${i.date[0]}-${pad2(i.date[1])}-${pad2(i.date[2])}`
+    : String(i.iso_date_time || i.date || "").slice(0, 10);
+
+// ===== src/page/journal/lessons.js =====
+/**
+ * Уроки дня, списки классов, переход между днями и уроками.
+ */
+
+// Замена — только там, где её отметил сам МЭШ (оранжевое «замена» в расписании). По названию группы не гадаем:
+// «Вакансия 2» — свой класс, который в МЭШ просто не переименовали.
+// teacher_id — кто ведёт на самом деле, replaced_teacher_id — кого заменяют
+function isSubstitution(i) {
+  const me = String(authHeaders["profile-id"]);
+  return !!i.replaced && String(i.replaced_teacher_id || "") !== me && (!i.teacher_id || String(i.teacher_id) === me);
+}
+
+// Наоборот: твой урок, на котором заменяют тебя
+const isGivenAway = i => !!(i.teacher_id && String(i.teacher_id) !== String(authHeaders["profile-id"]));
+
+/** Пометка у урока: замена или ведёт другой. */
+const lessonTag = l => (l.sub ? "замена" : l.given ? "ведёт другой" : "");
+
+/** Списки учеников: группа → [{ id, personId, name }]. */
+const rosters = {};
+
+let profileKeys = null; // какие поля МЭШ отдаёт об ученике, для диагностики
+
+/** Ученики группы по алфавиту. */
+async function loadRoster(g) {
+  const d = asList(
+    await api("GET", CORE_API + "/student_profiles", {
+      q: {
+        academic_year_id: academicYearId(),
+        group_ids: g,
+        with_groups: true,
+        with_deleted: false,
+        per_page: 150,
+        page: 1,
+      },
+    }),
+  );
+  profileKeys = d[0] ? Object.keys(d[0]) : profileKeys;
+  return d
+    .map(p => ({
+      id: p.id,
+      personId: p.person_id || p.student_person_id || (p.person && p.person.id) || null,
+      groupId: g,
+      name: p.short_name || p.full_name || p.user_name || "?",
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+}
+
+let otherRosters = Promise.resolve(); // списки остальных классов дня, догружаются после открытия
+
+/** Списки всех классов дня. Команда ищет фамилию по всему дню, по неполным спискам она выбрала бы не того. */
+async function allRostersReady() {
+  await otherRosters;
+  for (const g of new Set(state.lessons.map(l => l.groupId))) {
+    state.students[g] = state.students[g] || (rosters[g] = rosters[g] || (await loadRoster(g)));
+  }
+}
+
+let dayLoadId = 0; // номер последней загрузки дня: ответы отменённой не нужны
+
+/** «Не ждать»: остаёмся на прежнем дне. Ответы, которые ещё придут, отбросим. */
+function cancelDayLoad() {
+  dayLoadId++;
+  state.loading = state.softSwitch = state.slowLoad = false;
+  state.wantedLessonId = state.wantedGroupId = null;
+  state.chosenDate = state.day === today() ? null : state.day;
+  state.message = { t: "Осталась на прежнем дне" };
+  render();
+}
+
+/** Загрузить уроки дня, списки классов и отметки выбранного урока. */
+async function loadDay(force) {
+  if (!isLoggedIn() || state.loading) {
+    return;
+  }
+  const my = ++dayLoadId;
+  state.loading = true;
+  state.slowLoad = false;
+  setTimeout(() => {
+    if (my === dayLoadId && state.loading) {
+      state.slowLoad = true;
+      renderFoot();
+    }
+  }, 5000);
+  render();
+  try {
+    const day = viewedDay();
+    // урок уже известен: его отметки просим сразу, не дожидаясь расписания
+    const wanted = state.wantedLessonId;
+    const early = wanted ? loadMarks(wanted).catch(() => null) : null;
+    const raw = asList(
+      await api("GET", PLAN_API + "/schedule_items", {
+        q: {
+          academic_year_id: academicYearId(),
+          teacher_id: authHeaders["profile-id"],
+          from: day,
+          to: day,
+          with_group_class_subject_info: true,
+          with_lesson_info: true,
+          with_course_calendar_info: true,
+          page: 1,
+          per_page: 1000,
+        },
+      }),
+    );
+    if (my !== dayLoadId) {
+      return;
+    }
+    noteLoadTime("schedule");
+    const lessons = raw
+      .map(i => {
+        let begin = i.begin_time;
+        const dur = i.duration || 45;
+        if (!begin && Array.isArray(i.time)) {
+          begin = pad2(i.time[0]) + ":" + pad2(i.time[1]);
+        }
+        if (!begin && i.iso_date_time) {
+          begin = i.iso_date_time.slice(11, 16);
+        }
+        begin = String(begin || "").slice(0, 5);
+        const e = core.mins(begin) + dur;
+        return {
+          id: i.id,
+          groupId: i.group_id,
+          group: i.group_name || "?",
+          subjectId: i.subject_id,
+          subject: i.subject_name || "",
+          begin,
+          end: String(i.end_time || "").slice(0, 5) || pad2(Math.floor(e / 60)) + ":" + pad2(e % 60),
+          theme: themeFromScheduleItem(i),
+          num: +i.study_ordinal || null,
+          sub: isSubstitution(i),
+          given: isGivenAway(i),
+          raw: i,
+        };
+      })
+      .filter(l => l.id && l.groupId)
+      .sort((a, b) => a.begin.localeCompare(b.begin) || (a.sub || a.given) - (b.sub || b.given)); // в одно время свой урок первым
+    const students = {};
+    const n = day < today() ? 1440 : day > today() ? -1 : minuteNow();
+    const keep =
+      lessons.find(l => l.id === (state.wantedLessonId || state.selectedLessonId)) ||
+      (state.wantedGroupId && lessons.find(l => l.groupId === state.wantedGroupId));
+    const cur =
+      keep ||
+      lessons.find(l => core.mins(l.begin) <= n && n <= core.mins(l.end)) ||
+      lessons.find(l => core.mins(l.begin) > n) ||
+      lessons[lessons.length - 1];
+    // Ждём только список открытого класса, остальные догрузятся сами: один медленный класс не держит весь день
+    const roster = async g => {
+      if (!rosters[g] || force) {
+        rosters[g] = await loadRoster(g);
+      }
+      students[g] = rosters[g];
+    };
+    if (cur) {
+      await roster(cur.groupId);
+    }
+    if (my !== dayLoadId) {
+      return;
+    }
+    noteLoadTime("rosters");
+    const others = [...new Set(lessons.map(l => l.groupId))].filter(g => !students[g]);
+    otherRosters = Promise.all(others.map(g => roster(g).catch(() => {})));
+    Object.assign(state, {
+      day,
+      lessons,
+      students,
+      marks: {},
+      selectedLessonId: cur ? cur.id : null,
+      plan: null,
+      daySummary: null,
+    });
+    state.lessonSlot = currentLessonBegin();
+    const known = cur && cur.id === wanted ? await early : null;
+    if (known && absences[wanted] && my === dayLoadId) {
+      state.marks[wanted] = known;
+    } else if (cur && my === dayLoadId) {
+      await loadMarks(cur.id);
+    }
+    if (my !== dayLoadId) {
+      return;
+    }
+    if (state.message && state.message.load) {
+      state.message = null;
+    }
+  } catch (e) {
+    if (my !== dayLoadId) {
+      return;
+    }
+    state.message = { bad: 1, load: 1, t: "Не загрузила уроки: " + e.message };
+  }
+  state.loading = state.slowLoad = false;
+  state.lessonSetup = null;
+  render();
+  setupSelectedLesson();
+  loadMarkCount(lessonById(state.selectedLessonId));
+  if (state.tab === "day") {
+    loadDaySummary();
+  }
+  noteLoadTime("day");
+  if (!state.restored) {
+    state.restored = true;
+    chooseLessonsView();
+  }
+  ensureMyClasses(); // не ждём очередной проверки
+  setTimeout(prefetchHomework, 1200);
+}
+
+/** Урок открытого дня по id. */
+const lessonById = id => state.lessons.find(l => l.id === id);
+
+/** Ученики урока. */
+const studentsOfLesson = lid => state.students[(lessonById(lid) || {}).groupId] || [];
+
+/** Открыт день, который ещё не наступил. */
+const isFutureDay = () => state.day > today();
+
+/**
+ * Открыть день; id — урок, который нужно выбрать; fromMesh — идём следом за МЭШ, журнал там не переключаем;
+ * otherClass — покажем другой класс, прежний на время загрузки прячем.
+ */
+function openDay(day, id, fromMesh, otherClass) {
+  if (state.loading || state.busy || pendingClicks.size || !/^20[2-9]\d-/.test(day || "")) {
+    return;
+  }
+  catchUpNeeded = false;
+  state.carriedClass = null;
+  state.chosenDate = day === today() ? null : day;
+  planVersion++;
+  state.plan = null;
+  state.hint = null;
+  state.message = null;
+  state.calendarMonth = null;
+  state.homeworkOpen = {};
+  const was = state.day && state.day !== day ? state.day : null;
+  const cur = lessonById(state.selectedLessonId);
+  state.wantedLessonId = id || null;
+  state.wantedGroupId = cur ? cur.groupId : null;
+  state.softSwitch = state.lessons.length > 0 && !otherClass;
+  if (!state.softSwitch) {
+    state.lessonSetup = null;
+    state.day = null;
+    state.selectedLessonId = null;
+  }
+  const loaded = loadDay();
+  const my = dayLoadId;
+  return loaded.then(() => {
+    if (my !== dayLoadId) {
+      return; // не дождались и ушли
+    }
+    state.softSwitch = false;
+    state.wantedLessonId = state.wantedGroupId = null;
+    if (state.day !== day && was) {
+      state.chosenDate = was === today() ? null : was;
+      render();
+      return;
+    }
+    render();
+    return state.tab === "day" || fromMesh ? null : openJournal(lessonById(state.selectedLessonId));
+  });
+} // в «Дне» листаем дни, журнал МЭШ не трогаем
+
+// Стрелки перескакивают дни без уроков
+async function stepDay(dir) {
+  state.calendarMonth = null;
+  if (state.loading || state.busy || pendingClicks.size) {
+    return;
+  }
+  const base = viewedDay();
+  const a = shiftDay(base, dir);
+  const b = shiftDay(base, dir * 21);
+  state.loading = true;
+  render();
+  let to = null;
+  let err = null;
+  try {
+    const ds = (
+      await loadSchedule({ teacher_id: authHeaders["profile-id"], from: dir > 0 ? a : b, to: dir > 0 ? b : a })
+    )
+      .map(dayOfItem)
+      .filter(d => (dir > 0 ? d > base : d && d < base))
+      .sort();
+    to = dir > 0 ? ds[0] : ds[ds.length - 1];
+  } catch (e) {
+    err = e;
+  }
+  state.loading = false;
+  if (to) {
+    return openDay(to);
+  }
+  state.message = err
+    ? { bad: 1, t: err.message }
+    : { t: `В ближайшие три недели ${dir > 0 ? "после" : "до"} этого дня уроков нет. Выбери дату в календаре.` };
+  render();
+}
+
+/** Выбрать урок и догрузить его отметки. */
+async function selectLesson(id) {
+  lastTouchAt = Date.now();
+  catchUpNeeded = false;
+  state.carriedClass = null;
+  state.lessonSlot = currentLessonBegin();
+  if (id !== state.selectedLessonId && state.postponeMode) {
+    state.message = { t: "Другой урок: «Отложить» выключено, отметки снова идут в МЭШ." };
+  }
+  state.postponeMode = state.pointMode = state.formPickerOpen = false;
+  state.closingPoint = null;
+  state.homeworkOpen = {};
+  state.selectedLessonId = id;
+  planVersion++;
+  state.plan = null;
+  render();
+  const g = lessonById(id).groupId;
+  if (!state.marks[id] || !state.students[g]) {
+    try {
+      const students = state.students;
+      await Promise.all([
+        state.marks[id] || loadMarks(id),
+        students[g] || (async () => (students[g] = rosters[g] = rosters[g] || (await loadRoster(g))))(),
+      ]);
+    } catch (e) {
+      state.message = { bad: 1, t: e.message };
+    }
+  }
+  if (state.commandText.trim()) {
+    previewCommand(false);
+  } else {
+    render();
+  }
+  setupSelectedLesson();
+  loadMarkCount(lessonById(id));
+}
+
+// ===== src/page/journal/marks-and-absences.js =====
+/**
+ * Чтение отметок и «Н» урока. Урок, который прочитан не полностью, показывать как пустой нельзя: см. isLessonLoaded.
+ */
+
+let requestCounter = 0;
+
+const latestMarksRequest = {};
+const latestAbsencesRequest = {};
+
+// Список можно нажимать, только когда прочитаны и отметки, и Н: иначе пустое место выглядит как «все на уроке»
+const isLessonLoaded = id => !!(state.marks[id] && absences[id]);
+const readingNow = new Map();
+
+/** Отметки урока: state.marks[id][ученик] = [{ id, v, form }]. */
+async function loadMarks(lid, only) {
+  readingNow.set(lid, (readingNow.get(lid) || 0) + 1);
+  try {
+    return await loadMarksOnce(lid, only);
+  } finally {
+    readingNow.set(lid, readingNow.get(lid) - 1);
+  }
+}
+
+/** Прочитать урок заново после сбоя. */
+async function reloadLesson(id) {
+  state.message = null;
+  const p = loadMarks(id).catch(e => {
+    state.message = { bad: 1, t: e.message };
+  });
+  render();
+  await p;
+  state.lessonSetup = null;
+  render();
+  setupSelectedLesson();
+  loadMarkCount(lessonById(id));
+}
+
+async function loadMarksOnce(lid, only) {
+  const by = {};
+  const my = ++requestCounter;
+  const raw = asList(await api("GET", CORE_API + "/marks", { q: { schedule_lesson_id: lid } }));
+  const fresh = my > (latestMarksRequest[lid] || 0);
+  if (fresh) {
+    latestMarksRequest[lid] = my;
+    seenMarksByLesson[lid] = raw;
+  }
+  for (const m of raw) {
+    if (m.deleted_by != null || !m.student_profile_id) {
+      continue;
+    }
+    rememberTheme(lid, themeIdIn(m));
+    (by[m.student_profile_id] = by[m.student_profile_id] || []).push({
+      id: m.id,
+      v: String(m.name ?? "?"),
+      form: m.control_form_id,
+      until: pointUntil(m), // у точки — срок, у обычной отметки null
+    });
+  }
+  if (!only) {
+    await loadAbsences(lid);
+  }
+  if (fresh && my === latestMarksRequest[lid]) {
+    state.marksLoadedAt[lid] = Date.now();
+    state.marks[lid] = by;
+    const setup = state.lessonSetup;
+    if (setup && setup.lid === lid && !setup.form) {
+      setup.form = formOfLesson(lessonById(lid), setup.forms); // отметки пришли позже видов работ
+    }
+  }
+  return by;
+}
+
+// Отсутствия: урок → ученик → {id, reason}. null — прочитать не удалось.
+const absences = {};
+
+async function loadAbsences(lid) {
+  const my = ++requestCounter;
+  try {
+    const m = {};
+    for (const a of asList(await api("GET", CORE_API + "/attendances", { q: { schedule_lesson_ids: lid } }))) {
+      if (a.student_profile_id && a.deleted_by == null) {
+        m[a.student_profile_id] = { id: a.id, reason: a.absence_reason_id };
+      }
+    }
+    if (my > (latestAbsencesRequest[lid] || 0)) {
+      latestAbsencesRequest[lid] = my;
+      absences[lid] = m;
+    }
+    return m;
+  } catch (e) {
+    absences[lid] = null;
+    if (e.status === 401) {
+      throw e;
+    }
+    return null;
+  }
+}
+
+// Код 2 отправляет сам МЭШ, когда «Н» ставит учитель (проверено по записи). Код 1 — уважительная, её ставит не учитель: не трогаем.
+const REASON_BY_TEACHER = 2;
+const isExcusedAbsence = a => !!a && a.reason !== REASON_BY_TEACHER;
+
+const EXCUSED_WARNING =
+  "Уважительная причина. Убрать можно, но вернуть уважительную учитель уже не сможет, только поставить обычную Н.";
+
+// ===== src/page/journal/work-forms.js =====
+/**
+ * Виды работ (control_forms) и подготовка урока к выставлению: вид, шкала, тема.
+ */
+
+/** Ступень обучения, от неё зависят виды работ. */
+const gradeLevel = l => {
+  const c = +l.raw.class_level || +(core.classOf(l.group) || "0").split("-")[0];
+  return c >= 10 ? 3 : c >= 5 ? 2 : c >= 1 ? 1 : null;
+};
+
+/** Название вида работы по id. */
+const workFormName = (l, id) =>
+  ((state.forms[workFormsKey(l)] || []).find(f => f.id === id) || {}).name || "другой вид работы";
+
+const workFormsKey = l => l.subjectId + "/" + gradeLevel(l);
+
+// Какие формы и шкалы реально стоят в журнале этой группы: форма → {gs, n, today}
+function usedWorkForms(l) {
+  const m = {};
+  const once = new Set();
+  const add = o => {
+    if (
+      !o.control_form_id ||
+      !o.grade_system_id ||
+      !o.student_profile_id ||
+      o.deleted_by != null ||
+      String(o.group_id) !== String(l.groupId) ||
+      once.has(o.id)
+    ) {
+      return;
+    }
+    once.add(o.id);
+    const e = (m[o.control_form_id] = m[o.control_form_id] || { gs: o.grade_system_id, n: 0, today: 0 });
+    e.n++;
+    if (o.schedule_lesson_id === l.id) {
+      e.today++;
+    }
+  };
+  seenResponses.forEach(x => walkObjects(x.d, add));
+  Object.values(seenMarksByLesson).flat().forEach(add);
+  return m;
+}
+
+/** Шкала пятибалльная. */
+const isFivePointScale = x => {
+  const g = x.grade_system || {};
+  const t = g.type || g.grade_system_type || x.grade_system_type;
+  return !t || t === "five";
+};
+
+/** Виды работ для предмета и ступени. */
+async function loadWorkForms(l) {
+  const k = workFormsKey(l);
+  const lv = gradeLevel(l);
+  if (!state.forms[k] || !state.forms[k].length) {
+    const site = seenWorkForms
+      .filter(x => x.subject === String(l.subjectId) && (!x.level || x.level === String(lv)))
+      .pop();
+    let raw = site ? site.d : [];
+    let src = "site";
+    if (!raw.length) {
+      const base = {
+        academic_year_id: academicYearId(),
+        subject_id: l.subjectId,
+        with_grade_system: true,
+        with_deleted: false,
+        page: 1,
+        per_page: 1000,
+      };
+      raw = asList(
+        await api("GET", CORE_API + "/control_forms", { q: lv ? { ...base, education_level_id: lv } : base }),
+      );
+      src = "level";
+      if (!raw.length && lv) {
+        raw = asList(await api("GET", CORE_API + "/control_forms", { q: base }));
+        src = "any";
+      }
+    }
+    const ids = new Set();
+    raw = raw.filter(x => x.id && x.grade_system_id && !x.deleted_at);
+    if (raw.some(isFivePointScale)) {
+      raw = raw.filter(isFivePointScale);
+    }
+    state.forms[k] = raw
+      .filter(x => !ids.has(x.id) && ids.add(x.id))
+      .map(x => ({ id: x.id, name: x.name || "?", gs: x.grade_system_id, src }));
+  }
+  const u = usedWorkForms(l);
+  const names = new Map();
+  // Одинаковые названия: оставляем тот вариант, который уже стоит в журнале
+  for (const f of state.forms[k]) {
+    const o = names.get(f.name);
+    if (!o || (u[f.id] && !u[o.id])) {
+      names.set(f.name, f);
+    }
+  }
+  return [...names.values()].map(f => (u[f.id] ? { ...f, gs: u[f.id].gs, today: u[f.id].today, n: u[f.id].n } : f));
+}
+
+const chosenForms = {}; // урок → вид работы, который учитель выбрал сам
+
+/** За что отметки на этом уроке: где их больше всего. Отметок нет — выбранное учителем или "" (спросим, сами не угадываем). */
+function formOfLesson(l, forms) {
+  const count = {};
+  Object.values(state.marks[l.id] || {})
+    .flat()
+    .filter(m => /^[2-5]$/.test(m.v) && forms.some(f => f.id === m.form))
+    .forEach(m => {
+      count[m.form] = (count[m.form] || 0) + 1;
+    });
+  const ids = Object.keys(count).sort((a, b) => count[b] - count[a]);
+  const mine = chosenForms[l.id];
+  return mine && (!ids.length || count[mine]) ? mine : +ids[0] || "";
+}
+
+/** Что предложить, когда отметок ещё нет: последний выбранный вид, потом частые в этом классе. С загрузкой фото не предлагаем. */
+function suggestedForms(l, forms) {
+  const used = usedWorkForms(l);
+  const last = (settings.get().forms || {})[l.subjectId];
+  const usual = ["практическая работа", "учебное задание", "устный ответ"];
+  const weight = f =>
+    f.id === last
+      ? 1e6
+      : used[f.id]
+        ? 1000 + used[f.id].n
+        : Math.max(0, ...usual.map((w, k) => (core.norm(f.name).includes(w) ? 3 - k : 0)));
+  return forms
+    .filter(f => !photoWarning(f) && weight(f))
+    .sort((a, b) => weight(b) - weight(a))
+    .slice(0, 2);
+}
+
+// Тема и форма контроля для урока
+async function prepareLesson(l) {
+  if (!l.theme) {
+    l.theme = findExactTheme(l);
+  }
+  if (!l.theme && !l.raw2) {
+    const i = await loadGroupScheduleItem(l).catch(e => {
+      if (e.status === 401) {
+        throw e;
+      }
+      return null;
+    });
+    if (i) {
+      l.raw2 = i;
+      l.theme = themeFromScheduleItem(i);
+    }
+  }
+  const forms = await loadWorkForms(l);
+  return { theme: l.theme || "", choices: l.theme ? [] : themeChoices(l), forms, form: formOfLesson(l, forms) };
+}
+
+/** Подготовить выбранный урок: state.lessonSetup. */
+async function setupSelectedLesson() {
+  // настройки над списком
+  const l = lessonById(state.selectedLessonId);
+  if (!l || (state.lessonSetup && state.lessonSetup.lid === l.id && state.lessonSetup.theme)) {
+    return;
+  }
+  try {
+    const x = await prepareLesson(l);
+    if (state.selectedLessonId === l.id) {
+      const keep = state.lessonSetup && state.lessonSetup.lid === l.id ? state.lessonSetup.form : null;
+      state.lessonSetup = { lid: l.id, ...x };
+      if (keep) {
+        state.lessonSetup.form = keep;
+      }
+    }
+  } catch (e) {
+    state.message = { bad: 1, t: e.message };
+  }
+  render();
+}
+
+/** Предупреждение, если к виду работы нужно фото. */
+const photoWarning = f =>
+  !f
+    ? null
+    : core.needsPhoto(f.name)
+      ? `📷 «${f.name}»: по этой форме нужно загрузить фото работ. Программа фото не прикрепляет, загрузи их в МЭШ сама или выбери другую форму.`
+      : core.isControl(f.name)
+        ? "📷 Контрольная: работы загружаются отдельно, как обычно. Программа этого не делает."
+        : null;
+
+// Столбцы урока: виды работ, по которым уже есть отметки, плюс выбранный
+function setWorkForm(L, q, id) {
+  q.form = chosenForms[L.id] = id;
+  lastTouchAt = Date.now();
+  const o = settings.get();
+  (o.forms = o.forms || {})[L.subjectId] = id;
+  settings.set(o);
+  render();
+}
+
+// ===== src/page/journal/quick-buttons.js =====
+/**
+ * Кнопки 5 4 3 2 Н в списке учеников: нажала — поставилось, нажала ещё раз — убралось.
+ */
+
+const pendingClicks = new Set();
+const clickDoneAt = {};
+
+/** Очередь на каждого ученика: его запросы идут строго по одному. */
+const writeQueues = {};
+
+/** Дождаться всех отправок. */
+const allWritesDone = () => Promise.all(Object.values(writeQueues));
+
+/** Тело запроса для отметки. */
+const markBody = m => ({
+  comment: m.comment || "",
+  is_exam: false,
+  is_criterion: false,
+  is_point: !!m.until,
+  point_date: m.until ? toRuDate(m.until) : "",
+  schedule_lesson_id: m.lid,
+  student_profile_id: m.sid,
+  teacher_id: +authHeaders["profile-id"],
+  control_form_id: m.form,
+  weight: m.weight || 1,
+  theme_frame_integration_id: +m.theme,
+  course_lesson_topic_id: null,
+  grade_origins: [{ grade_origin: String(m.v), grade_system_id: m.gs }],
+  grade_system_type: false,
+  mark_type_id: m.until ? 2 : 1,
+});
+
+/**
+ * Нажатие на 5 4 3 2 Н. sure — учитель подтвердил снятие уважительной причины.
+ * again — ещё одна такая же, даже если уже стоит (удержание кнопки).
+ */
+function toggleMark(st, g, sure, again) {
+  if (!again && state.postponeMode && g !== "Н") {
+    return postponeMark(lessonById(state.selectedLessonId), st, g);
+  }
+  lastTouchAt = Date.now();
+  const l = lessonById(state.selectedLessonId);
+  const until = g === "Н" ? null : state.pointMode && !again ? pointDayOf(l.groupId) : null;
+  const key = `${l.id}|${st.id}|${g}`;
+  if (!isLessonLoaded(l.id)) {
+    return render();
+  }
+  if (state.busy || pendingClicks.has(key) || Date.now() - (clickDoneAt[key] || 0) < 700) {
+    return;
+  } // двойной щелчок не считается
+  if (state.day !== viewedDay()) {
+    state.message = { bad: 1, t: "Наступил новый день, загружаю уроки заново." };
+    return loadDay();
+  }
+  const say = (t, bad, diag) => {
+    state.message = { t, bad, diag, reload: !bad };
+  };
+  const both = state.absenceForAllLessons;
+  const adding = again || !!until;
+  const set = state.lessonSetup && state.lessonSetup.lid === l.id ? { ...state.lessonSetup } : null;
+  if (g !== "Н" && set && set.forms.length && !set.form) {
+    state.message = { bad: 1, t: "Сначала выбери, за что отметка: кнопки над списком." };
+    return render();
+  }
+  const reason = REASON_BY_TEACHER;
+  if (g === "Н" && !sure && isExcusedAbsence((absences[l.id] || {})[st.id])) {
+    state.message = {
+      warn: 1,
+      t: `${st.name}. ${EXCUSED_WARNING}`,
+      ask: { t: "Убрать уважительную", go: () => toggleMark(st, g, true) },
+    };
+    return render();
+  }
+  pendingClicks.add(key);
+  state.message = null;
+  render();
+  writeQueues[st.id] = (writeQueues[st.id] || Promise.resolve())
+    .then(async () => {
+      try {
+        if (g === "Н") {
+          const m = await loadAbsences(l.id);
+          if (!m) {
+            throw new MeshError("не смогла прочитать отметки об отсутствии");
+          }
+          if (isExcusedAbsence(m[st.id]) && !sure) {
+            return say(`${st.name}: у него уважительная причина. Нажми ещё раз, если всё равно нужно убрать.`, 1);
+          }
+          const off = !!m[st.id];
+          const lids = [
+            l.id,
+            ...(both ? state.lessons.filter(x => x.groupId === l.groupId && x.id !== l.id).map(x => x.id) : []),
+          ];
+          const made = [];
+          const gone = [];
+          const fail = [];
+          for (const id of lids) {
+            const was = (id === l.id ? m : (await loadAbsences(id)) || {})[st.id];
+            if (!!was !== off || (isExcusedAbsence(was) && id !== l.id)) {
+              continue;
+            }
+            let err = null;
+            try {
+              if (off) {
+                await api("DELETE", `${CORE_API}/attendances/${was.id}`);
+              } else {
+                await api("POST", CORE_API + "/attendances", {
+                  body: {
+                    absence_reason_id: reason,
+                    schedule_lesson_id: id,
+                    student_profile_id: st.id,
+                    teacher_id: +authHeaders["profile-id"],
+                  },
+                });
+              }
+            } catch (e) {
+              err = e;
+            }
+            const now = await loadAbsences(id);
+            if (!now) {
+              throw new MeshError("не смогла проверить, посмотри в журнале");
+            }
+            if (!!now[st.id] === off) {
+              fail.push(err ? err.message : "МЭШ не сохранил");
+            } else if (off) {
+              if (!isExcusedAbsence(was)) {
+                gone.push({ lid: id, sid: st.id, reason: was.reason });
+              }
+            } else {
+              made.push({ id: now[st.id].id, lid: id });
+            }
+          }
+          if (made.length || gone.length) {
+            state.undoStack.push({
+              lid: l.id,
+              ids: [],
+              abs: made,
+              back: gone,
+              t: `${st.name} — ${off ? "убрана " : ""}Н`,
+            });
+          }
+          fail.length
+            ? say(`✕ ${st.name}, Н: ${fail[0]}`, 1, 1)
+            : say(`✓ ${st.name} — ${off ? (isExcusedAbsence(m[st.id]) ? "уважительная Н убрана" : "Н убрана") : "Н"}`);
+        } else {
+          const x = set || { lid: l.id, ...(await prepareLesson(l)) };
+          const f = x.forms.find(q => q.id === x.form);
+          if (!f) {
+            return say("Сначала выбери вид работы над списком.", 1);
+          }
+          const mine = (await loadMarks(l.id, true))[st.id] || [];
+          const ids = new Set(mine.map(m => m.id));
+          const same = adding
+            ? []
+            : mine.filter(m => m.v === String(g) && m.form === f.id && !m.until).sort((a, c) => c.id - a.id);
+          let err = null;
+          if (same.length) {
+            const raw = (seenMarksByLesson[l.id] || []).find(m => m.id === same[0].id);
+            if (!raw) {
+              return say(`${st.name}: журнал как раз обновился, нажми ещё раз.`, 1);
+            }
+            if (
+              raw.is_exam ||
+              raw.is_point ||
+              raw.is_criterion ||
+              raw.has_attachments ||
+              (raw.mark_type_id && raw.mark_type_id !== 1)
+            ) {
+              return say(
+                `${st.name}, ${g}: это особая отметка (с файлом, точкой или за экзамен). Убери её в самом МЭШ.`,
+                1,
+              );
+            }
+            try {
+              await api("DELETE", `${CORE_API}/marks/${raw.id}`);
+            } catch (e) {
+              err = e;
+            }
+            if (((await loadMarks(l.id, true))[st.id] || []).some(m => m.id === raw.id)) {
+              return say(`✕ ${st.name}: ${g} не убралась` + (err ? ` (${err.message})` : ""), 1, 1);
+            }
+            state.undoStack.push({
+              lid: l.id,
+              ids: [],
+              marks:
+                themeIdIn(raw) && raw.control_form_id && raw.grade_system_id
+                  ? [
+                      {
+                        lid: l.id,
+                        sid: st.id,
+                        v: g,
+                        form: raw.control_form_id,
+                        gs: raw.grade_system_id,
+                        theme: themeIdIn(raw),
+                        weight: raw.weight,
+                        comment: raw.comment,
+                      },
+                    ]
+                  : [],
+              t: `${st.name} — убрана ${g}`,
+            });
+            say(`✓ ${st.name} — ${g} убрана (${f.name})`);
+          } else {
+            if (!x.theme) {
+              return say(
+                x.choices.length
+                  ? "Сначала выбери тему урока над списком."
+                  : `Не нашла тему этого урока. Обнови страницу, а если не поможет, ${REPORT.send}.`,
+                1,
+                !x.choices.length,
+              );
+            }
+            try {
+              await api("POST", CORE_API + "/marks", {
+                body: markBody({ lid: l.id, sid: st.id, v: g, form: f.id, gs: f.gs, theme: x.theme, until }),
+              });
+            } catch (e) {
+              err = e;
+            }
+            const got = ((await loadMarks(l.id, true))[st.id] || []).find(
+              m => !ids.has(m.id) && m.v === String(g) && (m.until || null) === until,
+            );
+            if (!got) {
+              return say(`✕ ${st.name}, ${g}: ${err ? err.message : "в журнале не появилась"}`, 1, 1);
+            }
+            // такая же ждала своей очереди: дождалась
+            const later = until || again ? [] : postponedLike(l, st, g, f.name).slice(0, 1);
+            updatePostponed(a => a.filter(x => !later.some(y => y.id === x.id)));
+            state.undoStack.push({ lid: l.id, ids: [got.id], later, t: `${st.name} — ${until ? "точка " : ""}${g}` });
+            say(
+              `✓ ${st.name} — ${until ? `точка ${g} до ${shortDay(until)}` : g} (${later.length ? "была отложена" : f.name})` +
+                (photoWarning(f) ? "\n📷 Не забудь загрузить фото работ." : ""),
+            );
+          }
+        }
+      } catch (e) {
+        say(`${st.name}, ${g}: ${e.message}`, 1, 1);
+      }
+    })
+    .finally(() => {
+      pendingClicks.delete(key);
+      clickDoneAt[key] = Date.now();
+      if (g !== "Н") {
+        recountSoon();
+      }
+      render();
+    });
+}
+
+// ===== src/page/journal/points.js =====
+/**
+ * Точки: предполагаемая отметка со сроком. Ученик сдал — ставим настоящую, не сдал — МЭШ в этот день сам делает её обычной.
+ *
+ * Пока срок не прошёл, точка не идёт ни в минимум, ни в средний балл. Закрываем её двумя проверенными запросами:
+ * сначала ставим настоящую отметку, потом убираем точку. Если второе не выйдет, отметка ученика не потеряется.
+ *
+ * Точка здесь: { id, sid, name, gid, group, lid, v, until, form, gs, theme, weight, comment }.
+ */
+
+/** До какого дня точка ждёт, или null, если это обычная отметка (в том числе бывшая точка). */
+function pointUntil(raw) {
+  const until = raw.is_point ? core.isoDate(raw.point_date) : null;
+  return until && until >= today() ? until : null;
+}
+
+/** «29.12». */
+const shortDay = day => day.split("-").reverse().slice(0, 2).join(".");
+
+/** Запись МЭШ → точка. */
+const toPoint = (raw, l) => ({
+  id: raw.id,
+  sid: raw.student_profile_id,
+  name: ((rosters[l.groupId] || []).find(s => s.id === raw.student_profile_id) || {}).name || "Ученик",
+  gid: l.groupId,
+  group: l.group,
+  lid: raw.schedule_lesson_id,
+  v: String(raw.name),
+  until: pointUntil(raw),
+  form: raw.control_form_id,
+  gs: raw.grade_system_id,
+  theme: themeIdIn(raw),
+  weight: raw.weight,
+  comment: raw.comment,
+});
+
+/** Запомнить точки группы: список виден в «Делах» и после F5. */
+function rememberPoints(gid, list) {
+  const o = settings.get();
+  const all = (o.points = o.points || {});
+  if (!list.length && !all[gid]) {
+    return;
+  }
+  if (list.length) {
+    all[gid] = list;
+  } else {
+    delete all[gid];
+  }
+  settings.set(o);
+}
+
+/** Все известные точки, ближайший срок сверху. */
+const allPoints = () =>
+  Object.values(settings.get().points || {})
+    .flat()
+    .filter(p => p.until >= today())
+    .sort((a, b) => a.until.localeCompare(b.until) || a.name.localeCompare(b.name, "ru"));
+
+/** Срок сегодня или завтра. */
+const isPointDueSoon = p => p.until <= shiftDay(today(), 1);
+
+const knownPointsOf = (l, sid) => allPoints().filter(p => p.gid === l.groupId && p.sid === sid);
+
+/** Точки ученика во всём классе. По открытому уроку верим самому уроку: он прочитан только что. */
+function pointsOf(l, sid) {
+  const open = lessonById(state.selectedLessonId);
+  const raw = open && open.groupId === l.groupId ? seenMarksByLesson[open.id] : null;
+  if (!raw) {
+    return knownPointsOf(l, sid);
+  }
+  const here = raw
+    .filter(m => m.deleted_by == null && m.student_profile_id === sid && pointUntil(m))
+    .map(m => toPoint({ ...m, schedule_lesson_id: open.id }, open));
+  return [...knownPointsOf(l, sid).filter(p => p.lid !== open.id), ...here];
+}
+
+// Срок: выбранный учителем или следующий урок класса
+const chosenPointDays = {};
+const nextLessonDays = {}; // группа → { day: когда спрашивали, next: день или null }
+
+/** Узнать следующий урок класса. */
+async function loadNextLessonDay(gid) {
+  if (nextLessonDays[gid] && nextLessonDays[gid].day === today()) {
+    return;
+  }
+  const items = await loadSchedule({ group_ids: gid, from: shiftDay(today(), 1), to: shiftDay(today(), 45) });
+  const next = items
+    .filter(i => !i.cancelled && String(i.group_id) === String(gid))
+    .map(dayOfItem)
+    .filter(d => d > today())
+    .sort()[0];
+  nextLessonDays[gid] = { day: today(), next: next || null };
+}
+
+const nextLessonDay = gid => (nextLessonDays[gid] || {}).next || null;
+const pointDayOf = gid => {
+  const chosen = chosenPointDays[gid];
+  return chosen && chosen > today() ? chosen : nextLessonDay(gid) || shiftDay(today(), 7);
+};
+
+/** Учитель выбрал срок в календаре. Возвращает false, если день не подходит. */
+function choosePointDay(gid, day) {
+  if (day <= today()) {
+    state.message = { bad: 1, t: "Срок точки должен быть позже сегодняшнего дня." };
+    render();
+    return false;
+  }
+  chosenPointDays[gid] = day;
+  return true;
+}
+
+/** Закрыть точку настоящей отметкой g; g = null — просто убрать. */
+function closePoint(p, g) {
+  const key = `point|${p.id}`;
+  if (state.busy || pendingClicks.has(key)) {
+    return;
+  }
+  const say = (t, bad) => {
+    state.message = { t, bad, diag: bad, reload: !bad };
+  };
+  const openedOn = state.selectedLessonId;
+  state.closingPoint = null;
+  pendingClicks.add(key);
+  state.message = null;
+  render();
+  writeQueues[p.sid] = (writeQueues[p.sid] || Promise.resolve())
+    .then(async () => {
+      const mine = async () => (await loadMarks(p.lid, true))[p.sid] || [];
+      const before = await mine();
+      if (!before.some(m => m.id === p.id && m.until)) {
+        forgetPoint(p);
+        return say(`${p.name}: этой точки в журнале уже нет.`, 1);
+      }
+      let added = null;
+      if (g !== null) {
+        if (!p.theme || !p.form || !p.gs) {
+          return say(`${p.name}: не вижу темы этой точки, закрой её в самом МЭШ.`, 1);
+        }
+        let err = null;
+        try {
+          await api("POST", CORE_API + "/marks", { body: markBody({ ...p, v: g, until: null }) });
+        } catch (e) {
+          err = e;
+        }
+        added = (await mine()).find(m => !before.some(x => x.id === m.id) && m.v === String(g) && !m.until);
+        if (!added) {
+          return say(`✕ ${p.name}, ${g}: ${err ? err.message : "в журнале не появилась"}. Точка осталась как была.`, 1);
+        }
+      }
+      let err = null;
+      try {
+        await api("DELETE", `${CORE_API}/marks/${p.id}`);
+      } catch (e) {
+        err = e;
+      }
+      if ((await mine()).some(m => m.id === p.id)) {
+        if (added) {
+          state.undoStack.push({ lid: p.lid, at: openedOn, ids: [added.id], t: `${p.name} — ${g}` });
+        }
+        return say(
+          `${p.name}: ${added ? `${g} поставила, но точка` : "точка"} не убралась${err ? ` (${err.message})` : ""}. Убери её в самом МЭШ.`,
+          1,
+        );
+      }
+      forgetPoint(p);
+      state.undoStack.push({
+        lid: p.lid,
+        at: openedOn,
+        ids: added ? [added.id] : [],
+        marks: p.theme && p.form && p.gs ? [p] : [],
+        t: `${p.name} — точка ${added ? `закрыта, ${g}` : "снята"}`,
+      });
+      say(added ? `✓ ${p.name} — ${g}, точка закрыта` : `✓ ${p.name} — точка убрана`);
+    })
+    .catch(e => say(`${p.name}: ${e.message}`, 1))
+    .finally(() => {
+      pendingClicks.delete(key);
+      const l = lessonById(state.selectedLessonId);
+      if (l && l.groupId === p.gid) {
+        recountSoon();
+      } else {
+        delete markCounts[p.gid];
+      }
+      render();
+    });
+}
+
+const forgetPoint = p =>
+  rememberPoints(
+    p.gid,
+    ((settings.get().points || {})[p.gid] || []).filter(x => x.id !== p.id),
+  );
+
+/** Значок «•2». Нажатие открывает в той же строке «Сдал на…», второе — закрывает. */
+const pointBadge = p =>
+  el(
+    "button",
+    {
+      className: "cnt dot",
+      "aria-label": `Точка ${p.v} до ${shortDay(p.until)}: ${p.name}`,
+      "aria-expanded": String(state.closingPoint === p.id),
+      title: `Точка: не сдаст до ${shortDay(p.until)}, и отметка станет обычной ${p.v}. Сдал — нажми`,
+      disabled: state.busy || pendingClicks.has(`point|${p.id}`),
+      onclick: () => {
+        state.closingPoint = state.closingPoint === p.id ? null : p.id;
+        render();
+      },
+    },
+    "•" + p.v,
+  );
+
+/** Кнопки «сдал на 5 4 3 2» и крестик. */
+const closingButtons = p => [
+  [5, 4, 3, 2].map(g =>
+    el(
+      "button",
+      { className: "dot", "aria-label": `${p.name} сдал на ${g}`, onclick: () => closePoint(p, g) },
+      String(g),
+    ),
+  ),
+  el(
+    "button",
+    {
+      "aria-label": `Убрать точку без отметки: ${p.name}`,
+      title: "Убрать точку без отметки",
+      onclick: () => closePoint(p, null),
+    },
+    "×",
+  ),
+];
+
+// ===== src/page/journal/command.js =====
+/**
+ * Команда текстом или голосом: разбор → предпросмотр (state.plan) → отправка → проверка по журналу.
+ */
+
+let planVersion = 0;
+
+let previewTimer = null;
+
+function growInput() {
+  if (!ui) {
+    return;
+  }
+  ui.inp.style.height = "auto";
+  ui.inp.style.height = Math.min(110, Math.max(40, ui.inp.scrollHeight + 2)) + "px";
+}
+
+function setCommandText(t) {
+  state.commandText = t;
+  if (ui) {
+    ui.inp.value = t;
+    growInput();
+  }
+}
+
+/** Учитель печатает команду. */
+function onCommandInput(t, now) {
+  growInput();
+  lastTouchAt = Date.now();
+  state.commandText = t;
+  planVersion++;
+  state.plan = null;
+  state.hint = null;
+  if (state.message && !state.message.load) {
+    state.message = null;
+  }
+  clearTimeout(previewTimer);
+  render();
+  if (t.trim()) {
+    previewTimer = setTimeout(() => previewCommand(false), now ? 0 : 300);
+  }
+}
+
+// Разбор прямо во время набора. В журнал здесь ничего не отправляется.
+async function previewCommand(strict) {
+  clearTimeout(previewTimer);
+  const my = ++planVersion;
+  const text = state.commandText;
+  if (state.busy) {
+    return;
+  }
+  state.plan = null;
+  state.hint = null;
+  if (!isLoggedIn() || !state.lessons.length || state.day !== viewedDay()) {
+    await loadDay();
+  }
+  if (my !== planVersion) {
+    return;
+  }
+  if (!state.lessons.length) {
+    if (strict) {
+      state.message = state.message || {
+        bad: 1,
+        t: isLoggedIn()
+          ? "В этот день уроков в расписании нет."
+          : "Открой журнал или расписание в МЭШ, чтобы я увидела вход.",
+      };
+    }
+    return render();
+  }
+  if (/(^|\s)(за|по)\s/i.test(text) && !Object.keys(state.forms).length) {
+    await setupSelectedLesson();
+    if (my !== planVersion) {
+      return;
+    }
+  }
+  try {
+    await allRostersReady();
+  } catch (e) {
+    state.message = { bad: 1, t: "Не загрузились списки классов этого дня: " + e.message };
+    return render();
+  }
+  if (my !== planVersion) {
+    return;
+  }
+  const sv = text.match(/^\s*(запомни|запомнить|отложи|отложить|обещала|обещаю)(?=[\s:,])[\s:,]*/i);
+  const save = !!sv;
+  const r = core.resolve(
+    core.parse(
+      sv ? text.slice(sv[0].length) : text,
+      Object.values(state.students).flat(),
+      Object.values(state.forms)
+        .flat()
+        .map(f => f.name),
+    ),
+    state.lessons,
+    state.selectedLessonId,
+    minuteOfViewedDay(),
+  );
+  if (r.error) {
+    if (strict) {
+      state.message = { bad: 1, t: r.error };
+    } else {
+      state.hint = r.error;
+    }
+    return render();
+  }
+  r.keep = save;
+  if (r.point) {
+    if (save) {
+      state.message = { bad: 1, t: "Точку отложить нельзя: она сразу стоит в МЭШ и ждёт срока." };
+      return render();
+    }
+    if (r.point.d) {
+      r.until = core.pointDay(r.point, today());
+      if (!r.until) {
+        state[strict ? "message" : "hint"] = strict
+          ? { bad: 1, t: "Такого срока впереди нет. Проверь число." }
+          : "Такого срока впереди нет. Проверь число.";
+        return render();
+      }
+    }
+  }
+  return fillPlan(r, my);
+}
+
+// ===== src/page/journal/plan.js =====
+/**
+ * План: что поставим и куда. Заполняем данными МЭШ, решаем, можно ли отправлять. Показывает его panel/plan-card.js.
+ */
+
+/** Дополнить план данными МЭШ: вид работы, тема, что уже стоит. */
+async function fillPlan(r, my) {
+  state.message = null;
+  r.at = Date.now();
+  state.plan = r;
+  if (r.kind !== "marks") {
+    return render();
+  }
+  if (r.keep && r.items.some(i => i.grade === "Н" || i.del)) {
+    state.plan = null;
+    state.message = { bad: 1, t: "Отложить можно только отметку, не «Н»." };
+    return render();
+  }
+  r.lines = r.items.map(i => ({ ...i, pick: i.cands.length === 1 ? i.cands[0].id : "" }));
+  r.many = r.all !== undefined;
+  r.away = [];
+  r.have = [];
+  r.grades = r.lines.some(l => l.grade !== "Н" && !l.del);
+  r.abs = r.lines.some(l => l.grade === "Н" && !l.del);
+  r.anyAbs = r.lines.some(l => l.grade === "Н");
+  r.killMark = r.lines.some(l => l.del && l.grade !== "Н");
+  r.forms = [];
+  r.wait = true;
+  r.twin = state.lessons.filter(l => l.groupId === r.lesson.groupId && l.id !== r.lesson.id);
+  render();
+  try {
+    if (
+      !state.marks[r.lesson.id] ||
+      Date.now() - state.marksLoadedAt[r.lesson.id] > 15000 ||
+      (r.grades && !r.lesson.theme)
+    ) {
+      await loadMarks(r.lesson.id);
+    }
+    if (r.anyAbs) {
+      for (const l of r.twin) {
+        if (!absences[l.id]) {
+          await loadAbsences(l.id);
+        }
+      }
+      if (!absences[r.lesson.id]) {
+        await loadAbsences(r.lesson.id);
+      }
+    }
+    if (r.grades || r.killMark) {
+      Object.assign(r, await prepareLesson(r.lesson));
+      if (state.lessonSetup && state.lessonSetup.lid === r.lesson.id && state.lessonSetup.form) {
+        r.form = state.lessonSetup.form;
+      } // тот столбец, что открыт
+      for (const l of r.lines) {
+        if (l.form && l.grade !== "Н") {
+          const f = r.forms.find(x => core.norm(x.name) === core.norm(l.form));
+          if (!f) {
+            throw new MeshError(`У этого предмета нет вида работы «${l.form}».`);
+          }
+          l.fid = f.id;
+        }
+      }
+    }
+    if (r.point && !r.until) {
+      await loadNextLessonDay(r.lesson.groupId).catch(() => {});
+      r.until = pointDayOf(r.lesson.groupId);
+    }
+    if (r.many) {
+      // Массовая отметка: отсутствующих и тех, у кого такая уже стоит, пропускаем
+      const a = absences[r.lesson.id];
+      const mk = state.marks[r.lesson.id] || {};
+      r.lines = r.lines.filter(l => {
+        if (!l.all) {
+          return true;
+        }
+        const nm = l.cands[0].name;
+        if (a && a[l.pick]) {
+          r.away.push(nm);
+          return false;
+        }
+        if (
+          (mk[l.pick] || []).some(m => m.v === String(l.grade) && m.form === (l.fid || r.form) && !m.until === !r.point)
+        ) {
+          r.have.push(nm);
+          return false;
+        }
+        return true;
+      });
+    }
+  } catch (e) {
+    if (my === planVersion) {
+      state.plan = null;
+      state.message = { bad: 1, t: e.message };
+    }
+  }
+  r.wait = false;
+  r.at = Date.now();
+  if (my === planVersion) {
+    render();
+  }
+}
+
+/** Вид работы строки плана. */
+const formOfLine = (p, l) => p.forms.find(f => f.id === (l.fid || p.form));
+
+const formsOfPlan = p =>
+  p && p.kind === "marks" && p.grades
+    ? [
+        ...new Set(
+          p.lines
+            .filter(l => !l.del && l.grade !== "Н")
+            .map(l => formOfLine(p, l))
+            .filter(Boolean),
+        ),
+      ]
+    : [];
+
+/** Нужно ли выбрать вид работы. */
+const planNeedsForm = p => p.lines.some(l => !l.del && l.grade !== "Н" && !l.fid);
+
+const planPhotoWarning = p => formsOfPlan(p).map(photoWarning).filter(Boolean)[0] || null;
+
+function onEnterPressed() {
+  if (
+    state.plan &&
+    (state.plan.killMark ||
+      (state.plan.lines &&
+        state.plan.lines.some(
+          l => l.del && l.grade === "Н" && isExcusedAbsence((absences[state.plan.lesson.id] || {})[l.pick]),
+        )))
+  ) {
+    return;
+  }
+  if (planPhotoWarning(state.plan)) {
+    return;
+  } // такое — только осознанным нажатием кнопки
+  // Enter отправляет только то, что уже показано на экране не меньше полсекунды
+  if (state.plan && !state.plan.wait && Date.now() - state.plan.at > 500) {
+    return sendPlan();
+  }
+  if (!state.plan) {
+    previewCommand(true);
+  }
+}
+
+// На какие уроки ещё нужно поставить «Н» (отметка — всегда на один выбранный)
+const lessonsToWrite = (p, l) =>
+  l.grade !== "Н"
+    ? l.del && !markToRemove(p, l)
+      ? []
+      : [p.lesson.id]
+    : [p.lesson.id, ...(p.both ? p.twin.map(x => x.id) : [])].filter(
+        id =>
+          absences[id] &&
+          !!absences[id][l.pick] === !!l.del &&
+          !(l.del && id !== p.lesson.id && isExcusedAbsence(absences[id][l.pick])),
+      );
+
+// Какую именно отметку убираем: последнюю из одинаковых (не ту, что уже взята другой строкой)
+function markToRemove(p, l) {
+  const same = p.lines.filter(x => x.del && x.grade === l.grade && x.pick === l.pick && x.fid === l.fid);
+  const have = ((state.marks[p.lesson.id] || {})[l.pick] || [])
+    .filter(m => m.v === String(l.grade) && !m.until && (!l.fid || m.form === l.fid))
+    .sort((a, c) => (c.form === p.form) - (a.form === p.form) || c.id - a.id);
+  return have[same.indexOf(l)] || null;
+}
+
+/** Почему план нельзя отправить: текст для учителя, «wait» или null. */
+function planBlocker(p) {
+  if (p.keep && p.kind === "marks") {
+    return p.wait
+      ? "wait"
+      : p.lines.some(l => !l.pick)
+        ? "Выбери, кого ты имела в виду."
+        : planNeedsForm(p) && !p.form
+          ? "Выбери вид работы."
+          : null;
+  }
+  if (p.keep) {
+    return "Отложить можно только отметку.";
+  }
+  if (isFutureDay() && p.kind === "marks") {
+    return "Этот день ещё не наступил: отметки и Н ставить рано.";
+  }
+  if (p.kind !== "marks") {
+    return null;
+  }
+  if (p.wait) {
+    return "wait";
+  }
+  if (p.many && !absences[p.lesson.id]) {
+    return "Не смогла узнать, кого нет на уроке, поэтому всем сразу не ставлю. Нажми «Настройки» → «Помощь» → «Загрузить уроки заново».";
+  }
+  if (!p.lines.length) {
+    return "Ставить некому: у всех, кто на уроке, эта отметка уже есть.";
+  }
+  if (p.anyAbs && !absences[p.lesson.id]) {
+    return "Не смогла прочитать отметки об отсутствии. Нажми «Настройки» → «Помощь» → «Загрузить уроки заново».";
+  }
+  if (p.grades && !p.forms.length) {
+    return "МЭШ не отдал список видов работ для этого предмета, отметку поставить не могу.";
+  }
+  if (p.grades && !p.theme && p.choices.length) {
+    return "Выбери тему урока: в расписании МЭШ она не указана.";
+  }
+  if (p.grades && !p.theme) {
+    return `Не нашла номер темы этого урока в данных МЭШ. Открой журнал этого класса и нажми F5. Если не поможет, ${REPORT.send}.`;
+  }
+  if (p.lines.some(l => !l.pick)) {
+    return "Выбери, кого ты имела в виду.";
+  }
+  if (!p.lines.some(l => lessonsToWrite(p, l).length)) {
+    return p.lines.every(l => l.del)
+      ? "Убирать нечего: этого нет на выбранном уроке."
+      : "Это уже так и стоит в журнале.";
+  }
+  if (p.grades && planNeedsForm(p) && !p.form) {
+    return "Выбери вид работы.";
+  }
+  return null;
+}
+
+// ===== src/page/journal/send-plan.js =====
+/**
+ * Отправка плана в МЭШ и проверка по журналу.
+ */
+
+/** Отправить план и проверить результат по журналу. */
+async function sendPlan() {
+  const p = state.plan;
+  if (!p || state.busy || planBlocker(p)) {
+    return;
+  }
+  clearTimeout(previewTimer);
+  if (p.kind === "hw") {
+    const ls = p.lessons || [p.lesson];
+    const t = p.text;
+    ls.forEach(l => saveDraft(l.groupId, t));
+    state.plan = null;
+    setCommandText("");
+    if (isFutureDay()) {
+      state.message = { t: `Сохранила заготовку ДЗ: ${ls.map(l => l.group).join(", ")}. Задать можно в день урока.` };
+      return render();
+    }
+    return assignHomework(ls, () => t);
+  }
+  if (p.keep) {
+    const L = p.lesson;
+    updatePostponed(a => [
+      ...a,
+      ...p.lines.map(l =>
+        newPostponed(
+          L,
+          studentsOfLesson(L.id).find(s => s.id === l.pick),
+          l.grade,
+          formOfLine(p, l).name,
+        ),
+      ),
+    ]);
+    const n = p.lines.length;
+    state.plan = null;
+    setCommandText("");
+    state.message = { t: `Отложила отметок: ${n}. В МЭШ не отправляла.` };
+    return render();
+  }
+  if (state.day !== viewedDay()) {
+    state.plan = null;
+    state.message = { bad: 1, t: "Наступил новый день. Повтори команду." };
+    return loadDay();
+  }
+  state.busy = true;
+  state.message = null;
+  render();
+  await allWritesDone();
+  if (p.kind === "nohw") {
+    const L = p.lesson;
+    try {
+      let st = await loadHomework(L, true);
+      if (st.none) {
+        state.message = { t: "«Без ДЗ» на этот урок уже стоит." };
+      } else if (st.items.length) {
+        state.message = { bad: 1, t: "На этом уроке ДЗ уже задано. Если оно лишнее, убери его в самом МЭШ." };
+      } else if (!st.next) {
+        state.message = { warn: 1, t: `${L.group}: это последний урок в расписании МЭШ, отмечать «без ДЗ» не к чему.` };
+      } else {
+        // Если МЭШ твёрдо ответил отказом и запись не появилась, пробуем другой вид запроса; при обрыве связи не повторяем
+        let err = null;
+        const full = {
+          group_id: L.groupId,
+          date: toRuDate(st.next),
+          created_by: +authHeaders["profile-id"],
+          date_assigned_on: toRuDate(st.base),
+          subject_id: L.subjectId,
+        };
+        const bare = { ...full };
+        delete bare.subject_id;
+        const tpl = settings.get().nohwTpl;
+        const known = { ...full, teacher_id: full.created_by, updated_by: full.created_by };
+        const like =
+          tpl &&
+          Object.fromEntries(
+            Object.entries(tpl)
+              .filter(([k]) => k !== "id")
+              .map(([k, v]) => [k, k in known ? known[k] : v]),
+          );
+        const tries = like
+          ? [["journalw", like]]
+          : [
+              ["journalw", full],
+              ["journalw", bare],
+              st.base !== state.day
+                ? ["journalw", { ...bare, date_assigned_on: toRuDate(state.day) }]
+                : ["teacherweb", bare],
+            ];
+        for (const [sub, body] of tries) {
+          err = null;
+          try {
+            await api("POST", CORE_API + "/homework_absences", { sub, body });
+          } catch (e) {
+            err = e;
+          }
+          st = await loadHomework(L, true);
+          if (st.none || !err || !(err.status >= 400) || err.status === 401) {
+            break;
+          }
+        }
+        state.message = st.none
+          ? { t: `✓ ${L.group}: «без ДЗ» сохранено, проверила в МЭШ.` }
+          : {
+              bad: 1,
+              diag: 1,
+              t:
+                "«Без ДЗ» не сохранилось" +
+                (err ? ": " + err.message : "") +
+                ". Нажми один раз «Без домашнего задания» в самом МЭШ, я запомню, как он это делает.",
+            };
+        if (st.none && state.day === today()) {
+          markHomeworkDone(L.groupId, true, true);
+        }
+      }
+    } catch (e) {
+      state.message = { bad: 1, t: "Не смогла проверить результат: " + e.message + ". Посмотри в журнале." };
+    }
+  } else {
+    const lid = p.lesson.id;
+    const ok = [];
+    const bad = [];
+    const made = [];
+    const madeAbs = [];
+    const skip = [];
+    const gone = [];
+    const back = [];
+    const fresh = [];
+    let stop = false;
+    for (const l of p.lines) {
+      if (l.del && l.grade !== "Н") {
+        l.kill = markToRemove(p, l);
+      }
+    }
+    for (const l of p.lines) {
+      const st = studentsOfLesson(lid).find(s => s.id === l.pick);
+      const title =
+        `${st.name} — ${l.del ? "убрано " : ""}${p.until ? "точка " : ""}${l.grade}` +
+        (l.fid && l.grade !== "Н" ? ` (${formOfLine(p, l).name})` : "");
+      if (stop) {
+        break;
+      }
+      if (l.del && l.grade !== "Н") {
+        const v = l.kill;
+        if (!v) {
+          skip.push(`${st.name} (${l.grade} не стоит)`);
+          continue;
+        }
+        let err = null;
+        try {
+          await api("DELETE", `${CORE_API}/marks/${v.id}`);
+        } catch (e) {
+          err = e;
+        }
+        try {
+          const now = ((await loadMarks(lid))[st.id] || []).some(m => m.id === v.id);
+          if (!now) {
+            ok.push(title);
+          } else {
+            bad.push(`${st.name} — ${l.grade} не убралась${err ? ` (${err.message})` : ""}`);
+          }
+        } catch (e) {
+          bad.push(`${title}? Не смогла проверить, посмотри в журнале`);
+          stop = true;
+        }
+        continue;
+      }
+      if (l.grade === "Н") {
+        const ids = lessonsToWrite(p, l);
+        if (!ids.length) {
+          skip.push(st.name);
+          continue;
+        }
+        for (const id of ids) {
+          const t2 = p.both ? `${title} (${lessonById(id).begin})` : title;
+          let err = null;
+          const old = (absences[id] || {})[st.id];
+          try {
+            if (l.del) {
+              await api("DELETE", `${CORE_API}/attendances/${old.id}`);
+            } else {
+              await api("POST", CORE_API + "/attendances", {
+                body: {
+                  absence_reason_id: REASON_BY_TEACHER,
+                  schedule_lesson_id: id,
+                  student_profile_id: st.id,
+                  teacher_id: +authHeaders["profile-id"],
+                },
+              });
+            }
+          } catch (e) {
+            err = e;
+          }
+          const now = await loadAbsences(id).catch(() => null);
+          const a = now && now[st.id];
+          if (l.del && now && !a) {
+            ok.push(t2);
+            if (!isExcusedAbsence(old)) {
+              gone.push({ lid: id, sid: st.id, reason: old.reason });
+            }
+          } else if (l.del && now) {
+            bad.push(`${st.name} — Н не убралась${err ? ` (${err.message})` : ""}`);
+          } else if (a) {
+            ok.push(t2);
+            madeAbs.push({ id: a.id, lid: id });
+          } else {
+            bad.push(
+              t2 +
+                (now
+                  ? err
+                    ? ` (${err.message})`
+                    : " (в журнале не появилась)"
+                  : " (не смогла проверить, посмотри в журнале)"),
+            );
+            if (!now || (err && err.status === 401)) {
+              stop = true;
+              break;
+            }
+          }
+        }
+        continue;
+      }
+      fresh.push({ l, st, title, f: formOfLine(p, l) });
+    }
+    if (fresh.length && !stop) {
+      let before = null;
+      try {
+        before = new Set(
+          Object.values(await loadMarks(lid, true))
+            .flat()
+            .map(m => m.id),
+        );
+      } catch (e) {
+        bad.push(`Не прочитала журнал: ${e.message}. Ничего из новых отметок не отправляла`);
+      }
+      for (let k = 0; before && k < fresh.length && !stop; k += 4) {
+        state.progressText = `Отправляю ${Math.min(k + 4, fresh.length)} из ${fresh.length}…`;
+        render();
+        await Promise.all(
+          fresh.slice(k, k + 4).map(async q => {
+            q.sent = true;
+            try {
+              await api("POST", CORE_API + "/marks", {
+                body: markBody({
+                  lid,
+                  sid: q.st.id,
+                  v: q.l.grade,
+                  form: q.f.id,
+                  gs: q.f.gs,
+                  theme: p.theme,
+                  until: p.until,
+                }),
+              });
+            } catch (e) {
+              q.err = e;
+              if (e.status === 401 || !e.status) {
+                stop = true;
+              }
+            }
+          }),
+        );
+      }
+      if (before) {
+        // Верим журналу, а не ответам: перечитываем и ищем каждую новую отметку
+        let now = null;
+        try {
+          now = await loadMarks(lid, true);
+        } catch (e) {
+          try {
+            now = await loadMarks(lid, true);
+          } catch {}
+        }
+        const taken = new Set();
+        for (const q of fresh.filter(q => q.sent)) {
+          if (!now) {
+            bad.push(`${q.title} (не смогла проверить, посмотри в журнале)`);
+            continue;
+          }
+          const got = (now[q.st.id] || []).find(
+            m =>
+              !before.has(m.id) &&
+              !taken.has(m.id) &&
+              m.v === String(q.l.grade) &&
+              (m.until || null) === (p.until || null) &&
+              (m.form === undefined || m.form === q.f.id),
+          );
+          if (got) {
+            taken.add(got.id);
+            ok.push(q.title);
+            made.push(got.id);
+            if (q.l.later) {
+              const x = q.l.later;
+              back.push(x);
+              updatePostponed(a => a.filter(y => y.id !== x.id));
+            }
+          } else {
+            bad.push(q.title + (q.err ? ` (${q.err.message})` : " (в журнале не появилась)"));
+          }
+        }
+      }
+    }
+    const photo = made.length && planPhotoWarning(p);
+    const seenL = p.both ? 0 : p.lines.length - ok.length - bad.length - skip.length;
+    const rest = Math.max(0, seenL);
+    if (made.length || madeAbs.length || gone.length) {
+      state.undoStack.push({
+        lid,
+        ids: made,
+        abs: madeAbs,
+        back: gone,
+        later: back,
+        t: ok.length > 6 ? `отметок ${ok.length}` : ok.join(", "),
+      });
+    }
+    state.progressText = null;
+    state.daySummary = null;
+    recountSoon();
+    state.message = {
+      reload: ok.length > 0,
+      diag: bad.length > 0,
+      bad: bad.length > 0,
+      t: [
+        ok.length &&
+          (ok.length > 6 ? `✓ В журнале: отметок ${ok.length} из ${p.lines.length}` : "✓ В журнале: " + ok.join(", ")),
+        bad.length && "✕ Не поставлено: " + bad.join(", "),
+        skip.length && "Пропустила, менять нечего: " + skip.join(", "),
+        stop && "Остановилась, остальное не отправляла.",
+        rest > 0 && !stop && `Остановилась, не отправлено ещё: ${rest}`,
+        photo && "📷 Не забудь загрузить фото работ.",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    };
+    if (made.length) {
+      p.lesson.theme = +p.theme;
+      saveTheme(lid, +p.theme);
+    }
+    const o = settings.get();
+    if (p.grades && planNeedsForm(p)) {
+      (o.forms = o.forms || {})[p.lesson.subjectId] = p.form;
+    }
+    settings.set(o);
+    state.selectedLessonId = lid;
+  }
+  state.busy = false;
+  state.plan = null;
+  state.hint = null;
+  if (!state.message.bad) {
+    setCommandText("");
+  }
+  render();
+}
+
+// ===== src/page/journal/undo.js =====
+/**
+ * Отмена последнего действия на открытом уроке.
+ */
+
+// at — урок, на котором была открыта панель, если отметка стоит на другом (закрыли точку с прошлого урока).
+// Отмена относится к открытому уроку: на других вкладках и в других классах её не показываем
+const undoForSelected = () => state.undoStack.filter(u => [u.lid, u.at].includes(state.selectedLessonId)).pop();
+
+const undoText = u =>
+  /убран/.test(u.t) && !/,/.test(u.t) ? "Вернуть: " + u.t.replace(/убран[оа]?\s*/, "") : "Отменить: " + u.t;
+
+/** Отменить последнее действие. */
+async function undo() {
+  const u = undoForSelected();
+  if (!u || state.busy || pendingClicks.size) {
+    return;
+  }
+  if (u.postponed) {
+    // отложенное живёт только здесь, МЭШ не трогаем
+    const { added, removed } = u.postponed;
+    updatePostponed(a => (removed ? [...a, removed] : a.filter(x => x.id !== added.id)));
+    state.undoStack = state.undoStack.filter(x => x !== u);
+    state.message = { t: "Отменила: " + u.t };
+    return render();
+  }
+  state.busy = true;
+  render();
+  const backM = [];
+  for (const m of u.marks || []) {
+    let ok = false;
+    try {
+      const was = new Set(((await loadMarks(m.lid))[m.sid] || []).map(x => x.id));
+      await api("POST", CORE_API + "/marks", { body: markBody(m) }).catch(() => {});
+      ok = ((await loadMarks(m.lid))[m.sid] || []).some(x => !was.has(x.id) && x.v === String(m.v));
+    } catch {}
+    if (!ok) {
+      backM.push(m);
+    }
+  }
+  u.marks = backM;
+  const left = [];
+  for (const id of u.ids) {
+    await api("DELETE", `${CORE_API}/marks/${id}`).catch(() => {});
+  }
+  for (const a of u.abs || []) {
+    await api("DELETE", `${CORE_API}/attendances/${a.id}`).catch(() => {});
+  }
+  for (const a of u.back || []) {
+    await api("POST", CORE_API + "/attendances", {
+      body: {
+        absence_reason_id: a.reason,
+        schedule_lesson_id: a.lid,
+        student_profile_id: a.sid,
+        teacher_id: +authHeaders["profile-id"],
+      },
+    }).catch(() => {});
+  }
+  try {
+    const all = Object.values(await loadMarks(u.lid))
+      .flat()
+      .map(m => m.id);
+    u.ids.forEach(i => all.includes(i) && left.push(i));
+    const leftA = [];
+    for (const a of u.abs || []) {
+      const m = await loadAbsences(a.lid);
+      if (!m) {
+        throw new MeshError("не прочитала отсутствия");
+      }
+      if (Object.values(m).some(x => x.id === a.id)) {
+        leftA.push(a);
+      }
+    }
+    const leftB = [];
+    for (const a of u.back || []) {
+      const m = await loadAbsences(a.lid);
+      if (!m) {
+        throw new MeshError("не прочитала отсутствия");
+      }
+      if (!m[a.sid]) {
+        leftB.push(a);
+      }
+    }
+    u.abs = leftA;
+    u.back = leftB;
+    const restU = left.length + leftA.length + leftB.length + backM.length;
+    state.message = restU
+      ? { bad: 1, reload: 1, t: "Отменилось не всё, проверь журнал: " + u.t }
+      : { reload: 1, t: "Отменила: " + u.t };
+    u.ids = left;
+    if (!restU) {
+      state.undoStack = state.undoStack.filter(x => x !== u);
+      if (u.later && u.later.length) {
+        updatePostponed(a => [...a, ...u.later]);
+      }
+    }
+    recountSoon();
+  } catch (e) {
+    state.message = { bad: 1, t: "Не смогла проверить отмену: " + e.message };
+  }
+  state.busy = false;
+  render();
+}
+
+// ===== src/page/journal/postponed.js =====
+/**
+ * Отложенные отметки: записаны здесь, в МЭШ ещё не отправлены. Показываются в «Делах».
+ */
+
+/** Все отложенные отметки. */
+const postponed = () => settings.get().later || [];
+
+const updatePostponed = f => {
+  const o = settings.get();
+  o.later = f(o.later || []);
+  settings.set(o);
+};
+
+const postponedFor = l => postponed().filter(x => x.gid === l.groupId);
+
+/** Такие же отложенные отметки ученика: та же цифра за ту же работу. */
+const postponedLike = (l, st, g, form) =>
+  postponedFor(l).filter(x => x.sid === st.id && x.grade === +g && x.form === form);
+
+const newPostponed = (l, st, g, form) => ({
+  id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+  sid: st.id,
+  name: st.name,
+  gid: l.groupId,
+  group: l.group,
+  grade: +g,
+  form: form || null,
+  from: state.day,
+});
+
+/** Отложить отметку или убрать её из отложенных. */
+function postponeMark(l, st, g) {
+  const f =
+    state.lessonSetup &&
+    state.lessonSetup.lid === l.id &&
+    state.lessonSetup.forms.find(x => x.id === state.lessonSetup.form);
+  if (!f) {
+    state.message = { bad: 1, t: "Сначала выбери, за что отметка: кнопки над списком." };
+    return render();
+  }
+  const same = postponedLike(l, st, g, f.name)[0];
+  const added = same ? null : newPostponed(l, st, g, f.name);
+  updatePostponed(a => (same ? a.filter(x => x.id !== same.id) : [...a, added]));
+  state.undoStack.push({
+    lid: l.id,
+    ids: [],
+    postponed: { added, removed: same || null },
+    t: `${st.name} — ${g} ${same ? "убрана из отложенных" : "отложена"}`,
+  });
+  state.message = {
+    t: same ? `${st.name} — ${g}: убрала из отложенных` : `${st.name} — ${g}: отложила`,
+  };
+  render();
+}
+
+/** Поставить отложенные отметки на этот урок (через предпросмотр). */
+function planPostponed(l) {
+  const ls = postponedFor(l).map(x => ({ x, st: studentsOfLesson(l.id).find(s => s.id === x.sid) }));
+  const ok = ls.filter(q => q.st);
+  if (!ok.length) {
+    state.message = { bad: 1, t: "Этих учеников нет в списке класса на этом уроке." };
+    return render();
+  }
+  state.tab = "les";
+  state.postponeMode = state.pointMode = false;
+  planVersion++;
+  setCommandText("");
+  fillPlan(
+    {
+      kind: "marks",
+      lesson: l,
+      items: ok.map(({ x, st }) => ({
+        word: st.name,
+        grade: x.grade,
+        form: x.form,
+        del: false,
+        fuzzy: false,
+        later: x,
+        cands: [st],
+      })),
+    },
+    planVersion,
+  );
+}
+
+// Соседние уроки классов, у которых в открытый день урока нет: группа → { day, past, next }
+const nearLessons = {};
+
+/** Последний прошедший и ближайший уроки класса: { past: { d, id }, next: день } или null, пока не узнали. */
+function lessonsNear(gid) {
+  const known = nearLessons[gid];
+  if (!known || known.day !== today()) {
+    nearLessons[gid] = { day: today() };
+    loadSchedule({ group_ids: gid, from: shiftDay(today(), -28), to: shiftDay(today(), 45) })
+      .then(items => {
+        const days = items
+          .filter(i => !i.cancelled && !isGivenAway(i) && dayOfItem(i))
+          .map(i => ({ d: dayOfItem(i), id: i.id }))
+          .sort((a, b) => a.d.localeCompare(b.d));
+        nearLessons[gid].past = days.filter(x => x.d <= today()).pop() || null;
+        nearLessons[gid].next = (days.find(x => x.d > today()) || {}).d || null;
+        render();
+      })
+      .catch(() => {});
+  }
+  return "next" in nearLessons[gid] ? nearLessons[gid] : null;
+}
+
+/** Урока в открытый день нет: поставить на прошедший или подождать следующего. */
+function postponedElsewhere(gid) {
+  const near = lessonsNear(gid);
+  if (!near) {
+    return null;
+  }
+  const next = near.next ? `Следующий урок ${dayShort(near.next)}.` : "Впереди уроков в расписании нет.";
+  return el(
+    "div",
+    { className: "row lh" },
+    el("span", { className: "s", style: "flex:1" }, next),
+    near.past &&
+      el(
+        "button",
+        {
+          disabled: state.busy || state.loading,
+          title: "Открою этот урок и покажу список перед отправкой",
+          onclick: async () => {
+            state.tab = "les";
+            await openDay(near.past.d, near.past.id, true, true);
+            const l = lessonById(near.past.id);
+            if (l) {
+              planPostponed(l);
+            }
+          },
+        },
+        `Поставить на ${dayShort(near.past.d)}`,
+      ),
+  );
+}
+
+/** Строка точки: чья, до какого дня, и в ней же «сдал на…». */
+function pointRow(p) {
+  const closing = state.closingPoint === p.id;
+  return el(
+    "div",
+    { className: "st pt" + (closing ? " closing" : "") },
+    el("span", { title: `${p.name}. ${p.group}` }, p.name),
+    closing
+      ? closingButtons(p)
+      : el(
+          "i",
+          { className: isPointDueSoon(p) ? "soon" : "" },
+          `${(core.classOf(p.group) || "").toUpperCase()}, до ${dayShort(p.until)}`,
+        ),
+    pointBadge(p),
+  );
+}
+
+/** На какой урок предложить отложенное: открытый, идущий сейчас, последний прошедший, первый. */
+function likelyLesson(lessons) {
+  const now = minuteOfViewedDay();
+  return (
+    lessons.find(l => l.id === state.selectedLessonId) ||
+    lessons.find(l => core.mins(l.begin) <= now && now < core.mins(l.end)) ||
+    lessons.filter(l => core.mins(l.end) <= now).pop() ||
+    lessons[0]
+  );
+}
+
+/** «Поставить на 2 урок»; если уроков у класса в этот день несколько, можно выбрать любой. */
+function postponedLessonButtons(gid) {
+  const lessons = isFutureDay() ? [] : state.lessons.filter(l => l.groupId === gid && !l.given);
+  const likely = likelyLesson(lessons);
+  const button = (l, text) =>
+    el(
+      "button",
+      {
+        className: lessons.length > 1 && l === likely ? "go" : "",
+        "aria-label": `Поставить на ${core.nth(state.lessons, l)} урок`,
+        title: `${l.begin}–${l.end}. Сначала покажу список`,
+        disabled: state.busy,
+        onclick: () => {
+          state.tab = "les";
+          selectLesson(l.id).then(() => planPostponed(l));
+        },
+      },
+      text,
+    );
+  if (lessons.length < 2) {
+    return lessons.map(l => button(l, `Поставить на ${core.nth(state.lessons, l)} урок`));
+  }
+  return [
+    el("span", { className: "s" }, "Поставить на урок"),
+    lessons.map(l => button(l, String(core.nth(state.lessons, l)))),
+  ];
+}
+
+/** Отложенные отметки одного класса: куда поставить и список. */
+function postponedGroup(gid, marks) {
+  return el(
+    "div",
+    { className: "lgrp" },
+    el("div", { className: "row lh", style: "justify-content:flex-end" }, postponedLessonButtons(gid)),
+    !state.lessons.some(q => q.groupId === gid) && postponedElsewhere(gid),
+    pupilTable(
+      [{ wide: true }, "", "", "", ""],
+      marks.map(x => ({
+        cells: [
+          el("span", { title: x.name }, x.name),
+          el("i", { title: x.form || "" }, x.form || "вид не выбран"),
+          el("i", { title: "Получена " + toRuDate(x.from) }, toRuDate(x.from).slice(0, 5)),
+          el("b", { className: "cnt" }, String(x.grade)),
+          el(
+            "button",
+            {
+              "aria-label": `Удалить из отложенных: ${x.name} ${x.grade}`,
+              title: "Удалить",
+              onclick: () => {
+                updatePostponed(q => q.filter(y => y.id !== x.id));
+                render();
+              },
+            },
+            "×",
+          ),
+        ],
+      })),
+    ),
+  );
+}
+
+// ===== src/page/journal/voice.js =====
+/**
+ * Голосовой ввод через Web Speech API; если он недоступен, подсказываем Win + H.
+ */
+
+let speechRecognition = null;
+let micFailures = 0;
+
+const WIN_H_HINT =
+  "Нажми Win + H и говори: откроется голосовой ввод Windows. Когда закончишь, проверь список и нажми «Поставить».";
+
+/** Включить или выключить голосовой ввод. */
+function toggleMic() {
+  if (speechRecognition) {
+    speechRecognition.stop();
+    return;
+  }
+  if (micFailures > 1) {
+    state.message = { t: WIN_H_HINT };
+    render();
+    return ui.inp.focus();
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    state.message = {
+      bad: 1,
+      t: "Этот браузер не распознаёт речь. Щёлкни в поле команды и нажми Win + H: это голосовой ввод Windows.",
+    };
+    return render();
+  }
+  speechRecognition = new SR();
+  speechRecognition.lang = "ru-RU";
+  speechRecognition.interimResults = true;
+  speechRecognition.maxAlternatives = 1;
+  let fin = "";
+  let heard = "";
+  let err = null;
+  speechRecognition.onresult = e => {
+    let t = "";
+    for (const r of e.results) {
+      t += r[0].transcript;
+      if (r.isFinal) {
+        fin = t;
+      }
+    }
+    heard = t;
+    setCommandText(t);
+  };
+  speechRecognition.onerror = e => (err = e.error);
+  speechRecognition.onend = () => {
+    speechRecognition = null;
+    state.micOn = false;
+    const said = (fin || heard).trim();
+    if (said) {
+      micFailures = 0;
+      setCommandText(said);
+      return previewCommand(true);
+    }
+    const m = {
+      "not-allowed":
+        "Браузер не пускает к микрофону. Нажми на значок слева от адреса school.mos.ru и разреши микрофон.",
+      "audio-capture": "Микрофон не найден или выключен. Включи его и нажми кнопку ещё раз.",
+      "no-speech": "Ничего не услышала. Нажми кнопку и скажи, например: «Таисия пять».",
+      aborted: "Запись остановлена.",
+    }[err || "no-speech"];
+    if (!m) {
+      micFailures++;
+    }
+    state.message = m
+      ? { bad: err === "not-allowed" || err === "audio-capture", t: m }
+      : { t: `Распознавание в браузере недоступно (${err}). ` + WIN_H_HINT };
+    render();
+    ui.inp.focus();
+  };
+  state.micOn = true;
+  state.plan = null;
+  state.message = { t: "Слушаю… Например: «поставь Казаковой пять»" };
+  try {
+    speechRecognition.start();
+  } catch {
+    speechRecognition = null;
+    state.micOn = false;
+    state.message = { bad: 1, t: "Не смогла включить микрофон. Попробуй Win + H." };
+  }
+  render();
+}
+
+// ===== src/page/quarter/periods.js =====
+/**
+ * Учебные периоды: четверти, полугодия, триместры, и какой из них считать для класса.
+ */
+
+/** Запасные даты, если МЭШ их не отдал. */
+const DEFAULT_PERIODS = {
+  q: [
+    ["01.09", "31.10"],
+    ["01.11", "31.12"],
+    ["01.01", "31.03"],
+    ["01.04", "31.05"],
+  ],
+  h: [
+    ["01.09", "31.12"],
+    ["01.01", "31.05"],
+  ],
+  t: [
+    ["01.09", "30.11"],
+    ["01.12", "28.02"],
+    ["01.03", "31.05"],
+  ],
+};
+
+const PERIOD_NAMES = { q: "четверть", h: "полугодие", t: "триместр", m: "период" };
+
+// Расписание периодов класса хранит сам МЭШ: у урока есть его номер (periods_schedule_id)
+const attestationSamples = [];
+const attestationPeriods = {}; // attP: период аттестации → его даты
+
+/** Запомнить периоды аттестации из ответа МЭШ. */
+const learnAttestation = d =>
+  walkObjects(d, o => {
+    const a = core.isoDate(o.begin_date);
+    const b = core.isoDate(o.end_date);
+    if (o.id && a && b) {
+      attestationPeriods[o.id] = { from: a, to: b };
+    }
+  });
+
+const meshPeriods = {};
+const periodsRequested = new Set();
+
+/** Запомнить учебные периоды из ответа МЭШ. */
+function learnPeriods(d) {
+  walkObjects(d, o => {
+    const id = o.id;
+    if (!id || meshPeriods[id]) {
+      return;
+    }
+    for (const [name, v] of Object.entries(o)) {
+      if (/home_based/.test(name)) {
+        continue; // надомное обучение ученика, а не периоды класса
+      }
+      const p = core.periodsOf(v);
+      if (p) {
+        meshPeriods[id] = p;
+        break;
+      }
+    }
+  });
+}
+
+/** Спросить у МЭШ периоды класса. */
+async function loadPeriods(l) {
+  const id = l.raw && l.raw.periods_schedule_id;
+  if (!id || meshPeriods[id] || periodsRequested.has(id)) {
+    return;
+  }
+  periodsRequested.add(id);
+  const saved = (settings.get().perMesh || {})[id];
+  if (saved && saved.v === 3 && saved.year === academicYearId()) {
+    meshPeriods[id] = saved;
+    return;
+  }
+  for (const u of [
+    CORE_API + "/periods_schedules/" + id,
+    PLAN_API + "/periods_schedules/" + id,
+    CORE_API + "/periods_schedules?academic_year_id=" + academicYearId(),
+    PLAN_API + "/periods_schedules?academic_year_id=" + academicYearId(),
+  ]) {
+    try {
+      const d = await api("GET", u);
+      learnPeriods(Array.isArray(d) || (d && d.id) ? d : { id, d });
+      if (!meshPeriods[id]) {
+        const p =
+          core.periodsOf(d) ||
+          (d &&
+            !Array.isArray(d) &&
+            String(d.id || id) === String(id) &&
+            Object.values(d).map(core.periodsOf).find(Boolean));
+        if (p) {
+          meshPeriods[id] = p;
+        }
+      }
+    } catch (e) {
+      if (e.status === 401) {
+        periodsRequested.delete(id);
+        throw e;
+      }
+    }
+    if (meshPeriods[id]) {
+      const o = settings.get();
+      (o.perMesh = o.perMesh || {})[id] = { ...meshPeriods[id], year: academicYearId(), v: 3 };
+      settings.set(o);
+      return;
+    }
+  }
+}
+
+let parsedMinimums = { text: null, rules: [] };
+
+/** Минимумы: из настроек, а если их нет — из config/personal.js. */
+const minimumRules = () => {
+  const own = settings.get().minText;
+  const text = own !== undefined ? own : (window.__meshMine || {}).mins || "";
+  if (parsedMinimums.text !== text) {
+    parsedMinimums = { text, rules: core.parseMins(text).rules }; // спрашивают на каждого ученика, разбираем один раз
+  }
+  return parsedMinimums.rules;
+};
+
+/** Минимум и период класса по списку учителя. */
+const minimumGoal = l => core.target(l.group, l.subject, minimumRules());
+
+// Чем считать: выбор учителя → отдельный календарь класса → список минимумов → МЭШ → класс. Календарь МЭШ (periods_schedule) описывает каникулы, а не аттестацию:
+// у 11 класса там четверти, хотя итог за полугодие. Поэтому тип он подсказывает только для триместров и полугодий.
+const periodType = l => {
+  const g = minimumGoal(l);
+  const m = meshPeriods[l.raw && l.raw.periods_schedule_id];
+  const own = classCalendar(l, state.day || today()).type;
+  return (settings.get().ptype || {})[l.groupId] || own || g.own || (m && /^[th]$/.test(m.type) ? m.type : g.type);
+};
+
+// Даты МЭШ под нужный тип: полугодие складываем из четвертей по Новому году
+function meshPeriodsOfType(m, type) {
+  if (!m) {
+    return null;
+  }
+  if (m.type === type) {
+    return m.items;
+  }
+  if (type !== "h" || !/^[qm]$/.test(m.type)) {
+    return null;
+  }
+  const ny = +m.items[0].from.slice(0, 4) + 1 + "-01-01";
+  const a = m.items.filter(x => x.from < ny);
+  const b = m.items.filter(x => x.from >= ny);
+  return a.length && b.length && a[a.length - 1].to < ny.slice(0, 5) + "01-15"
+    ? [a, b].map((z, k) => ({
+        name: `${k + 1} полугодие`,
+        parts: z.map(x => x.id),
+        from: z[0].from,
+        to: z[z.length - 1].to,
+      }))
+    : null;
+}
+
+/**
+ * Период, в который попадает открытый день; в каникулы — последний начавшийся.
+ * { type, n, from, to, raw: ["ДД.ММ", "ДД.ММ"], name, source: "own" | "mesh" | "default" }
+ */
+function currentPeriod(l) {
+  const day = state.day || today();
+  const type = periodType(l);
+  const own = calendarOf(l, day)[type];
+  const mesh = meshPeriodsOfType(meshPeriods[l.raw && l.raw.periods_schedule_id], type);
+  const ranges = own || (mesh ? mesh.map(x => [x.from, x.to]) : fallbackPeriods(type, day));
+  const inside = ranges.findIndex(([a, b]) => day >= a && day <= b);
+  const n = inside >= 0 ? inside : Math.max(0, ranges.filter(([a]) => a <= day).length - 1);
+  const [from, to] = ranges[n];
+  const short = d => d.split("-").reverse().slice(0, 2).join(".");
+  return {
+    type,
+    n,
+    from,
+    to,
+    raw: [short(from), short(to)],
+    source: own ? "own" : mesh ? "mesh" : "default",
+    name: (!own && mesh && mesh[n].name) || `${n + 1} ${PERIOD_NAMES[type]}`,
+  };
+}
+
+/** До конца периода класса две недели или меньше: пора показывать, кому не хватает отметок. */
+const periodEndsSoon = l => currentPeriod(l).to <= shiftDay(viewedDay(), 14);
+
+// ===== src/page/quarter/school-calendar.js =====
+/**
+ * Учебный календарь: границы четвертей, полугодий, триместров и каникулы.
+ * Порядок доверия: даты учителя для этого класса → его даты для всех → МЭШ → примерные даты.
+ *
+ * settings.cal = { год: { q, h, t, off, classes: { "9-м": { type, q, h, t, off } } } }, есть только то, что задал учитель.
+ */
+
+/** Класс, к которому относятся даты: «9-м». Группы и предметы одного класса живут по одному календарю. */
+const classKey = l => core.classOf(l.group) || l.group;
+
+/** По одному уроку от каждого известного класса, по порядку. */
+const calendarClasses = () => [...new Map(quarterClasses().map(l => [classKey(l), l])).values()];
+
+/** Номера классов, для которых уже известен календарь МЭШ. */
+const knownMeshPeriods = () =>
+  [...state.lessons, ...(Array.isArray(state.myClasses) ? state.myClasses : [])]
+    .map(l => meshPeriods[l.raw && l.raw.periods_schedule_id])
+    .filter(Boolean);
+
+/** Даты учителя на учебный год этого дня: { q, h, t, off }, лишь то, что он задал сам. */
+const ownCalendar = day => (settings.get().cal || {})[core.schoolYearOf(day)] || {};
+
+/** Примерные даты в нужном году. per — настройка старых версий, где даты хранились без года. */
+function fallbackPeriods(type, day) {
+  const year = core.schoolYearOf(day);
+  const full = x => {
+    const [d, m] = x.split(".").map(Number);
+    return `${m >= 8 ? year : year + 1}-${pad2(m)}-${pad2(d)}`;
+  };
+  return ((settings.get().per || {})[type] || DEFAULT_PERIODS[type]).map(([a, b]) => [full(a), full(b)]);
+}
+
+/** Даты учителя только для этого класса. */
+const classCalendar = (l, day) => (ownCalendar(day).classes || {})[classKey(l)] || {};
+
+/** Даты учителя, которые действуют для класса: свои, а чего в них нет — общие. */
+const calendarOf = (l, day) => ({ ...ownCalendar(day), ...classCalendar(l, day) });
+
+/** Календари МЭШ: одного класса или всех известных. */
+const meshCalendars = l => (l ? [meshPeriods[l.raw && l.raw.periods_schedule_id]].filter(Boolean) : knownMeshPeriods());
+
+/** Границы периодов для класса или, без l, общие: { ranges, source: "own" | "mesh" | "default" }. */
+function calendarPeriods(type, day, l) {
+  const own = (l ? calendarOf(l, day) : ownCalendar(day))[type];
+  if (own) {
+    return { ranges: own, source: "own" };
+  }
+  const mesh = meshCalendars(l)
+    .map(m => meshPeriodsOfType(m, type))
+    .find(Boolean);
+  return mesh
+    ? { ranges: mesh.map(x => [x.from, x.to]), source: "mesh" }
+    : { ranges: fallbackPeriods(type, day), source: "default" };
+}
+
+/** Каникулы класса или, без l, общие: заданные учителем, а если их нет — перерывы из календаря МЭШ. */
+function calendarHolidays(day, l) {
+  const own = (l ? calendarOf(l, day) : ownCalendar(day)).off;
+  if (own) {
+    return { ranges: own, source: "own" };
+  }
+  const mesh = meshCalendars(l).find(m => m.breaks && m.breaks.length);
+  return mesh ? { ranges: mesh.breaks, source: "mesh" } : { ranges: [], source: "default" };
+}
+
+/**
+ * Каникулы, на которые приходится день: { range: [с, по], classes } или null.
+ * classes — у кого каникулы («9-М»), null — у всех. Классы, чей календарь неизвестен, не считаем.
+ */
+function holidayOn(day) {
+  const inside = ranges => ranges.find(([a, b]) => a <= day && day <= b);
+  const known = calendarClasses()
+    .map(l => ({ l, ...calendarHolidays(day, l) }))
+    .filter(x => x.source !== "default");
+  if (!known.length) {
+    const range = inside(calendarHolidays(day).ranges);
+    return range ? { range, classes: null } : null;
+  }
+  const free = known.filter(x => inside(x.ranges));
+  return free.length
+    ? {
+        range: inside(free[0].ranges),
+        classes: free.length === known.length ? null : free.map(x => classKey(x.l).toUpperCase()),
+      }
+    : null;
+}
+
+/**
+ * Записать даты учителя. patch: { q, h, t, off }; null удаляет, и снова действуют даты МЭШ.
+ * classes — для каких классов ("9-м"), пусто — для всех. type — по каким периодам считать эти классы.
+ */
+function saveCalendar(day, patch, classes = [], type = null) {
+  const o = settings.get();
+  const year = core.schoolYearOf(day);
+  const cal = (o.cal = o.cal || {});
+  const common = (cal[year] = cal[year] || {});
+  const apply = target => {
+    for (const [k, v] of Object.entries(patch)) {
+      if (v) {
+        target[k] = v;
+      } else {
+        delete target[k];
+      }
+    }
+  };
+  if (classes.length) {
+    common.classes = common.classes || {};
+    for (const key of classes) {
+      const own = (common.classes[key] = common.classes[key] || {});
+      apply(own);
+      own.type = type;
+    }
+    // Прежний выбор «Считать по…» уступает новому
+    for (const l of quarterClasses()) {
+      if (classes.includes(classKey(l)) && o.ptype) {
+        delete o.ptype[l.groupId];
+      }
+    }
+  } else {
+    apply(common);
+  }
+  saveCalendarSettings(o);
+}
+
+/** Убрать отдельные даты классов: снова действуют общие. */
+function dropClassCalendars(day, classes) {
+  const o = settings.get();
+  const own = ((o.cal || {})[core.schoolYearOf(day)] || {}).classes || {};
+  classes.forEach(key => delete own[key]);
+  saveCalendarSettings(o);
+}
+
+function saveCalendarSettings(o) {
+  settings.set(o);
+  // Подсчёты сделаны по старым датам
+  Object.keys(markCounts).forEach(g => delete markCounts[g]);
+  loadMarkCount(lessonById(state.selectedLessonId), true);
+}
+
+// ===== src/page/quarter/final-marks.js =====
+/**
+ * Отметки за период (четвертные, полугодовые), АЗ и НА: чтение и сверка со средним баллом.
+ */
+
+// Итог за период не числом (АЗ, НА, ОСВ…) — ученик в минимум не идёт. Плюс то, что учитель отметил сам.
+const finalMarks = new Map();
+
+let finalsUnavailable = false;
+let finalSample = null;
+let finalsInfo = null;
+let debtSample = null;
+
+/** Запомнить отметки за период из ответа МЭШ. */
+function learnFinalMarks(d, url) {
+  walkObjects(d, o => {
+    const sid = o.student_profile_id || o.student_id;
+    if (!sid || !o.id) {
+      return;
+    }
+    let v = [o.name, o.manual_value, o.value, o.mark, o.grade_name, o.grade && (o.grade.origin || o.grade.name)].find(
+      x => (typeof x === "string" && x.trim()) || typeof x === "number",
+    );
+    if (o.academic_debt === true) {
+      v = "АЗ";
+      debtSample = redact(o);
+    } else if (o.attested === false) {
+      v = "НПА"; // так этот итог подписан в самом журнале МЭШ
+    } else if (o.no_mark === true) {
+      v = "без отметки";
+    }
+    const plain = o.attested !== false && !o.academic_debt && !o.no_mark;
+    if (plain && o.grade_system_type === "approve") {
+      // записи настоящего МЭШ: зачёт — value 1, незачёт — value null
+      v = o.value === 1 ? "зачёт" : o.value === null || o.value === 0 ? "незачёт" : "иной итог";
+    } else if (v === undefined && o.grade_system_type && o.grade_system_type !== "five") {
+      v = "иной итог"; // незнакомый вид: главное — не считать пустым и не ставить поверх
+    }
+    if (v === undefined) {
+      finalMarks.delete(o.id); // значение убрали: прежнее больше не показываем
+    }
+    if (v === undefined || o.is_year_mark || o.year_mark) {
+      return;
+    }
+    finalMarks.set(o.id, {
+      sid: String(sid),
+      gid: o.group_id,
+      subj: o.subject_id,
+      v: String(v).trim(),
+      pid: o.attestation_period_id || o.period_id || null,
+      day: core.isoDate(o.date) || core.isoDate(o.created_at),
+      del: o.deleted_by != null || o.deleted_at != null,
+    });
+    finalSample = finalSample || { url: redactUrl(url), example: redact(o) };
+  });
+}
+
+// Итоги приходят страницами по 300 и не всегда отобраны по группе, поэтому читаем до конца и помним по предмету
+const finalsLoadedAt = {};
+
+let attestationTried = false;
+
+async function loadFinalMarks(l) {
+  if (finalsUnavailable) {
+    return;
+  }
+  const kids = (rosters[l.groupId] || []).map(x => String(x.id));
+  const k0 = l.groupId + "|" + l.subjectId;
+  const sj = "s|" + l.subjectId;
+  if (Date.now() - Math.max(finalsLoadedAt[k0] || 0, finalsLoadedAt[sj] || 0) < 120000) {
+    return;
+  }
+  if (!attestationTried) {
+    attestationTried = true;
+    try {
+      learnAttestation(
+        await api("GET", CORE_API + "/attestation_periods_schedules", {
+          q: { academic_year_id: academicYearId(), page: 1, per_page: 100 },
+        }),
+      );
+    } catch {}
+  }
+  const q = { academic_year_id: academicYearId(), group_ids: l.groupId, subject_id: l.subjectId, per_page: 300 };
+  let all = [];
+  let d;
+  let page = 1;
+  let mine = {};
+  let wide_ = false;
+  try {
+    if (kids.length) {
+      mine = { student_profile_ids: kids.join(",") };
+    }
+    do {
+      try {
+        d = asList(await api("GET", CORE_API + "/final_marks", { q: { ...q, ...mine, page } }));
+      } catch (e) {
+        if (page === 1 && kids.length && mine.student_profile_ids && e.status && e.status !== 401) {
+          mine = {};
+          d = asList(await api("GET", CORE_API + "/final_marks", { q: { ...q, page } }));
+        } else {
+          throw e;
+        }
+      }
+      if (d.some(x => !kids.includes(String(x.student_profile_id)))) {
+        wide_ = true;
+      }
+      all = all.concat(d);
+    } while (d.length >= 300 && ++page <= 40);
+    for (const [k, f] of finalMarks) {
+      if ((wide_ || kids.includes(f.sid)) && String(f.subj) === String(l.subjectId)) {
+        finalMarks.delete(k);
+      }
+    } // итог могли убрать или исправить; wide_ — МЭШ отдал весь предмет сразу
+    learnFinalMarks(all, CORE_API + "/final_marks");
+    finalsLoadedAt[wide_ ? sj : k0] = Date.now();
+    finalsInfo = { pages: page, got: all.length, wide: wide_ };
+  } catch (e) {
+    if (e.status === 401) {
+      throw e;
+    }
+    if (e.status) {
+      finalsUnavailable = e.status;
+    }
+  }
+}
+
+/** Ключ «не считать». Не зависит от точных дат: учитель может их поправить. */
+const skipKey = (l, sid) => {
+  const p = currentPeriod(l);
+  return `${l.groupId}|${sid}|${core.schoolYearOf(p.from)}${p.type}${p.n + 1}`;
+};
+
+/** Так ключ выглядел до версии 0.27. */
+const oldSkipKey = (l, sid) => `${l.groupId}|${sid}|${currentPeriod(l).from}`;
+
+/** Отметка за текущий период: «5», «АЗ», «НА» или null. */
+function finalMarkOf(l, sid) {
+  // итог этого ученика за текущий период, как стоит в МЭШ
+  const p = currentPeriod(l);
+  let best = null;
+  for (const f of finalMarks.values()) {
+    if (
+      f.del ||
+      f.sid !== String(sid) ||
+      (f.subj && String(f.subj) !== String(l.subjectId)) ||
+      (f.gid && String(f.gid) !== String(l.groupId))
+    ) {
+      continue;
+    }
+    const ap = f.pid && attestationPeriods[f.pid];
+    if (
+      (ap
+        ? ap.to >= p.from && ap.to <= shiftDay(p.to, 7)
+        : !f.day || (f.day >= shiftDay(p.from, 20) && f.day <= shiftDay(p.to, 20))) &&
+      (!best || String(f.day || "") >= String(best.day || ""))
+    ) {
+      best = f;
+    }
+  }
+  return best ? best.v : null;
+}
+
+/** Почему ученика не считаем: код из МЭШ, «не считаю» или null. */
+function excludedReason(l, sid) {
+  const v = finalMarkOf(l, sid); // сначала итог из МЭШ: он важнее ручного «Не считать»
+  if (v && /[а-яa-z]/i.test(v)) {
+    return v;
+  }
+  const skip = settings.get().skip || {};
+  return skip[skipKey(l, sid)] || skip[oldSkipKey(l, sid)] ? "не считаю" : null;
+}
+
+// Какой итог выходит по среднему. Порог задаёт учитель: ,6 значит 4,60 → 5, а 4,59 → 4
+const roundingThreshold = () => +(settings.get().round || 0.6);
+
+/** Не ниже ли средний границы. Сравниваем то, что видит учитель: до сотых. */
+const reaches = (average, limit) => Math.round(average * 100) / 100 + 1e-9 >= limit;
+
+const suggestFinalMark = q =>
+  q && q.w
+    ? Math.max(2, Math.min(5, Math.floor(Math.round((q.sum / q.w) * 100) / 100 + 1 - roundingThreshold() + 1e-9)))
+    : null;
+
+/** Сверить отметки за период со средним: кому не поставлено, где не сходится. */
+function checkFinals(l) {
+  const c = markCounts[l.groupId];
+  const st = rosters[l.groupId] || [];
+  if (!c || !c.by || finalsUnavailable || !st.length) {
+    return null;
+  }
+  const p = currentPeriod(l);
+  const rows = st.map(x => {
+    const q = c.by[x.id];
+    const v = finalMarkOf(l, x.id);
+    return { s: x, v, want: suggestFinalMark(q), avg: q && q.w ? q.sum / q.w : null };
+  });
+  const have = rows.filter(x => x.v !== null);
+  if (!have.length && today() < shiftDay(p.to, -14)) {
+    return null;
+  } // до конца периода далеко, итогов ещё не ждём
+  return {
+    rows,
+    by: new Map(rows.map(x => [x.s.id, x])),
+    miss: rows.filter(x => x.v === null),
+    diff: rows.filter(x => x.v !== null && /^\d$/.test(x.v) && x.want !== null && +x.v !== x.want),
+    all: rows.length,
+  };
+}
+
+const FINAL_MARK_WORDS = {
+  q: ["четвертная", "Четвертные", "четвертной"],
+  h: ["полугодовая", "Полугодовые", "полугодовой"],
+  t: ["триместровая", "Триместровые", "триместровой"],
+  m: ["отметка за модуль", "Отметки за модуль", "отметки за модуль"],
+};
+
+const finalMarkWords = l => FINAL_MARK_WORDS[currentPeriod(l).type] || FINAL_MARK_WORDS.q;
+
+/** У кого отметка за период не сходится со средним. */
+const finalsMismatchText = diff =>
+  diff.length > 3
+    ? `Не сходится со средним у ${diff.length}: в списке ниже они жёлтые.`
+    : `Проверь: ${diff.map(x => `${x.s.name}, средний ${formatAverage(x.avg)}, стоит ${x.v}`).join("; ")}.`;
+
+const FINAL_CODE_NAMES = { АЗ: "Академическая задолженность", НПА: "Непрохождение промежуточной аттестации" };
+
+/** Итог не цифрой, коротко для столбца. В МЭШ бывают: зачёт, незачёт, АЗ, без отметки, непрохождение аттестации. */
+const shortFinalCode = v =>
+  /^незач/i.test(v)
+    ? "нзч"
+    : /^зач/i.test(v)
+      ? "зч"
+      : /^без отм/i.test(v)
+        ? "б/о"
+        : /^непрох/i.test(v)
+          ? "НПА"
+          : v === "иной итог"
+            ? "иной"
+            : v;
+
+/** Итог не цифрой: АЗ, зачёт и другие. */
+const isFinalCode = v => !!v && /[а-яa-z]/i.test(v);
+
+const finalCodeOf = sid => {
+  const l = lessonById(state.selectedLessonId);
+  const v = l && excludedReason(l, sid);
+  return v && v !== "не считаю" ? v : null;
+};
+
+/** Не считать ученика в этом периоде (или снова считать). */
+const setExcluded = (l, sid, v) => {
+  const o = settings.get();
+  const k = skipKey(l, sid);
+  o.skip = o.skip || {};
+  if (v) {
+    o.skip[k] = 1;
+  } else {
+    delete o.skip[k];
+    delete o.skip[oldSkipKey(l, sid)];
+  }
+  settings.set(o);
+  render();
+};
+
+// ===== src/page/quarter/set-final-marks.js =====
+/**
+ * Кнопка «Проставить четвертные»: отметки за период по среднему баллу.
+ *
+ * Ставим только тем, у кого отметки ещё нет и хватает текущих. Уже стоящие не меняем.
+ * Формат запроса собран по образцу записей из GET /final_marks и сработал на настоящем МЭШ (четвертная, 9 класс).
+ * На случай, если МЭШ его поменяет, первая отметка — проверочная: перечитываем журнал и продолжаем, только если она там появилась.
+ */
+
+/** Кому поставим и кого пропустим: { set: [{ s, want, avg }], skipped: [{ s, why }] } или null, если рано. */
+function finalMarksPlan(l) {
+  const check = checkFinals(l);
+  if (!check) {
+    return null;
+  }
+  const min = minimumOf(l);
+  const counts = markCounts[l.groupId].by;
+  const plan = { set: [], skipped: [] }; // why — причина целиком, kind — для короткого итога
+  for (const { s, want, avg } of check.miss) {
+    const n = (counts[s.id] || { n: 0 }).n;
+    const point = pointsOf(l, s.id)[0];
+    const [kind, why] = excludedReason(l, s.id)
+      ? ["«Не считать»", "отмечено «Не считать»"]
+      : point
+        ? ["точка", `точка до ${shortDay(point.until)}`]
+        : want === null
+          ? ["нет отметок", "нет отметок"]
+          : min && n < min
+            ? ["мало отметок", `отметок ${n} из ${min}`]
+            : [];
+    if (why) {
+      plan.skipped.push({ s, why, kind });
+    } else {
+      plan.set.push({ s, want, avg });
+    }
+  }
+  return plan;
+}
+
+/**
+ * Номер периода аттестации. Сначала смотрим, какой стоит у одноклассников, потом ищем период с такими же датами.
+ * null — подходящего нет или их несколько: угадывать нельзя.
+ */
+function attestationPeriodId(l) {
+  const p = currentPeriod(l);
+  const near = (a, b) => a >= shiftDay(b, -14) && a <= shiftDay(b, 14);
+  const sameDates = id => {
+    const a = attestationPeriods[id];
+    return !!a && near(a.from, p.from) && near(a.to, p.to);
+  };
+  const endsInside = id => {
+    const a = attestationPeriods[id];
+    return !!a && a.to >= p.from && a.to <= shiftDay(p.to, 7);
+  };
+  const pupils = new Set((rosters[l.groupId] || []).map(s => String(s.id)));
+  const used = [...finalMarks.values()].filter(f => !f.del && f.pid && pupils.has(f.sid)).map(f => String(f.pid));
+  const options = [used.filter(sameDates), used.filter(endsInside), Object.keys(attestationPeriods).filter(sameDates)];
+  const ids = [...new Set(options.find(x => x.length) || [])];
+  return ids.length === 1 ? +ids[0] : null;
+}
+
+/** Обычная отметка 2–5. Зачёт, АЗ и «без отметки» за образец не берём: их признаки попали бы в чужую четвертную. */
+const isPlainMark = body =>
+  !!body &&
+  typeof body === "object" &&
+  /^[2-5]$/.test(String(body.value)) &&
+  body.attested !== false &&
+  !body.academic_debt &&
+  !body.no_mark &&
+  (!body.grade_system_type || body.grade_system_type === "five");
+
+/** Тело запроса. Если МЭШ при нас уже ставил такую отметку, повторяем её вид. */
+function finalMarkBody(l, pupil, value, periodId) {
+  const fields = { student_profile_id: pupil.id, subject_id: l.subjectId, attestation_period_id: periodId, value };
+  const sample = (settings.get().finSample || []).filter(x => x.method === "POST" && isPlainMark(x.body)).pop();
+  if (sample) {
+    const body = { ...sample.body, ...fields };
+    if (typeof sample.body.value === "string") {
+      body.value = String(value);
+    }
+    for (const [k, v] of Object.entries(body)) {
+      if (v === "<ученик>") {
+        body[k] = /person/.test(k) ? pupil.personId : pupil.id;
+      }
+    }
+    return body;
+  }
+  return {
+    ...fields,
+    academic_year_id: +academicYearId(),
+    grade_system_type: "five",
+    attested: true,
+    academic_debt: false,
+    no_mark: false,
+    is_year_mark: false,
+    year_mark: false,
+    comment: "",
+  };
+}
+
+/** Прочитать отметки за период заново. */
+async function reloadFinalMarks(l) {
+  delete finalsLoadedAt[l.groupId + "|" + l.subjectId];
+  delete finalsLoadedAt["s|" + l.subjectId];
+  await loadFinalMarks(l);
+}
+
+/** Поставить отметки за период. После первой и в конце сверяемся с журналом. */
+async function setFinalMarks(l) {
+  const { set } = finalMarksPlan(l) || { set: [] };
+  if (state.busy || !set.length) {
+    return;
+  }
+  const periodId = attestationPeriodId(l);
+  const [, , of] = finalMarkWords(l);
+  if (!periodId) {
+    state.message = {
+      bad: 1,
+      t: `Не поняла, к какому периоду МЭШ отнести отметки. Поставь в МЭШ одну ${finalMarkWords(l)[0].replace(/ая$/, "ую")} сама, дальше справлюсь.`,
+    };
+    return render();
+  }
+  state.busy = true;
+  state.message = null;
+  const stands = x => finalMarkOf(l, x.s.id) === String(x.want);
+  let problem = null;
+  try {
+    for (const [k, x] of set.entries()) {
+      state.progressText = `Ставлю ${k + 1} из ${set.length}…`;
+      render();
+      let refusal = null;
+      try {
+        await api("POST", CORE_API + "/final_marks", { body: finalMarkBody(l, x.s, x.want, periodId) });
+      } catch (e) {
+        refusal = e;
+      }
+      if (k === 0 || refusal) {
+        await reloadFinalMarks(l);
+        if (!stands(x)) {
+          problem = `${x.s.name}: ${refusal ? refusal.message : "в журнале отметка не появилась"}`;
+          break;
+        }
+      }
+    }
+    await reloadFinalMarks(l);
+  } catch (e) {
+    problem = problem || "не смогла проверить журнал: " + e.message;
+  }
+  const done = set.filter(stands);
+  state.busy = false;
+  state.progressText = null;
+  state.finalsConfirm = null;
+  const o = settings.get();
+  o.finSet = {
+    day: today(),
+    asked: set.length,
+    done: done.length,
+    problem: problem && problem.replace(/^[^:]*: /, ""),
+  };
+  settings.set(o);
+  state.message =
+    done.length === set.length
+      ? { t: `✓ Поставила ${of.replace(/ой$/, "ых")}: ${done.length}`, reload: 1 }
+      : {
+          bad: 1,
+          diag: 1,
+          t:
+            `Стоит в журнале: ${done.length} из ${set.length}. ` +
+            (problem ? `Остановилась: ${problem}.` : "Посмотри в МЭШ, у кого нет."),
+        };
+  render();
+}
+
+/** Кого пропустим, одной строкой. До трёх учеников — поимённо, больше — сколько и почему. */
+function skippedText(skipped) {
+  if (skipped.length <= 3) {
+    return "Сама не поставлю: " + skipped.map(x => `${shortName(x.s.name)} (${x.why})`).join(", ") + ".";
+  }
+  const kinds = new Map();
+  skipped.forEach(x => kinds.set(x.kind, (kinds.get(x.kind) || 0) + 1));
+  return `Сама не поставлю ${skipped.length}: ${[...kinds].map(([kind, n]) => `${kind} у ${n}`).join(", ")}.`;
+}
+
+/** Кнопка и предпросмотр на вкладке «Четверть». */
+function setFinalMarksCard(l) {
+  const plan = finalMarksPlan(l);
+  if (!plan || !plan.set.length) {
+    return null;
+  }
+  const many = finalMarkWords(l)[1].toLowerCase();
+  if (state.finalsConfirm !== l.groupId) {
+    return el(
+      "button",
+      {
+        className: "go",
+        disabled: state.busy,
+        onclick: () => {
+          state.finalsConfirm = l.groupId;
+          state.surveyOpen = null;
+          render();
+        },
+      },
+      `Проставить ${many} по среднему (${plan.set.length})`,
+    );
+  }
+  return el(
+    "div",
+    { className: "card" },
+    el("b", {}, "Проверь перед отправкой"),
+    pupilTable(
+      [{ wide: true }, AVERAGE_COLUMN, "поставлю"],
+      plan.set.map(x => ({
+        cells: [
+          el("span", { title: x.s.name }, x.s.name),
+          el("i", {}, formatAverage(x.avg)),
+          el("b", { className: "itg" }, String(x.want)),
+        ],
+      })),
+    ),
+    plan.skipped.length > 0 && el("div", { className: "s" }, skippedText(plan.skipped)),
+    el(
+      "div",
+      { className: "row", style: "flex-wrap:nowrap" },
+      el(
+        "button",
+        { className: "go", style: "flex:1", disabled: state.busy, onclick: () => setFinalMarks(l) },
+        state.busy ? state.progressText || "Ставлю…" : `Поставить в МЭШ (${plan.set.length})`,
+      ),
+      el(
+        "button",
+        {
+          disabled: state.busy,
+          onclick: () => {
+            state.finalsConfirm = null;
+            render();
+          },
+        },
+        "Отмена",
+      ),
+    ),
+  );
+}
+
+// ===== src/page/quarter/counts.js =====
+/**
+ * Сколько отметок у ученика за период и какой минимум нужен. Список «моих классов».
+ */
+
+/** Группа → { key, at, by: ученик → { n, sum, w } } либо { err }. */
+const markCounts = {}; // группа → {key, at, by: ученик → {n, avg}}
+
+/** Посчитать отметки группы за период, не чаще раза в 5 минут. */
+async function loadMarkCount(l, force) {
+  if (!l) {
+    return;
+  }
+  try {
+    await loadPeriods(l);
+  } catch {}
+  // отметки за период читаем одновременно с отметками, но показываем вместе
+  const finals = loadFinalMarks(l).catch(() => {});
+  const p = currentPeriod(l);
+  const key = p.from + p.to;
+  const c = markCounts[l.groupId];
+  if (c && c.key === key && !force && Date.now() - c.at < 300000) {
+    await finals;
+    return render();
+  }
+  try {
+    const by = {};
+    const points = [];
+    let page = 1;
+    let d;
+    do {
+      d = asList(
+        await api("GET", CORE_API + "/marks", {
+          q: {
+            group_ids: l.groupId,
+            subject_id: l.subjectId,
+            ...(l.raw.class_level ? { class_level_id: l.raw.class_level } : {}),
+            lesson_date_from: toRuDate(p.from),
+            lesson_date_to: toRuDate(p.to),
+            with_non_numeric_entries: true,
+            per_page: 300,
+            page,
+          },
+        }),
+      );
+      for (const m of d) {
+        if (m.deleted_by != null || !/^[2-5]$/.test(String(m.name))) {
+          continue;
+        }
+        if (pointUntil(m)) {
+          points.push(m); // срок ещё не прошёл: это не отметка
+          continue;
+        }
+        const q = (by[m.student_profile_id] = by[m.student_profile_id] || { n: 0, w: 0, sum: 0 });
+        const w = m.weight || 1;
+        q.n++;
+        q.w += w;
+        q.sum += w * +m.name;
+      }
+    } while (d.length === 300 && ++page < 20);
+    await finals;
+    markCounts[l.groupId] = { key, at: Date.now(), by };
+    if (!rosters[l.groupId]) {
+      rosters[l.groupId] = await loadRoster(l.groupId);
+    }
+    rememberPoints(
+      l.groupId,
+      points.map(m => toPoint(m, l)),
+    );
+  } catch (e) {
+    markCounts[l.groupId] = { key, at: Date.now(), err: e.message };
+  }
+  render();
+}
+
+let recountTimer = null;
+
+/** Пересчитать выбранный класс после записи. */
+const recountSoon = () => {
+  clearTimeout(recountTimer);
+  recountTimer = setTimeout(() => loadMarkCount(lessonById(state.selectedLessonId), true), 1200);
+};
+
+/** Сколько отметок нужно классу. */
+const minimumOf = l => {
+  const o = (settings.get().mins || {})[l.groupId];
+  return o !== undefined ? o : minimumGoal(l).n;
+};
+
+const setMinimum = (l, v) => {
+  const o = settings.get();
+  (o.mins = o.mins || {})[l.groupId] = Math.max(0, Math.min(99, parseInt(v) || 0));
+  settings.set(o);
+  render();
+};
+
+// Все мои классы: группы, у которых был урок за последние четыре недели
+async function loadMyClasses(force, quiet) {
+  if (state.myClassesLoading || (Array.isArray(state.myClasses) && !force)) {
+    return;
+  }
+  state.myClassesLoading = true;
+  if (!Array.isArray(state.myClasses)) {
+    state.myClasses = "wait";
+  }
+  render(); // пока пересчитываю, прежний список на месте
+  try {
+    const to = today();
+    const by = new Map();
+    for (const i of await loadSchedule({ teacher_id: authHeaders["profile-id"], from: shiftDay(to, -28), to })) {
+      if (!i.group_id || isSubstitution(i) || dayOfItem(i) > to) {
+        continue;
+      }
+      const o = by.get(i.group_id);
+      if (!o || dayOfItem(i) >= o.day) {
+        by.set(i.group_id, {
+          id: i.id,
+          day: dayOfItem(i),
+          groupId: i.group_id,
+          group: i.group_name || "?",
+          subjectId: i.subject_id,
+          subject: i.subject_name || "",
+          raw: i,
+        });
+      }
+    }
+    const ls = [...by.values()];
+    // Список показываем сразу, считаем потом: сначала класс на экране, за ним остальные
+    state.myClasses = ls;
+    state.myClassesFailed = false;
+    noteLoadTime("classes");
+    render();
+    const left = [...ls];
+    const count = async l => {
+      try {
+        if (!rosters[l.groupId]) {
+          rosters[l.groupId] = await loadRoster(l.groupId);
+          render();
+        }
+        await loadMarkCount(l, force);
+      } catch (e) {
+        l.err = e.message;
+      }
+    };
+    const takeNext = () => {
+      const shown = state.quarterShowAll ? null : quarterClass();
+      const k = shown ? left.findIndex(x => x.groupId === shown.groupId) : -1;
+      return left.splice(Math.max(k, 0), 1)[0];
+    };
+    if (left.length) {
+      await count(takeNext());
+      noteLoadTime("first_class");
+    }
+    await Promise.all(
+      [1, 2, 3, 4].map(async () => {
+        while (left.length) {
+          if (state.loading) {
+            await sleep(300); // учитель открывает день: уступаем ему очередь
+            continue;
+          }
+          await count(takeNext());
+        }
+      }),
+    );
+    noteLoadTime("all_classes");
+  } catch (e) {
+    state.myClassesFailed = true;
+    if (!Array.isArray(state.myClasses)) {
+      state.myClasses = null;
+    }
+    if (!quiet) {
+      state.message = { bad: 1, t: "Не собрала список классов: " + e.message };
+    }
+  }
+  state.myClassesLoading = false;
+  render();
+}
+
+let classListAskedAt = 0;
+let emptyListChecks = 0;
+
+/** Список пуст: сразу после F5 МЭШ, бывает, отвечает пустым расписанием. Переспрашиваем трижды, потом верим. */
+const isClassListDoubtful = () => Array.isArray(state.myClasses) && !state.myClasses.length && emptyListChecks < 3;
+
+/** «Четверть» открыта, а списка классов нет (после F5 или сбоя): загружаем, при сбое не чаще раза в 30 секунд. */
+function ensureMyClasses() {
+  if (
+    state.tab !== "per" ||
+    !isPanelWanted() ||
+    state.myClassesLoading ||
+    (state.myClasses && !isClassListDoubtful()) ||
+    !isLoggedIn() ||
+    sessionEnded ||
+    Date.now() - classListAskedAt < (isClassListDoubtful() ? 4000 : 30000)
+  ) {
+    return;
+  }
+  classListAskedAt = Date.now();
+  const again = isClassListDoubtful();
+  emptyListChecks += +again;
+  loadMyClasses(again).then(() => state.tab === "per" && !state.quarterShowAll && loadQuarterClass(quarterClass()));
+}
+
+/** Почему списка классов не видно. «Не нашла» говорим, только когда МЭШ точно ответил, что уроков нет. */
+function classListNote() {
+  const waiting = state.myClassesLoading || isClassListDoubtful() || (!state.myClasses && !state.myClassesFailed);
+  if (waiting) {
+    return el("div", { className: "s" }, "Собираю твои классы…");
+  }
+  return el(
+    "div",
+    { className: "row lh" },
+    el(
+      "span",
+      { className: "s", style: "flex:1" },
+      state.myClasses ? "За последние четыре недели твоих уроков не нашла." : "Список классов не загрузился.",
+    ),
+    el(
+      "button",
+      { onclick: () => loadMyClasses(true).then(() => !state.quarterShowAll && loadQuarterClass(quarterClass())) },
+      "Проверить ещё раз",
+    ),
+  );
+}
+
+// Классы по порядку: 7-И, 9-М, 10-И…, внутри класса по предмету
+const compareClasses = (a, b) =>
+  (core.classOf(a.group) || a.group).localeCompare(core.classOf(b.group) || b.group, "ru", { numeric: true }) ||
+  a.subject.localeCompare(b.subject, "ru") ||
+  a.group.localeCompare(b.group, "ru", { numeric: true });
+
+const quarterClasses = () => {
+  const a = Array.isArray(state.myClasses) ? [...state.myClasses] : [];
+  const L = lessonById(state.selectedLessonId);
+  if (L && !a.some(x => x.groupId === L.groupId)) {
+    a.push(L);
+  }
+  return a.sort(compareClasses);
+};
+
+/**
+ * Класс из списка, чей журнал открыт в МЭШ. Адресу верим только сразу после загрузки страницы, пока МЭШ ещё не
+ * нарисовал название: при смене класса адрес может остаться прежним.
+ */
+const meshClassIn = list => {
+  const name = meshClass || (meshClassSeen ? null : journalTitle());
+  if (name) {
+    return list.find(x => tidy(x.group) === name) || null;
+  }
+  const inUrl = meshClassSeen ? [] : location.pathname.split("/");
+  return list.find(x => inUrl.includes(String(x.groupId))) || null;
+};
+
+/** В МЭШ открыт журнал какого-то класса, пусть его название ещё и не нарисовано. */
+const isJournalOpen = () =>
+  !!meshClass || (!meshClassSeen && (/\/journal\//.test(location.pathname) || !!journalTitle()));
+
+// Какой класс показывать в «Четверти»: выбранный, иначе открытый в МЭШ, иначе класс текущего урока.
+// null — пока не знаем: лучше подождать, чем мелькнуть чужим классом
+const quarterClass = () => {
+  const a = quarterClasses();
+  const L = lessonById(state.selectedLessonId);
+  const sure = a.find(x => x.groupId === state.quarterGroupId) || meshClassIn(a);
+  const listPending = !Array.isArray(state.myClasses) && !state.myClassesFailed;
+  if (!sure && listPending && (state.quarterGroupId || isJournalOpen())) {
+    return null;
+  }
+  return sure || (L && a.find(x => x.groupId === L.groupId)) || a[0] || null;
+};
+
+/** Показать класс в «Четверти» и открыть его журнал. */
+function openQuarterClass(gid) {
+  state.quarterGroupId = gid;
+  state.quarterShowAll = false;
+  state.message = null;
+  const l = quarterClass();
+  render();
+  ui.box.querySelector(".bd").scrollTop = 0;
+  loadQuarterClass(l);
+  openJournal(l);
+}
+
+/** Догрузить класс для «Четверти». */
+async function loadQuarterClass(l) {
+  if (!l) {
+    return;
+  }
+  try {
+    if (!rosters[l.groupId]) {
+      rosters[l.groupId] = await loadRoster(l.groupId);
+    }
+  } catch (e) {
+    markCounts[l.groupId] = { key: "", at: 0, err: e.message };
+    return render();
+  }
+  loadMarkCount(l);
+}
+
+// ===== src/page/quarter/class-list.js =====
+/**
+ * Классы на «Четверти»: названия, кнопка открытого класса, что в каждом не готово.
+ */
+
+/** Предмет, а у индивидуальной группы ещё и ученик: «Труд (технология) · Лисицына О.» */
+const subjectTitle = l => {
+  const pupil = core.pupilOfGroup(l.group);
+  return (l.subject || l.group) + (l.subject && pupil ? ` · ${pupil}` : "");
+};
+
+/** Названия классов в списке: группа → предмет. Одинаковые различаем группой или учеником. */
+function classTitles(all) {
+  const head = x => core.classOf(x.group) || "";
+  const same = (x, name) => all.filter(y => head(y) === head(x) && name(y) === name(x)).length > 1;
+  const marked = x =>
+    same(x, subjectTitle) && !core.pupilOfGroup(x.group) && core.groupMark(x.group)
+      ? `${subjectTitle(x)} · ${core.groupMark(x.group)}`
+      : subjectTitle(x);
+  return new Map(all.map(x => [x.groupId, same(x, marked) ? x.group : marked(x)]));
+}
+
+/** Открытый класс вверху. Нажатие возвращает к списку. */
+function quarterClassButton(l) {
+  return el(
+    "div",
+    { className: "nav" },
+    el(
+      "button",
+      {
+        className: "les",
+        "data-group": l.groupId,
+        "aria-label": `К списку классов. Открыт ${l.group}`,
+        title: `${l.group}. Нажми, чтобы вернуться к списку классов`,
+        disabled: state.busy,
+        onclick: openClassList,
+      },
+      el("small", { "aria-hidden": "true" }, "‹"),
+      el("b", {}, (core.classOf(l.group) || l.group).toUpperCase()),
+      el("span", { className: "one" }, classTitles(quarterClasses()).get(l.groupId) || subjectTitle(l)),
+    ),
+    meshClassIn([l]) !== l &&
+      el(
+        "button",
+        {
+          style: "flex:none",
+          disabled: state.busy || state.loading || pendingClicks.size > 0,
+          title: "Открыть журнал этого класса в МЭШ",
+          onclick: () => openJournal(l, true),
+        },
+        "Открыть в МЭШ",
+      ),
+  );
+}
+
+/** Полоска, если в МЭШ открыт другой класс. */
+function quarterMismatch(l) {
+  if (!meshClass || meshClassIn([l]) === l || Date.now() - journalRequestedAt < 4000) {
+    return null;
+  }
+  const there = meshClassIn(quarterClasses());
+  if (!there && !Array.isArray(state.myClasses)) {
+    return null; // список ещё собирается
+  }
+  const short = g => (core.classOf(g) || g).toUpperCase();
+  const same = short(meshClass) === short(l.group);
+  return el(
+    "div",
+    { className: "msg warn apart" },
+    el("div", {}, `В МЭШ открыт ${same ? meshClass : short(meshClass)}, а здесь ${same ? l.group : short(l.group)}.`),
+    there
+      ? el(
+          "button",
+          {
+            disabled: state.busy || pendingClicks.size > 0,
+            onclick: () => {
+              state.quarterGroupId = there.groupId;
+              render();
+              loadQuarterClass(there);
+            },
+          },
+          same ? "Показать здесь тот" : `Показать здесь ${short(meshClass)}`,
+        )
+      : el("div", { className: "s" }, "Твоих уроков в нём за последние четыре недели не нашла."),
+  );
+}
+
+/** Подсчёт по классу: { min, st, err, low, out, k, bad }. low — не хватает отметок, k — сверка отметок за период. */
+function classStatus(l) {
+  const c = markCounts[l.groupId];
+  const min = minimumOf(l);
+  const st = rosters[l.groupId] || [];
+  const pending = !l.err && !c; // очередь ещё не дошла
+  const err = l.err || (c && c.err) || (!c || !c.by ? "нет данных" : null);
+  const under =
+    err || !min
+      ? []
+      : st
+          .map(s => ({ s, n: (c.by[s.id] || { n: 0 }).n, why: excludedReason(l, s.id) }))
+          .filter(x => x.n < min)
+          .sort((a, b) => a.n - b.n || a.s.name.localeCompare(b.s.name, "ru"));
+  const k = err ? null : checkFinals(l);
+  return {
+    l,
+    min,
+    st,
+    err,
+    pending,
+    low: under.filter(x => !x.why),
+    out: under.filter(x => x.why),
+    k,
+    bad: k ? k.miss.length + k.diff.length : 0,
+  };
+}
+
+// ===== src/page/quarter/all-classes-card.js =====
+/**
+ * «Четверть», список классов: коротко по каждому, сначала те, где есть что доделать.
+ */
+
+/** Список целиком. Пока МЭШ считает, порядок обычный, чтобы строки не прыгали под рукой. */
+function allClassesCard() {
+  if (!Array.isArray(state.myClasses) || !state.myClasses.length) {
+    return classListNote();
+  }
+  const rows = state.myClasses.map(classStatus).sort((a, b) => compareClasses(a.l, b.l));
+  const titles = classTitles(state.myClasses);
+  const waiting = rows.filter(x => x.pending).length;
+  const isTodo = x => x.low.length > 0 || x.bad > 0 || !!x.err;
+  const isDone = x => !isTodo(x) && x.min > 0 && !!x.k;
+  const part = (title, list) =>
+    list.length > 0 && [el("b", { className: "h2" }, `${title}: ${list.length}`), list.map(x => classCard(x, titles))];
+  return el(
+    "div",
+    { className: "set" },
+    waiting > 0
+      ? [
+          el(
+            "b",
+            { className: "h2" },
+            `Мои классы: ${rows.length}`,
+            el("span", { className: "s" }, ` · посчитала ${rows.length - waiting}…`),
+          ),
+          rows.map(x => classCard(x, titles)),
+        ]
+      : [
+          part("Нужно доделать", rows.filter(isTodo)),
+          part("Отметки в порядке", rows.filter(isDone)),
+          part(
+            "Остальные",
+            rows.filter(x => !isTodo(x) && !isDone(x)),
+          ),
+          !rows.some(x => x.min) &&
+            el(
+              "div",
+              { className: "s" },
+              "Минимумы ещё не заданы. Открой класс и впиши число или вставь список в «Настройках».",
+            ),
+        ],
+  );
+}
+
+/** «, из них АЗ: 1»: кому минимум не нужен и почему. */
+function exceptions(out) {
+  const count = {};
+  out.forEach(x => (count[x.why] = (count[x.why] || 0) + 1));
+  const parts = Object.entries(count).map(
+    ([why, n]) => `${why === "не считаю" ? "не считаю" : shortFinalCode(why)}: ${n}`,
+  );
+  return parts.length ? `, из них ${parts.join(", ")}` : "";
+}
+
+/** Один класс в списке. x — подсчёт из classStatus. */
+function classCard({ l, min, st, err, pending, low, out, k, bad }, titles) {
+  const p = currentPeriod(l);
+  const who = [...new Set([...low.map(x => x.s.name), ...(k ? [...k.miss, ...k.diff].map(x => x.s.name) : [])])].sort(
+    (a, b) => a.localeCompare(b, "ru"),
+  );
+  const calm = !low.length && !bad && !err && min > 0 && !!k; // всё есть — хватит одной строки
+  return el(
+    "div",
+    { className: "card grp" + (low.length || bad ? " lack" : "") },
+    el(
+      "button",
+      {
+        className: "gh",
+        "data-group": l.groupId,
+        title: "Показать всех учеников и отметки: " + l.group,
+        onclick: () => openQuarterClass(l.groupId),
+      },
+      el(
+        "span",
+        { className: "row lh" },
+        el("b", {}, (core.classOf(l.group) || "").toUpperCase()),
+        el("span", { className: "one" }, titles.get(l.groupId)),
+        el("small", {}, "›"),
+      ),
+      el(
+        "span",
+        { className: "s" },
+        pending
+          ? "Считаю…"
+          : calm
+            ? `Минимум и ${finalMarkWords(l)[1].toLowerCase()} есть у всех ${st.length}${exceptions(out)}`
+            : err
+              ? "Не посчитала: " + err
+              : !min
+                ? "Минимум не задан"
+                : (low.length
+                    ? `Не хватает: ${low.length} из ${st.length}`
+                    : out.length
+                      ? "Больше никому не нужно"
+                      : `У всех ${st.length} есть минимум`) + ` · ${min} за ${PERIOD_NAMES[p.type]}`,
+      ),
+      k &&
+        !calm &&
+        el(
+          "span",
+          { className: "s" + (bad ? " itw" : "") },
+          bad
+            ? finalMarkWords(l)[1] +
+                ": " +
+                [k.miss.length && `нет у ${k.miss.length}`, k.diff.length && `проверить ${k.diff.length}`]
+                  .filter(Boolean)
+                  .join(", ")
+            : `${finalMarkWords(l)[1]} стоят у всех ${k.all}`,
+        ),
+    ),
+    who.length > 0 &&
+      el(
+        "div",
+        { className: "s" },
+        who.slice(0, 5).map(shortName).join(", ") + (who.length > 5 ? ` и ещё ${who.length - 5}` : ""),
+      ),
+  );
+}
+
+// ===== src/page/quarter/one-class-card.js =====
+/**
+ * Карточка одного класса: период, минимум, чего не хватает, список учеников.
+ */
+
+/** Откуда даты периода. Из МЭШ — обычное дело, об этом не говорим. */
+const PERIOD_SOURCES = { own: ", твои даты", mesh: "", default: ", примерно" };
+
+/** Что в классе не готово, коротко; всё в порядке — ничего: это видно по самому списку. low — кому не хватает отметок: [{ s }], all — сколько учеников. */
+function classSummary(L, { finals, low, all }) {
+  const guessed = currentPeriod(L).source === "default";
+  const plan = finalMarksPlan(L);
+  // про тех, кому не хватает отметок, уже сказано; остальных пропущенных называем с причиной
+  const skipped = plan ? plan.skipped.filter(x => !(/отметок/.test(x.kind) && low.some(y => y.s.id === x.s.id))) : [];
+  const lines = [
+    guessed && "МЭШ не отдал даты этого класса, это примерные. Проверь их.",
+    low.length > 0 &&
+      "Не хватает отметок: " +
+        (low.length > 4 ? `${low.length} из ${all}` : low.map(x => shortName(x.s.name)).join(", ")),
+    finals && finals.diff.length > 0 && finalsMismatchText(finals.diff),
+    skipped.length > 0 && skippedText(skipped),
+  ].filter(Boolean);
+  return (
+    lines.length > 0 &&
+    el(
+      "div",
+      { className: "msg sum warn" },
+      lines.map(t => el("div", {}, t)),
+    )
+  );
+}
+
+/** Сколько отметок у ученика. Нажатие открывает «Не считать»: этому ученику минимум не нужен. */
+function pupilCount(L, x, min) {
+  const byHand = x.why === "не считаю"; // остальные причины видно в столбце «итог»
+  const text = byHand ? `${x.n}, ${x.why}` : min ? `${x.n} из ${min}` : String(x.n);
+  const className = "cnt" + (min && x.n < min && !x.why ? " low" : "");
+  if (!(min > 0 && x.n < min && (!x.why || x.why === "не считаю"))) {
+    return el("b", { className }, text);
+  }
+  const open = state.countOpen === x.s.id;
+  return [
+    open &&
+      el(
+        "button",
+        {
+          className: "mini",
+          onclick: () => {
+            state.countOpen = null;
+            setExcluded(L, x.s.id, !x.why);
+          },
+        },
+        x.why ? "Считать" : "Не считать",
+      ),
+    el(
+      "button",
+      {
+        className,
+        "aria-label": `${x.s.name}: ${text}`,
+        "aria-expanded": String(open),
+        title: "Нажми, если этому ученику минимум не нужен",
+        onclick: () => {
+          state.countOpen = open ? null : x.s.id;
+          render();
+        },
+      },
+      text,
+    ),
+  ];
+}
+
+/** Один класс: все ученики, средний, отметка за период, количество. */
+function oneClassCard(L) {
+  const fk = checkFinals(L);
+  const p = currentPeriod(L);
+  const c = markCounts[L.groupId];
+  const min = minimumOf(L);
+  const num = s => (c && c.by ? c.by[s.id] || { n: 0 } : null);
+  const save = f => {
+    const o = settings.get();
+    f(o);
+    settings.set(o);
+  };
+  const st = (rosters[L.groupId] || [])
+    .map(s => ({ s, ...(num(s) || { n: null }) }))
+    .sort((a, b) => a.s.name.localeCompare(b.s.name, "ru"));
+  const low = min ? st.filter(x => x.n !== null && x.n < min && !(x.why = excludedReason(L, x.s.id))) : [];
+  const inp = (v, label, on, w) =>
+    el("input", {
+      type: "text",
+      inputMode: "numeric",
+      value: v,
+      "aria-label": label,
+      className: "tiny",
+      style: `width:${w}px`,
+      onchange: e => on(e.target.value.trim()),
+      onkeydown: e => {
+        if (e.key === "Enter") {
+          e.target.blur();
+        }
+      },
+    });
+  const own = minimumGoal(L).own;
+  const sw = () =>
+    el(
+      "div",
+      { className: "s" },
+      "Считать по: ",
+      ["q", "h", "t"]
+        .filter(t => t !== p.type)
+        .map((t, k) => [
+          k ? ", " : "",
+          el(
+            "button",
+            {
+              className: "link",
+              onclick: () => {
+                save(o => ((o.ptype = o.ptype || {})[L.groupId] = t));
+                loadMarkCount(L, true);
+                render();
+              },
+            },
+            { q: "четвертям", h: "полугодиям", t: "триместрам" }[t],
+          ),
+        ]),
+    );
+  // открыта проверка отметок или анкеты: показываем только её, а не третий список тех же учеников
+  const focused =
+    c && c.by && state.finalsConfirm === L.groupId
+      ? setFinalMarksCard(L)
+      : c && c.by && state.surveyOpen === L.groupId
+        ? classSurveyCard(L)
+        : null;
+  return el(
+    "div",
+    { className: "card" },
+    el(
+      "div",
+      { className: "row" },
+      el("b", {}, p.name),
+      el(
+        "span",
+        { className: "s", style: "flex:1" },
+        `${p.raw[0]} – ${p.raw[1]}${markCounts[L.groupId] || p.source !== "default" ? PERIOD_SOURCES[p.source] : ", уточняю в МЭШ…"}`,
+      ),
+      el(
+        "button",
+        {
+          className: "link",
+          "aria-expanded": String(!!state.periodEditing),
+          onclick: () => {
+            state.periodEditing = !state.periodEditing;
+            render();
+          },
+        },
+        "Изменить",
+      ),
+    ),
+    state.periodEditing && [
+      sw(),
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.periodEditing = false;
+            openSchoolCalendar(p.type === "m" ? "q" : p.type);
+            openSettings("calendar");
+            const form = ui.view.querySelector(".range");
+            form && form.scrollIntoView({ block: "center" });
+          },
+        },
+        "Даты и каникулы",
+      ),
+    ],
+    focused,
+    !focused &&
+      own &&
+      own !== p.type &&
+      minimumOf(L) > 0 &&
+      el(
+        "div",
+        { className: "msg warn" },
+        `Минимум в твоём списке указан за ${PERIOD_NAMES[own]}, а считаю за «${PERIOD_NAMES[p.type]}». Проверь число.`,
+      ),
+    !focused &&
+      el(
+        "div",
+        { className: "row" },
+        el("span", {}, "Минимум отметок для этого класса"),
+        inp(min || "", "Минимум отметок", v => setMinimum(L, v), 48),
+      ),
+    focused
+      ? null
+      : c && c.err
+        ? el("div", { className: "msg bad" }, "Не посчитала: " + c.err)
+        : !c || !c.by
+          ? el("div", { className: "s" }, "Считаю…")
+          : [
+              classSummary(L, { finals: fk, low, all: st.length }),
+              setFinalMarksCard(L),
+              classSurveyCard(L),
+              pupilTable(
+                ["", { wide: true }, "", AVERAGE_COLUMN, fk ? "итог" : "", "отметок"],
+                st.map((x, no) => ({
+                  cells: [
+                    el("small", {}, String(no + 1)),
+                    el("span", { title: x.s.name }, x.s.name),
+                    pointsOf(L, x.s.id)
+                      .slice(0, 1)
+                      .map(p =>
+                        el(
+                          "b",
+                          {
+                            className: "cnt dot",
+                            title: `Точка до ${shortDay(p.until)}: до этого дня в минимум и средний не идёт`,
+                          },
+                          `•${p.v}`,
+                        ),
+                      ),
+                    el("i", { title: "Средний балл по отметкам за период" }, x.w ? formatAverage(x.sum / x.w) : "—"),
+                    fk &&
+                      (z =>
+                        z &&
+                        (z.v !== null
+                          ? isFinalCode(z.v)
+                            ? el(
+                                "b",
+                                {
+                                  className: "itg code",
+                                  title: `${FINAL_CODE_NAMES[z.v] || "Итог: " + z.v}. В минимум не идёт`,
+                                },
+                                shortFinalCode(z.v),
+                              )
+                            : el(
+                                "b",
+                                {
+                                  className: "itg" + (fk.diff.includes(z) ? " bad" : ""),
+                                  title: fk.diff.includes(z)
+                                    ? `Стоит ${z.v}, а по среднему выходит ${z.want}`
+                                    : `Стоит в МЭШ: ${finalMarkWords(L)[0]}`,
+                                },
+                                z.v,
+                              )
+                          : el(
+                              "b",
+                              {
+                                className: "itg no" + (z.want ? "" : " blank"),
+                                title: `Нет ${finalMarkWords(L)[2]}. По среднему выходит ` + (z.want || "—"),
+                              },
+                              z.want ? z.want + "?" : "",
+                            )))(fk.by.get(x.s.id)),
+                    pupilCount(L, x, min),
+                  ],
+                })),
+              ),
+            ],
+    !focused &&
+      L.day &&
+      el(
+        "button",
+        {
+          style: "margin-top:4px",
+          disabled: state.busy || state.loading || pendingClicks.size > 0,
+          onclick: () => {
+            state.tab = "les";
+            state.quarterGroupId = null;
+            L.day === state.day && lessonById(L.id)
+              ? selectLesson(L.id).then(() => openJournal(lessonById(L.id)))
+              : openDay(L.day, L.id);
+          },
+        },
+        `Открыть последний урок: ${dayShort(L.day)}`,
+      ),
+  );
+}
+
+// ===== src/page/quarter/quarter-tab.js =====
+/**
+ * Вкладка «Четверть»: список классов и открытый из него класс, как «Уроки». От выбранного дня не зависит.
+ */
+
+/** Вкладка целиком. state.quarterShowAll — открыт список. */
+function quarterTab() {
+  if (state.quarterShowAll) {
+    return [allClassesCard()];
+  }
+  const l = quarterClass();
+  return l ? [quarterClassButton(l), quarterMismatch(l), oneClassCard(l)].filter(Boolean) : [classListNote()];
+}
+
+/** Вернуться к списку классов. */
+function openClassList() {
+  state.quarterShowAll = true;
+  state.finalsConfirm = state.countOpen = state.message = null;
+  state.periodEditing = false;
+  render();
+  ui.box.querySelector(".bd").scrollTop = 0;
+  loadMyClasses(true);
+}
+
+// ===== src/page/homework/drafts.js =====
+/**
+ * Заготовки ДЗ на сегодня и напоминания, кому ещё не задано.
+ */
+
+/** Настройки с заготовками; заготовки сбрасываются с новым днём. */
+function homeworkSettings() {
+  const o = settings.get();
+  if (!o.hw || o.hw.day !== today()) {
+    o.hw = { day: today(), text: (o.hw && o.hw.text) || {}, done: {} };
+  }
+  return o;
+}
+
+/** Сохранить текст заготовки. */
+function saveDraft(g, t) {
+  const o = homeworkSettings();
+  o.hw.text[g] = t;
+  (o.hwAt = o.hwAt || {})[g] = today();
+  delete o.hw.done[g];
+  settings.set(o);
+}
+
+/** Отметить, что ДЗ группе задано. */
+function markHomeworkDone(g, v, keep) {
+  const o = homeworkSettings();
+  if (v) {
+    o.hw.done[g] = 1;
+    if (!keep) {
+      delete o.hw.text[g];
+    }
+  } else {
+    delete o.hw.done[g];
+  }
+  settings.set(o);
+}
+
+/** Кому сегодня ещё не задано ДЗ. */
+function homeworkDue(all) {
+  const o = homeworkSettings().hw;
+  const n = minuteNow();
+  const last = {};
+  state.lessons.forEach(l => (last[l.groupId] = l));
+  return Object.values(last)
+    .filter(
+      l =>
+        !l.given &&
+        !o.done[l.groupId] &&
+        !(x => x && ((x.items || []).length || x.none || (!x.p && !x.err && x.next === null)))(
+          homeworkInfo[l.groupId + "|" + today()],
+        ) &&
+        (all || (x => x && !x.p)(homeworkInfo[l.groupId + "|" + today()])) &&
+        n >= core.mins(l.end) - 5,
+    )
+    .map(l => ({ l, text: o.text[l.groupId] }));
+}
+
+// ===== src/page/homework/homework-api.js =====
+/**
+ * ДЗ в МЭШ: что задано, отправка с файлами, удаление, отметка «без ДЗ».
+ */
+
+// Что уже задано и к какому уроку: спрашиваем МЭШ, а не помним сами
+const homeworkInfo = {};
+const homeworkKey = l => l.groupId + "|" + state.day;
+
+async function loadHomework(l, force) {
+  const day = state.day;
+  const k = l.groupId + "|" + day;
+  const was = homeworkInfo[k];
+  if (was && was.p) {
+    return was.p;
+  }
+  if (was && !force && Date.now() - was.at < 240000) {
+    return was;
+  }
+  const q = { with_lesson_info: true, with_course_calendar_info: true };
+  const base = day < today() ? today() : day; // задним числом МЭШ ДЗ не принимает
+  const p = (async () => {
+    // отметки «без ДЗ» просим сразу, не дожидаясь расписания: так на один круг ожидания меньше
+    const absencesAnswer = api("GET", CORE_API + "/homework_absences", {
+      sub: "teacherweb",
+      q: {
+        group_id: l.groupId,
+        begin_date: "01.09." + (+day.slice(0, 4) - (+day.slice(5, 7) < 8 ? 1 : 0)),
+        end_date: toRuDate(shiftDay(base, 60)),
+        page: 1,
+        per_page: 100,
+      },
+    });
+    absencesAnswer.catch(() => {}); // ошибку увидим ниже, на await
+    const mine = state.lessons.filter(x => x.groupId === l.groupId).map(x => x.id);
+    const [own, after] = await Promise.all([
+      Promise.all(mine.map(id => loadSchedule({ ...q, ids: id }))),
+      loadSchedule({ ...q, group_ids: l.groupId, from: shiftDay(base, 1), to: shiftDay(base, 45) }),
+    ]);
+    if (!after.length) {
+      after.push(
+        ...(
+          await loadSchedule({
+            ...q,
+            teacher_id: authHeaders["profile-id"],
+            from: shiftDay(base, 1),
+            to: shiftDay(base, 45),
+          }).catch(() => [])
+        ).filter(i => String(i.group_id) === String(l.groupId)),
+      );
+    }
+    const ahead = after
+      .filter(i => String(i.group_id || l.groupId) === String(l.groupId) && !i.cancelled && dayOfItem(i) > base)
+      .sort((a, b) => dayOfItem(a).localeCompare(dayOfItem(b)));
+    const next = ahead.length ? dayOfItem(ahead[0]) : null;
+    const ids = new Set();
+    own
+      .flat()
+      .filter(i => mine.includes(i.id))
+      .forEach(i => (i.homeworks_to_give || []).forEach(x => ids.add(x.id)));
+    const dates = [...new Set(ahead.map(dayOfItem))].slice(0, 8);
+    const mineIds = new Set(ids);
+    ahead
+      .filter(i => dates.includes(dayOfItem(i)))
+      .forEach(i => (i.homeworks_to_verify || []).forEach(x => ids.add(x.id)));
+    const items = (await Promise.all([...ids].map(readHomework))).filter(
+      x => x && (mineIds.has(x.id) || x.to === next || (x.from && x.from >= base)),
+    );
+    const gone = asList(await absencesAnswer).filter(
+      x => !x.deleted_at && ((next && core.isoDate(x.date) === next) || core.isoDate(x.date_assigned_on) === day),
+    );
+    const none = gone.length > 0;
+    return {
+      next,
+      dates,
+      base,
+      items,
+      none,
+      gone: gone.map(x => ({ id: x.id, to: core.isoDate(x.date) })),
+      at: Date.now(),
+    };
+  })();
+  homeworkInfo[k] = { ...(was || {}), p };
+  try {
+    return (homeworkInfo[k] = await p);
+  } catch (e) {
+    homeworkInfo[k] = { err: e.message, at: Date.now() };
+    throw e;
+  } finally {
+    render();
+  }
+}
+
+/** Прочитать одно ДЗ. */
+async function readHomework(id) {
+  const w = asList(await api("GET", CORE_API + "/homeworks", { q: { with_entries: true, ids: id } })).find(
+    x => String(x.id) === String(id),
+  );
+  if (!w || w.deleted_at) {
+    return null;
+  }
+  const en = (w.homework_entries || []).filter(e => !e.deleted_at);
+  if (!en.length) {
+    return null;
+  }
+  return {
+    id,
+    eids: en.map(e => e.id).filter(Boolean),
+    gid: w.group_id,
+    from: core.isoDate(w.date_assigned_on),
+    to: core.isoDate(w.date_prepared_for),
+    text: en
+      .map(e => e.description)
+      .filter(Boolean)
+      .join("; "),
+    files: en.reduce((n, e) => n + (e.attachment_ids || e.attachments || []).length, 0),
+  };
+}
+
+/** Что известно о ДЗ урока; если ничего, запускает загрузку. */
+const homeworkOf = l => {
+  const x = homeworkInfo[homeworkKey(l)];
+  if (!x || (!x.p && Date.now() - x.at > 240000)) {
+    loadHomework(l).catch(() => {});
+  }
+  return homeworkInfo[homeworkKey(l)] || {};
+};
+
+// Отправка: один запрос без повторов, под замком (вдруг МЭШ открыт в двух вкладках), потом перечитываем ДЗ из МЭШ
+const homeworkFiles = {}; // группа → выбранные файлы; живут, пока открыта вкладка
+
+/** Выбрать файлы к ДЗ. */
+function pickFiles(l) {
+  const i = el("input", { type: "file", multiple: true });
+  i.onchange = () => {
+    homeworkFiles[l.groupId] = [...(homeworkFiles[l.groupId] || []), ...i.files];
+    if (state.day === today()) {
+      markHomeworkDone(l.groupId, false);
+    }
+    render();
+  };
+  i.click();
+}
+
+// Имя поля формы узнаём у самого сайта, когда файл прикрепляют в МЭШ; обычное значение — file
+async function uploadFile(f) {
+  const fd = new FormData();
+  fd.append(settings.get().attKey || "file", f, f.name);
+  const hd = { ...authHeaders, "x-mes-subsystem": "journalw", Accept: "application/json" };
+  for (const k of Object.keys(hd)) {
+    if (/^content-type$/i.test(k)) {
+      delete hd[k];
+    }
+  }
+  let q;
+  let t;
+  try {
+    q = await nativeFetch(new URL(CORE_API + "/attachments", location.origin), {
+      method: "POST",
+      headers: hd,
+      body: fd,
+      credentials: "include",
+    });
+    t = await q.text();
+  } catch {
+    throw new Error(`файл «${f.name}» не загрузился: нет связи`);
+  }
+  let d = null;
+  try {
+    d = JSON.parse(t);
+  } catch {}
+  if (Array.isArray(d)) {
+    d = d[0];
+  }
+  if (!q.ok || !d || !d.id) {
+    lastFailure = {
+      method: "POST",
+      url: CORE_API + "/attachments",
+      body: "<файл>",
+      status: q.status,
+      response: redactText(t),
+    };
+    throw new Error(
+      `МЭШ не принял файл «${f.name}» (${q.status}). ДЗ не отправляла. Прикрепи один файл в самом МЭШ, я запомню, как он это делает`,
+    );
+  }
+  return {
+    id: d.id,
+    file_file_name: d.file_file_name || f.name,
+    file_content_type: d.file_content_type || f.type,
+    file_file_size: d.file_file_size || f.size,
+    path: d.path,
+  };
+}
+
+async function sendHomework(l, text, to, auto) {
+  const go = async () => {
+    const files = homeworkFiles[l.groupId] || [];
+    if (!text.trim() && files.length) {
+      text = "Задание в файле";
+    }
+    const st = await loadHomework(l, true);
+    text = text.trim();
+    if (!text) {
+      throw new Error("нет текста");
+    }
+    if (to && !(st.dates || []).includes(to)) {
+      to = null;
+    }
+    if (to && to !== st.next ? st.items.some(x => x.to === to) : st.items.length || (auto && st.none)) {
+      return { dup: 1, st };
+    }
+    to = to || st.next;
+    if (!st.next) {
+      throw new Error("это последний урок в расписании МЭШ, задавать не к чему");
+    }
+    const kids = (state.students[l.groupId] || rosters[l.groupId] || (await loadRoster(l.groupId))).map(x => x.id);
+    if (!kids.length) {
+      throw new Error("не загрузился список класса");
+    }
+    const at = [];
+    for (const f of files) {
+      at.push(await uploadFile(f));
+    }
+    const post = () =>
+      api("POST", CORE_API + "/homeworks", {
+        body: {
+          group_id: l.groupId,
+          teacher_id: +authHeaders["profile-id"],
+          date_assigned_on: toRuDate(st.base),
+          date_prepared_for: toRuDate(to),
+          subject_id: l.subjectId,
+          homework_entries: [
+            {
+              description: text,
+              duration: 15,
+              student_ids: kids,
+              attachment_ids: at.map(x => x.id),
+              attachments: at,
+              scripts: null,
+            },
+          ],
+        },
+      });
+    // На этом уроке стоит «без ДЗ», а учитель передумал: сначала задаём, потом снимаем отметку. Если МЭШ отказал из-за неё, снимаем и пробуем ещё раз
+    const off = st.gone.filter(x => x.id && x.to === to);
+    const clear = async () => {
+      for (const x of off) {
+        try {
+          await api("DELETE", CORE_API + "/homework_absences/" + x.id, { sub: "teacherweb" });
+        } catch {}
+      }
+      const z = await loadHomework(l, true);
+      return !z.gone.some(x => x.to === to);
+    };
+    let res = null;
+    let err = null;
+    let left = false;
+    try {
+      res = await post();
+    } catch (e) {
+      err = e;
+    }
+    if (off.length && err && err.status >= 400 && err.status < 500 && err.status !== 401 && (await clear())) {
+      err = null;
+      try {
+        res = await post();
+      } catch (e) {
+        err = e;
+      }
+    } else if (off.length && res) {
+      try {
+        left = !(await clear());
+      } catch {
+        left = true;
+      }
+    }
+    let got = null;
+    try {
+      got = res && res.id ? await readHomework(res.id) : null;
+    } catch {}
+    let now = null;
+    try {
+      now = await loadHomework(l, true);
+    } catch {}
+    if (!got && now) {
+      got = now.items.find(x => x.text === text);
+    }
+    if (got && String(got.gid) === String(l.groupId) && got.text === text) {
+      delete homeworkFiles[l.groupId];
+      if (got.files < at.length) {
+        throw new Error("ДЗ задано, но без файлов. Прикрепи их в самом МЭШ");
+      }
+      if (now && !now.items.some(x => x.id === got.id)) {
+        now.items.push(got);
+      }
+      const o = settings.get();
+      o.hwOk = 1;
+      settings.set(o);
+      if (state.day === today()) {
+        markHomeworkDone(l.groupId, true);
+      } else {
+        const q = homeworkSettings();
+        delete q.hw.text[l.groupId];
+        settings.set(q);
+      }
+      return { ok: 1, to: got.to || to, left };
+    }
+    throw new Error(
+      err && err.status >= 400 && err.status < 500
+        ? err.message
+        : (err ? err.message : "в МЭШ его не вижу") + ". Прежде чем повторять, посмотри в журнале",
+    );
+  };
+  return navigator.locks ? navigator.locks.request("meshHelperHw", go) : go();
+}
+
+let homeworkToConfirm = null; // убрать ДЗ — со второго нажатия
+
+/** Убрать ДЗ. Первое нажатие переспрашивает. */
+async function removeHomework(l, x) {
+  if (state.busy) {
+    return;
+  }
+  if (homeworkToConfirm !== x.id) {
+    homeworkToConfirm = x.id;
+    return render();
+  }
+  homeworkToConfirm = null;
+  state.busy = true;
+  state.message = null;
+  render();
+  let err = null;
+  let left = x;
+  for (const id of x.eids) {
+    try {
+      await api("DELETE", `${CORE_API}/homework_entries/${id}`);
+    } catch (e) {
+      err = e;
+    }
+  }
+  try {
+    left = await readHomework(x.id);
+  } catch (e) {
+    if (e.status === 404) {
+      left = null;
+    } else {
+      err = err || e;
+    }
+  }
+  try {
+    await loadHomework(l, true);
+  } catch {}
+  if (!left) {
+    markHomeworkDone(l.groupId, false);
+    cancelAutoSend(l.groupId);
+    if (x.text && !homeworkSettings().hw.text[l.groupId]) {
+      saveDraft(l.groupId, x.text);
+    }
+  }
+  state.busy = false;
+  state.message = left
+    ? { bad: 1, diag: 1, t: "ДЗ не убралось" + (err ? ": " + err.message : "") + ". Убери его в самом МЭШ." }
+    : { reload: 1, t: "✓ ДЗ убрано из МЭШ. Текст остался в поле, можно исправить и задать заново." };
+  render();
+}
+
+/** Задать ДЗ одному или нескольким классам. */
+async function assignHomework(ls, textOf, to, auto) {
+  if (state.busy) {
+    return;
+  }
+  state.busy = true;
+  state.message = null;
+  state.progressText = "Задаю…";
+  render();
+  const ok = [];
+  const bad = [];
+  const note1 = [];
+  for (const l of ls) {
+    const c = (core.classOf(l.group) || l.group).toUpperCase();
+    try {
+      const x = await sendHomework(l, textOf(l) || "", to, auto);
+      if (x.left) {
+        note1.push(`${c}: отметка «без ДЗ» в МЭШ тоже осталась, при желании сними её там.`);
+      }
+      x.dup
+        ? bad.push(`${c}: ${x.st.none ? "уже стоит «без ДЗ»" : "ДЗ уже задано"}, второе не отправляла`)
+        : ok.push(`${c} на ${dayShort(x.to)}`);
+    } catch (e) {
+      saveDraft(l.groupId, textOf(l) || "");
+      bad.push(`${c}: ${/^ДЗ задано/.test(e.message) ? "" : "ДЗ не задано, "}${e.message}`);
+    }
+  }
+  if (!bad.length) {
+    ls.forEach(l => {
+      delete (state.homeworkOpen || {})[l.groupId];
+    });
+  }
+  state.busy = false;
+  state.progressText = null;
+  state.message = {
+    bad: bad.length > 0,
+    reload: ok.length > 0,
+    diag: bad.length > 0,
+    t: [ok.length && "✓ ДЗ задано и проверено в МЭШ: " + ok.join(", "), ...note1, ...bad].filter(Boolean).join("\n"),
+  };
+  render();
+}
+
+// ===== src/page/homework/auto-send.js =====
+/**
+ * Автоотправка ДЗ в назначенное время, если учитель включил её в настройках.
+ */
+
+// Забыла задать: в назначенное время отправляем заготовку, а если её нет — запасной текст
+const autoSendTime = () => (t => (/^\d\d:\d\d$/.test(t || "") ? t : "16:00"))(settings.get().hwTime);
+
+/** Для урока: назначенное время, но не раньше 10 минут после звонка. */
+const autoSendMinute = l => Math.max(core.mins(autoSendTime()), core.mins(l.end) + 10); // урок позже назначенного времени — через 10 минут после него
+
+/** Что будет отправлено: заготовка или запасной текст. */
+function autoSendText(l) {
+  const o = settings.get();
+  const at = (o.hwAt || {})[l.groupId];
+  const files = (homeworkFiles[l.groupId] || []).length;
+  const draft = at && at >= shiftDay(today(), -7) ? (((o.hw || {}).text || {})[l.groupId] || "").trim() : "";
+  return draft || (files ? "Задание в файле" : l.sub || /^группа\s/i.test(l.group) ? "" : (o.hwSpare || "").trim());
+}
+
+/** Заранее узнать, что уже задано. */
+async function prefetchHomework() {
+  if (state.day === today()) {
+    for (const { l } of homeworkDue(true)) {
+      if (state.day !== today()) {
+        return;
+      }
+      await loadHomework(l).catch(() => {});
+    }
+  }
+}
+
+let autoSendRunning = false;
+
+/** Не отправлять сегодня этой группе. */
+const cancelAutoSend = g => {
+  const o = homeworkSettings();
+  (o.hw.no = o.hw.no || {})[g] = 1;
+  settings.set(o);
+}; // сегодня этому классу само больше не шлёт
+
+/** Проверка раз в минуту: пора ли отправлять. */
+async function autoSendHomework() {
+  if (
+    autoSendRunning ||
+    state.day !== today() ||
+    !isLoggedIn() ||
+    sessionEnded ||
+    state.busy ||
+    state.loading ||
+    state.plan ||
+    pendingClicks.size ||
+    !state.lessons.length
+  ) {
+    return;
+  }
+  autoSendRunning = true;
+  try {
+    for (const { l } of homeworkDue(true)) {
+      const st = await loadHomework(l);
+      if (state.day !== today() || state.busy) {
+        return;
+      }
+      if (st.items.length || st.none) {
+        markHomeworkDone(l.groupId, true, true);
+        render();
+        continue;
+      }
+      if (!st.next) {
+        continue;
+      }
+      const o = settings.get();
+      const text = autoSendText(l);
+      if (
+        !o.hwAuto ||
+        !o.hwOk ||
+        !text ||
+        (o.hw.no || {})[l.groupId] ||
+        minuteNow() < autoSendMinute(l) ||
+        Date.now() - lastTouchAt < 120000
+      ) {
+        continue;
+      }
+      cancelAutoSend(l.groupId);
+      await assignHomework([l], () => text, null, true);
+      if (!state.message.bad) {
+        const x = homeworkSettings();
+        (x.hw.auto = x.hw.auto || {})[l.groupId] = pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes());
+        settings.set(x);
+        state.message.t = "Ты не успела задать ДЗ, отправила сама. " + state.message.t;
+        render();
+      }
+    }
+  } catch {
+  } finally {
+    autoSendRunning = false;
+  }
+}
+
+// ===== src/page/homework/homework-view.js =====
+/**
+ * ДЗ на экране: кнопка в уроке, строки в списке уроков дня, настройка автоотправки.
+ */
+
+// ДЗ по классам дня
+function homeworkItem(l) {
+  const o = homeworkSettings().hw;
+  const td = state.day === today();
+  const fs = homeworkFiles[l.groupId] || [];
+  const st = homeworkOf(l);
+  const has = (st.items || []).length > 0;
+  const done = has || st.none || (td && o.done[l.groupId]);
+  const end = !st.p && !st.err && st.next === null;
+  const ds = st.dates || [];
+  const pick = ds.includes((state.homeworkTargets || {})[l.groupId]) ? state.homeworkTargets[l.groupId] : st.next;
+  const to = st.next ? `на ${dayShort(pick)}` : "";
+  const s = settings.get();
+  const tx = autoSendText(l);
+  const am = autoSendMinute(l);
+  const hm = pad2(Math.floor(am / 60)) + ":" + pad2(am % 60);
+  const auto = !(td && st.next && s.hwAuto && s.hwOk)
+    ? null
+    : (o.no || {})[l.groupId]
+      ? "Само сегодня уже не отправлю."
+      : tx
+        ? `⏰ В ${hm} само уйдёт: «${tx}»`
+        : `⏰ В ${hm} отправлять нечего, только напомню.`;
+  return el(
+    "div",
+    { className: "card" + (done ? " ok" : "") },
+    el(
+      "div",
+      { className: "row lh" },
+      done && el("b", { className: "yes" }, "✓"),
+      el("b", { style: "flex:1" }, "Домашнее задание"),
+      done &&
+        !has &&
+        !st.none &&
+        el(
+          "button",
+          {
+            title: "Снять отметку «задано»",
+            onclick: () => {
+              markHomeworkDone(l.groupId, false);
+              render();
+            },
+          },
+          "Не задано",
+        ),
+      el(
+        "button",
+        {
+          className: "link",
+          onclick: () => {
+            delete state.homeworkOpen[l.groupId];
+            render();
+          },
+        },
+        "Закрыть",
+      ),
+    ),
+    has
+      ? st.items.map(x =>
+          el(
+            "div",
+            {},
+            el("span", { className: "s" }, `Задано${x.to ? " на " + dayShort(x.to) : ""}: `),
+            x.text || "без текста",
+            x.files > 0 && el("span", { className: "s" }, ` · файлов: ${x.files}`),
+            x.eids.length > 0 &&
+              !isFutureDay() &&
+              el(
+                "div",
+                { className: "row", style: "margin-top:6px" },
+                el(
+                  "button",
+                  {
+                    className: homeworkToConfirm === x.id ? "warnb" : "",
+                    disabled: state.busy,
+                    onclick: () => removeHomework(l, x),
+                  },
+                  homeworkToConfirm === x.id ? "Точно убрать из МЭШ?" : "Убрать",
+                ),
+                homeworkToConfirm === x.id &&
+                  el(
+                    "button",
+                    {
+                      onclick: () => {
+                        homeworkToConfirm = null;
+                        render();
+                      },
+                    },
+                    "Оставить",
+                  ),
+              ),
+          ),
+        )
+      : done && !st.none
+        ? null
+        : end && !st.none
+          ? el("div", { className: "s" }, "Последний урок в расписании МЭШ, задавать не к чему. Напоминать не буду.")
+          : [
+              st.none && el("div", { className: "s" }, "Сейчас отмечено «без ДЗ». Задашь ДЗ, и отметка снимется."),
+              el("textarea", {
+                className: "hwt",
+                rows: 2,
+                placeholder: "Например: §12, №3",
+                "aria-label": `ДЗ для ${l.group}`,
+                value: o.text[l.groupId] || "",
+                oninput: e => {
+                  lastTouchAt = Date.now();
+                  saveDraft(l.groupId, e.target.value);
+                },
+              }),
+              el(
+                "div",
+                { className: "s" },
+                st.p
+                  ? "Смотрю в МЭШ…"
+                  : st.err
+                    ? "Не проверила, задано ли: " + st.err
+                    : isFutureDay()
+                      ? "Сохраняется само. Задать можно в день урока."
+                      : ds.length > 1
+                        ? el(
+                            "label",
+                            { className: "row", style: "flex-wrap:nowrap" },
+                            el("span", { className: "s", style: "white-space:nowrap" }, "На урок"),
+                            selectBox(
+                              ds.map((d, k) => [d, dayShort(d) + (k ? "" : " (ближайший)")]),
+                              pick,
+                              v => {
+                                (state.homeworkTargets = state.homeworkTargets || {})[l.groupId] = v;
+                                const a = ui.root.activeElement;
+                                a && a.blur();
+                                render();
+                              },
+                              "К какому уроку задать",
+                            ),
+                          )
+                        : `Следующий урок ${dayShort(st.next)}.`,
+              ),
+              auto && el("div", { className: "s aut" }, auto),
+              ...fs.map((f, k) =>
+                el(
+                  "div",
+                  { className: "row lh" },
+                  el("span", { className: "one", style: "flex:1", title: f.name }, "📎 " + f.name),
+                  el(
+                    "button",
+                    {
+                      "aria-label": "Убрать файл " + f.name,
+                      onclick: () => {
+                        fs.splice(k, 1);
+                        render();
+                      },
+                    },
+                    "×",
+                  ),
+                ),
+              ),
+              el(
+                "div",
+                { className: "row" },
+                el(
+                  "button",
+                  {
+                    className: "go",
+                    disabled: state.busy || isFutureDay() || !!st.p || !st.next,
+                    onclick: () => {
+                      const t = (homeworkSettings().hw.text[l.groupId] || "").trim();
+                      if (!t && !fs.length) {
+                        state.message = { bad: 1, t: "Напиши текст ДЗ или прикрепи файл." };
+                        return render();
+                      }
+                      const w = (state.homeworkTargets || {})[l.groupId];
+                      assignHomework([l], () => t, ds.includes(w) ? w : st.next);
+                    },
+                  },
+                  state.busy ? "Задаю…" : "Задать " + to,
+                ),
+                el("button", { disabled: state.busy, onclick: () => pickFiles(l) }, "📎 Файл"),
+                !st.none &&
+                  el(
+                    "button",
+                    {
+                      disabled: state.busy || isFutureDay(),
+                      onclick: () => {
+                        planVersion++;
+                        fillPlan({ kind: "nohw", lesson: l }, planVersion);
+                      },
+                    },
+                    "Без ДЗ",
+                  ),
+              ),
+            ],
+  );
+}
+
+const isHomeworkOpen = l => !l.given && !!(state.homeworkOpen || {})[l.groupId];
+
+/** Что с ДЗ класса: { it — задание, text — словами, end — задавать не к чему, ok — задано или не нужно, mark — знак }. */
+function homeworkStatus(L) {
+  const st = homeworkOf(L);
+  const it = (st.items || [])[0];
+  const done = state.day === today() && homeworkSettings().hw.done[L.groupId];
+  const end = !st.p && !st.err && st.next === null && !it && !st.none;
+  const draft = homeworkSettings().hw.text[L.groupId] || (homeworkFiles[L.groupId] || []).length;
+  const [text, mark] = it
+    ? [`ДЗ${it.to ? " на " + dayShort(it.to) : ""}: ${it.text || "без текста"}${it.files ? ` 📎${it.files}` : ""}`, "✓"]
+    : st.none
+      ? ["Без ДЗ", "✓"]
+      : end
+        ? ["ДЗ: последний урок в расписании", "—"]
+        : st.err
+          ? ["ДЗ: не удалось проверить в МЭШ", "?"]
+          : st.p && !st.at
+            ? ["ДЗ: смотрю в МЭШ…", "…"]
+            : done
+              ? ["ДЗ задано", "✓"]
+              : draft
+                ? ["ДЗ: заготовка, ещё не задано", "+"]
+                : ["ДЗ не задано", "+"];
+  return { it, text, end, mark, none: st.none, ok: mark === "✓", done: done && !it };
+}
+
+/** Раскрыть ДЗ класса. */
+function openHomework(L, status) {
+  if (status.done) {
+    markHomeworkDone(L.groupId, false);
+  }
+  (state.homeworkOpen = state.homeworkOpen || {})[L.groupId] = L.id;
+  render();
+}
+
+/** Кнопка «ДЗ +» или «ДЗ ✓» в строке с уроком. Само задание — в подсказке и по нажатию. */
+function homeworkButton(L) {
+  if (L.given) {
+    return null;
+  }
+  const status = homeworkStatus(L);
+  const open = isHomeworkOpen(L);
+  return el(
+    "button",
+    {
+      className: "hwb" + (status.ok ? " ok" : ""),
+      "aria-label": status.text,
+      "aria-expanded": String(open),
+      title: status.end ? status.text : status.text + (open ? "" : ". Нажми, чтобы открыть"),
+      disabled: status.end || state.busy,
+      onclick: () => {
+        if (open) {
+          delete state.homeworkOpen[L.groupId];
+          render();
+        } else {
+          openHomework(L, status);
+        }
+      },
+    },
+    "ДЗ " + status.mark,
+  );
+}
+
+/** Строка ДЗ в списке уроков дня. */
+function homeworkRow(L) {
+  if (L.given) {
+    return null;
+  }
+  const open = isHomeworkOpen(L);
+  if (open && state.homeworkOpen[L.groupId] === L.id) {
+    return homeworkItem(L);
+  }
+  const status = homeworkStatus(L);
+  if (status.end) {
+    return el("div", { className: "row lh hwr" }, el("span", { className: "s" }, "Последний урок"));
+  }
+  return el(
+    "div",
+    { className: "row lh hwr" },
+    el(
+      "span",
+      { className: "one" + (status.it ? "" : " s"), style: "flex:1", title: status.text },
+      (status.it || status.none) && el("b", { className: "yes" }, "✓ "),
+      status.text,
+    ),
+    !open &&
+      el(
+        "button",
+        { className: status.ok ? "link" : "", onclick: () => openHomework(L, status) },
+        status.it ? "Открыть" : "Задать ДЗ",
+      ),
+  );
+}
+
+/** Настройка автоотправки. */
+function autoSendCard() {
+  const s = settings.get();
+  const up = f => {
+    const x = settings.get();
+    f(x);
+    settings.set(x);
+    render();
+  };
+  const now = autoSendTime();
+  const ts = [];
+  for (let m = 12 * 60; m <= 22 * 60; m += 30) {
+    ts.push(pad2(Math.floor(m / 60)) + ":" + pad2(m % 60));
+  }
+  if (!ts.includes(now)) {
+    (ts.push(now), ts.sort());
+  }
+  const time = selectBox(
+    ts.map(x => [x, x]),
+    now,
+    v =>
+      up(x => {
+        x.hwTime = v;
+      }),
+    "Во сколько задать само",
+  );
+  time.classList.add("tm");
+  return [
+    el(
+      "div",
+      { className: "row", style: "flex-wrap:nowrap" },
+      el(
+        "label",
+        { className: "row chk", style: "flex:1" },
+        el("input", {
+          type: "checkbox",
+          checked: !!(s.hwAuto && s.hwOk),
+          disabled: !s.hwOk,
+          onchange: e =>
+            up(x => {
+              x.hwAuto = e.target.checked;
+            }),
+        }),
+        el("span", {}, "Если забуду, задать само в"),
+      ),
+      time,
+    ),
+    el("input", {
+      type: "text",
+      className: "spare keepf",
+      "aria-label": "Запасной текст ДЗ",
+      placeholder: "Запасной текст, например: повторить материал урока",
+      value: s.hwSpare || "",
+      onchange: e =>
+        up(x => {
+          x.hwSpare = e.target.value.trim();
+        }),
+      onblur: () => setTimeout(render, 0),
+    }),
+    el(
+      "div",
+      { className: "s" },
+      "Каждому классу уйдёт то, что написано в его поле ДЗ. Если пусто, запасной текст. Нет ни того ни другого, просто напомню. " +
+        (s.hwOk
+          ? "Вкладка МЭШ должна быть открыта."
+          : "Галочка включится, когда задашь первое ДЗ кнопкой: так мы убедимся, что МЭШ его принимает."),
+    ),
+  ];
+}
+
+// ===== src/page/learning-actions/questionnaire.js =====
+/**
+ * Анкета МЭШ «Учебные умения»: вопросы, ответы, готовые наборы и их редактор.
+ */
+
+const LEARNING_GROUPS = [
+  ["Самоорганизация", ["Систематически выполняет домашние задания", "Выполняет задания в срок"]],
+  ["Самообразование", ["Интересуется вопросами за рамками школьной программы", "Интересуется более сложными задачами"]],
+  [
+    "Саморегуляция",
+    ["Работает внимательно", "Оценивает свою работу и результаты объективно", "Регулирует свое поведение"],
+  ],
+  ["Коммуникация", ["Умеет слушать собеседника", "Общается вежливо", "Уверенно выступает перед аудиторией"]],
+];
+
+const LEARNING_QUESTIONS = LEARNING_GROUPS.flatMap(x => x[1]);
+const LEARNING_ANSWERS = ["Почти никогда", "Редко", "Часто", "Почти всегда", "Затрудняюсь ответить"];
+
+/**
+ * Готовые наборы: номера ответов из LEARNING_ANSWERS, по одному на вопрос. Порядок важен для suggestedPreset:
+ * от лучшего к слабому. why — почему набор не одинаковый, это видит учитель в «Что в наборах?».
+ */
+const DEFAULT_PRESETS = [
+  { n: "Всё отлично", a: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+  { n: "В целом хорошо", a: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+  {
+    n: "Есть трудности",
+    a: [1, 1, 1, 1, 1, 1, 1, 2, 2, 1],
+    why: "Трудности с учёбой не значат, что ученик невежлив.",
+  },
+  {
+    n: "Затрудняюсь",
+    a: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+    why: "Для тех, кто почти не был на уроках: судить не по чему, каким бы ни был средний балл.",
+  },
+];
+
+/** Номер ответа «Затрудняюсь ответить». */
+const UNSURE = 4;
+const isUnsurePreset = x => x.a.every(k => k === UNSURE);
+
+/**
+ * Средний балл, начиная с которого предлагаем первый и второй набор; ниже — третий.
+ * Границы те же, что у пятёрки и четвёрки за период: анкета не должна спорить с отметкой.
+ */
+const presetLimits = () => [4 + roundingThreshold(), 3 + roundingThreshold()];
+
+/** Наборы учителя или исходные. Сохранённым до версии 0.29 добавляем «Затрудняюсь ответить», его тогда не было. */
+const presets = () => {
+  const { udSets, udVersion } = settings.get();
+  const all = udSets && (udVersion || udSets.some(isUnsurePreset)) ? udSets : null;
+  return (
+    all || [...(udSets || DEFAULT_PRESETS.filter(x => !isUnsurePreset(x))), DEFAULT_PRESETS.find(isUnsurePreset)]
+  ).map(x => ({ n: x.n, a: [...x.a] }));
+};
+
+/** Наборы, которые предлагаются по среднему баллу: [{ preset, index }]. */
+const gradedPresets = () =>
+  presets()
+    .map((preset, index) => ({ preset, index }))
+    .filter(x => !isUnsurePreset(x.preset));
+
+const normalizeText = t =>
+  String(t || "")
+    .replace(/[\u00a0\s]+/g, " ")
+    .trim()
+    .toLowerCase()
+    .replace(/ё/g, "е");
+
+/** Изменить наборы и сохранить их в настройках. */
+function updatePresets(change) {
+  const o = settings.get();
+  const all = presets();
+  change(all);
+  o.udSets = all;
+  o.udVersion = 1;
+  settings.set(o);
+  render();
+}
+
+const isEditingPresets = () => state.presetEditing !== undefined && state.presetEditing !== null;
+
+/** Ссылка «Изменить наборы» / «Готово». */
+const presetEditorToggle = () =>
+  el(
+    "button",
+    {
+      className: "link",
+      onclick: () => {
+        state.presetEditing = isEditingPresets() ? null : 0;
+        render();
+      },
+    },
+    isEditingPresets() ? "Готово" : "Изменить наборы",
+  );
+
+/** Все вопросы по разделам, у каждого список ответов. on(номер вопроса, номер ответа). */
+const questionRows = (chosen, on) =>
+  LEARNING_GROUPS.map(([group, questions]) => [
+    el("div", { className: "s" }, group),
+    questions.map(question => {
+      const k = LEARNING_QUESTIONS.indexOf(question);
+      const list = selectBox(
+        LEARNING_ANSWERS.map((t, n) => [n, t]),
+        chosen[k],
+        v => on(k, +v),
+        question,
+      );
+      return el("div", { className: "udq" }, el("span", {}, question), list);
+    }),
+  ]);
+
+/** Редактор наборов: название и ответ на каждый вопрос. */
+function presetEditor() {
+  const sets = presets();
+  const ed = state.presetEditing;
+  const keep = updatePresets;
+  return [
+    el(
+      "div",
+      { className: "row" },
+      sets.map((x, k) =>
+        el(
+          "button",
+          {
+            className: k === ed ? "udon" : "",
+            onclick: () => {
+              state.presetEditing = k;
+              render();
+            },
+          },
+          x.n,
+        ),
+      ),
+      sets.length < 8 &&
+        el(
+          "button",
+          {
+            onclick: () => {
+              state.presetEditing = sets.length;
+              keep(a => a.push({ n: "Набор " + (a.length + 1), a: [...a[Math.min(ed, a.length - 1)].a] }));
+            },
+          },
+          "+ набор",
+        ),
+    ),
+    el("input", {
+      type: "text",
+      className: "spare",
+      "aria-label": "Название набора",
+      value: sets[ed].n,
+      onchange: e => {
+        const v = e.target.value.trim();
+        if (v) {
+          keep(a => {
+            a[ed].n = v;
+          });
+        }
+      },
+    }),
+    el(
+      "div",
+      { className: "udq" },
+      el("b", {}, "Все вопросы сразу"),
+      selectBox(
+        [["", "Выбери ответ…"], ...LEARNING_ANSWERS.map((t, n) => [n, t])],
+        "",
+        v =>
+          v !== "" &&
+          keep(a => {
+            a[ed].a = LEARNING_QUESTIONS.map(() => +v);
+          }),
+        "Все вопросы сразу",
+      ),
+    ),
+    questionRows(sets[ed].a, (k, answer) =>
+      keep(a => {
+        a[ed].a[k] = answer;
+      }),
+    ),
+    sets.length > 1 &&
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.presetEditing = 0;
+            keep(a => a.splice(ed, 1));
+          },
+        },
+        "Удалить этот набор",
+      ),
+    settings.get().udSets &&
+      el(
+        "button",
+        {
+          onclick: () => {
+            const o = settings.get();
+            delete o.udSets;
+            delete o.udVersion;
+            settings.set(o);
+            state.presetEditing = 0;
+            render();
+          },
+        },
+        "Вернуть исходные наборы",
+      ),
+  ];
+}
+
+/** Состав набора словами: самый частый ответ и вопросы, где он другой. */
+function describePreset({ a }) {
+  const count = k => a.filter(x => x === k).length;
+  const main = a.reduce((best, x) => (count(x) > count(best) ? x : best), a[0]);
+  const other = LEARNING_ANSWERS.map((answer, k) => ({
+    answer,
+    questions: LEARNING_QUESTIONS.filter((_, q) => k !== main && a[q] === k),
+  })).filter(x => x.questions.length);
+  if (!other.length) {
+    return `на все вопросы «${LEARNING_ANSWERS[main]}».`;
+  }
+  const list = other.map(x => x.questions.map(q => `«${q}»`).join(", ") + ` — «${x.answer}»`);
+  return `«${LEARNING_ANSWERS[main]}», но ${list.join("; ")}.`;
+}
+
+/** Пояснение к набору, пока учитель не поменял в нём ответы. */
+function presetReason({ n, a }) {
+  const original = DEFAULT_PRESETS.find(x => x.n === n && x.a.join() === a.join());
+  return (original && original.why) || "";
+}
+
+/** Что в наборах и как они предлагаются по среднему баллу. Показывает инструкция. */
+function presetsHelp() {
+  const sets = presets();
+  const graded = gradedPresets().map(x => x.preset);
+  const limits = presetLimits();
+  const suggested = limits.map((limit, k) => [limit, graded[k]]).filter(([, x]) => x);
+  const lowest = graded[Math.min(limits.length, graded.length - 1)];
+  return [
+    sets.map(x => el("div", { className: "s" }, el("b", {}, x.n), `: ${describePreset(x)} ${presetReason(x)}`)),
+    lowest &&
+      el(
+        "div",
+        { className: "s" },
+        "Набор предлагается по среднему баллу: " +
+          suggested.map(([limit, x]) => `от ${formatAverage(limit)} — «${x.n}»`).join(", ") +
+          `, ниже — «${lowest.n}». Границы те же, что у пятёрки и четвёрки за период, их можно поменять в настройках.`,
+      ),
+  ];
+}
+
+// ===== src/page/learning-actions/learning-form.js =====
+/**
+ * Форма МЭШ «Оценить учебные умения» в конце периода.
+ * Устройство формы (подписи с data-type="radio" и кнопка сохранения) взято из генератора закладок коллеги.
+ * Программа только нажимает ответы в открытой форме. Сохраняет учитель, по одному ученику.
+ */
+
+// открытая форма: { rows: вопрос → подписи, who, save }
+let learningForm = null;
+const learningRequests = [];
+
+/** Найти открытую форму и ученика, которого оценивают. */
+function findLearningForm() {
+  const blocks = new Set();
+  for (const x of document.querySelectorAll('label [data-type="radio"]')) {
+    const l = x.closest("label");
+    if (l && l.parentElement && l.getClientRects().length) {
+      blocks.add(l.parentElement);
+    }
+  }
+  const rows = new Map();
+  let box = null;
+  for (const b of blocks) {
+    const labels = [...b.children].filter(e => e.tagName === "LABEL");
+    const head = [...b.children]
+      .filter(e => e.tagName !== "LABEL")
+      .map(e => e.textContent)
+      .join(" ");
+    const k = LEARNING_QUESTIONS.findIndex(q => normalizeText(head).includes(normalizeText(q)));
+    if (k >= 0 && labels.length > 1 && !rows.has(k)) {
+      rows.set(k, labels);
+      box = box || b;
+    }
+  }
+  if (rows.size < 3) {
+    return null;
+  }
+  // ученик: ближайший общий блок, где есть имя ровно одного человека из твоих классов
+  const all = [
+    ...new Map(
+      Object.values(rosters)
+        .flat()
+        .map(x => [String(x.id), x]),
+    ).values(),
+  ];
+  let who = null;
+  for (let e = box; e && e !== document.documentElement; e = e.parentElement) {
+    const t = normalizeText(e.textContent);
+    const hit = all.filter(x => {
+      const [f, n] = normalizeText(x.name).split(" ");
+      return n && t.includes(f + " " + n);
+    });
+    if (hit.length) {
+      if (new Set(hit.map(x => normalizeText(x.name))).size === 1) {
+        who = hit[0];
+      }
+      break;
+    }
+  }
+  const save = document.querySelector('button[data-test-component$="footerSidePage-actionBarPrimaryButton"]');
+  return { rows, who, save, key: rows.size + "|" + (who ? who.id : "") + "|" + (save ? +!save.disabled : "-") };
+}
+
+/** Следить, открыта ли форма. */
+function watchLearningForm() {
+  const f = findLearningForm();
+  const was = learningForm ? learningForm.key : null;
+  if (learningForm && f && learningForm.key.split("|")[1] !== f.key.split("|")[1]) {
+    state.learningFilled = null;
+  }
+  learningForm = f;
+  if (!f) {
+    state.learningFilled = null;
+  }
+  if (f && !f.who && !state.myClasses && isLoggedIn() && !state.loading) {
+    loadMyClasses();
+  } // в выходной списки классов ещё не загружены
+  if (state.open && (f ? f.key : null) !== was) {
+    render();
+  }
+}
+
+/** Нажать ответы набора. */
+function fillLearningForm(set) {
+  learningForm = findLearningForm();
+  if (!learningForm) {
+    state.message = { bad: 1, t: "Форма закрылась. Открой её в МЭШ ещё раз." };
+    return render();
+  }
+  let ok = 0;
+  const bad = [];
+  for (let k = 0; k < LEARNING_QUESTIONS.length; k++) {
+    const labels = learningForm.rows.get(k);
+    const want = normalizeText(LEARNING_ANSWERS[set.a[k]]);
+    if (!labels) {
+      bad.push(LEARNING_QUESTIONS[k]);
+      continue;
+    }
+    const l =
+      labels.find(x => normalizeText(x.textContent) === want) ||
+      labels.find(x => normalizeText(x.textContent).includes(want));
+    const dot = l && l.querySelector('[data-type="radio"]');
+    if (dot) {
+      dot.click();
+      ok++;
+    } else {
+      bad.push(LEARNING_QUESTIONS[k]);
+    }
+  }
+  state.learningFilled = set.n;
+  state.message = bad.length
+    ? { warn: 1, t: `Отметила ${ok} из ${LEARNING_QUESTIONS.length}. Не нашла в форме: ${bad.join("; ")}.` }
+    : { t: `Отметила все ${ok}: «${set.n}». Проверь форму, поправь что нужно и сохрани.` };
+  setTimeout(watchLearningForm, 200);
+  render();
+}
+
+/** Карточка с наборами. */
+function learningCard() {
+  const sets = presets();
+  const q =
+    learningForm.who &&
+    Object.values(markCounts)
+      .map(c => c.by && c.by[learningForm.who.id])
+      .find(Boolean);
+  const nameOf = learningForm.who ? learningForm.who.name : "ученик из открытой формы";
+  return el(
+    "div",
+    { className: "card udc" },
+    el("div", { className: "row lh" }, el("b", { style: "flex:1" }, "Учебные умения"), presetEditorToggle()),
+    !isEditingPresets()
+      ? [
+          el(
+            "div",
+            {},
+            nameOf,
+            q && q.w ? el("span", { className: "s" }, ` · средний ${formatAverage(q.sum / q.w)}`) : null,
+          ),
+          el(
+            "div",
+            { className: "row" },
+            sets.map(x =>
+              el(
+                "button",
+                {
+                  className: state.learningFilled === x.n ? "udon" : "",
+                  "aria-pressed": String(state.learningFilled === x.n),
+                  title: LEARNING_GROUPS.map(
+                    ([g, qs]) =>
+                      g +
+                      ": " +
+                      [...new Set(qs.map(z => LEARNING_ANSWERS[x.a[LEARNING_QUESTIONS.indexOf(z)]]))].join(", "),
+                  ).join("\n"),
+                  onclick: () => fillLearningForm(x),
+                },
+                x.n,
+              ),
+            ),
+          ),
+          learningForm.save &&
+            state.learningFilled &&
+            el(
+              "button",
+              {
+                className: "go",
+                disabled: learningForm.save.disabled,
+                onclick: () => {
+                  const b = findLearningForm();
+                  if (b && b.save && !b.save.disabled) {
+                    b.save.click();
+                    state.message = { t: `Нажала «Сохранить» в МЭШ: ${nameOf}. Убедись, что МЭШ сохранил.` };
+                    state.learningFilled = null;
+                    setTimeout(watchLearningForm, 800);
+                    render();
+                  }
+                },
+              },
+              "Сохранить в МЭШ",
+            ),
+        ]
+      : presetEditor(),
+  );
+}
+
+// ===== src/page/learning-actions/attendance.js =====
+/**
+ * Сколько уроков ученик посетил за период. Нужно анкете «Учебные умения»: кто почти не ходил, о том судить не по чему.
+ */
+
+/** Был не больше стольких раз и пропустил больше половины уроков — предлагаем «Затрудняюсь ответить». */
+const RARE_VISITS = 2;
+
+/**
+ * Посещаемость класса за текущий период: { held, missed: ученик → сколько «Н» }.
+ * null — хотя бы один урок не прочитался: по неполным данным не судим.
+ */
+async function loadAttendance(l) {
+  const { from, to } = currentPeriod(l);
+  const until = to < today() ? to : today();
+  const items = (await loadSchedule({ group_ids: l.groupId, from, to: until })).filter(
+    i =>
+      String(i.group_id) === String(l.groupId) &&
+      !i.cancelled &&
+      (dayOfItem(i) < today() || String(i.iso_date_time || "").slice(11, 16) < clockNow()),
+  );
+  const missed = {};
+  const left = items.map(i => i.id);
+  let complete = true;
+  await Promise.all(
+    [1, 2, 3, 4].map(async () => {
+      for (let id; complete && (id = left.shift());) {
+        const byPupil = await loadAbsences(id);
+        if (!byPupil) {
+          complete = false;
+          return;
+        }
+        for (const pupilId of Object.keys(byPupil)) {
+          missed[pupilId] = (missed[pupilId] || 0) + 1;
+        }
+      }
+    }),
+  );
+  return complete ? { held: items.length, missed } : null;
+}
+
+const clockNow = () => {
+  const n = minuteNow();
+  return `${pad2(Math.floor(n / 60))}:${pad2(n % 60)}`;
+};
+
+/** На скольких уроках ученик был. */
+const visitsOf = (attendance, pupil) => attendance.held - (attendance.missed[pupil.id] || 0);
+
+/** Сколько раз ученик был, если он почти не ходил, иначе null. */
+function rareVisits(attendance, pupil) {
+  if (!attendance) {
+    return null;
+  }
+  const visits = visitsOf(attendance, pupil);
+  const missed = attendance.held - visits;
+  return visits <= RARE_VISITS && missed > attendance.held / 2 ? visits : null;
+}
+
+// ===== src/page/learning-actions/survey-api.js =====
+/**
+ * Анкета «Учебные умения» через API /api/soft_skills/v1.
+ *
+ * Номера вопросов идут не подряд (в 7 классе 1–7, 11, 13, 14) и могут зависеть от параллели, поэтому перед отправкой
+ * читаем вопросы у МЭШ. Повторная отправка меняет ту же анкету, а не создаёт вторую. Предмета в запросе нет:
+ * ученика, который есть в двух группах учителя, оцениваем один раз.
+ */
+
+const SURVEY_API = "/api/soft_skills/v1";
+
+/** Данные анкет: группа → { loading, error, periodId, questions, answers, saved }. */
+const surveys = {};
+
+const isSurveyRequest = url => isApiUrl(url) && new URL(url, location.href).pathname.startsWith("/api/soft_skills/");
+
+/** Учитель сохранил анкету в самом МЭШ: прочитанное раньше устарело. */
+function onSurveySavedInMesh() {
+  for (const g of Object.keys(surveys)) {
+    if (!surveys[g].loading) {
+      delete surveys[g];
+    }
+  }
+}
+
+const parallelOf = l => +l.raw.class_level || +(core.classOf(l.group) || "0").split("-")[0];
+
+/** Номера вопросов и ответов МЭШ в порядке LEARNING_QUESTIONS и LEARNING_ANSWERS. */
+async function loadSurveyCatalog(l) {
+  const d = await api("GET", SURVEY_API + "/survey/questionsAnswers", { q: { parallel: parallelOf(l) } });
+  const questions = (d.question_groups || []).flatMap(g => g.questions || []);
+  const answers = d.answers || [];
+  // В МЭШ формулировка длиннее, наша — её начало
+  const questionIds = LEARNING_QUESTIONS.map(
+    t => (questions.find(x => normalizeText(x.question).startsWith(normalizeText(t))) || {}).question_id,
+  );
+  const answerIds = LEARNING_ANSWERS.map(
+    t => (answers.find(x => normalizeText(x.answer) === normalizeText(t)) || {}).answer_id,
+  );
+  const unknown = questions.filter(x => !questionIds.includes(x.question_id));
+  if (questionIds.includes(undefined) || answerIds.includes(undefined) || unknown.length) {
+    const example = unknown.length ? ` Например: «${unknown[0].question}».` : "";
+    throw new MeshError(`в этой параллели другие вопросы анкеты, я их не знаю.${example}`, 200);
+  }
+  return { questions: questionIds, answers: answerIds };
+}
+
+/** Период анкеты, в который попадает конец четверти или полугодия. */
+async function loadSurveyPeriod(l, personId) {
+  const d = await api("GET", SURVEY_API + "/periods", { q: { student_person_id: personId } });
+  const { to } = currentPeriod(l);
+  const period = (d.periods || []).find(x => x.begin_date <= to && to <= x.end_date);
+  if (!period) {
+    throw new MeshError("МЭШ не показал период анкеты", 200);
+  }
+  return period.period_id;
+}
+
+/** Что уже стоит у ученика: Map «номер вопроса → номер ответа», пустая, если анкеты нет. */
+async function readSurvey(personId, periodId) {
+  let d;
+  try {
+    d = await api("GET", SURVEY_API + "/survey/teacherSurvey", {
+      q: { student_person_id: personId, period_id: periodId },
+    });
+  } catch (e) {
+    if (e.status === 404) {
+      return new Map();
+    }
+    throw e;
+  }
+  const rows = ((d && d.teacher_results) || []).flatMap(g => g.questions || []);
+  return new Map(rows.filter(x => x.answer_id).map(x => [+x.question_id, +x.answer_id]));
+}
+
+/** Прочитать всё для класса: вопросы, период и анкеты учеников. */
+async function loadSurveys(l) {
+  const g = l.groupId;
+  if (surveys[g] && surveys[g].loading) {
+    return;
+  }
+  const data = (surveys[g] = { loading: true, saved: {} });
+  render();
+  try {
+    if (!rosters[g]) {
+      rosters[g] = await loadRoster(g);
+    }
+    const pupils = rosters[g].filter(p => p.personId);
+    if (!pupils.length) {
+      throw new MeshError("МЭШ не отдал номера учеников", 200);
+    }
+    Object.assign(data, await loadSurveyCatalog(l));
+    data.periodId = await loadSurveyPeriod(l, pupils[0].personId);
+    data.attendance = await loadAttendance(l).catch(() => null);
+    const left = [...pupils];
+    await Promise.all(
+      [1, 2, 3, 4].map(async () => {
+        for (let p; (p = left.shift());) {
+          // null — прочитать не удалось: такого ученика не трогаем, чтобы не затереть готовую анкету
+          data.saved[p.id] = await readSurvey(p.personId, data.periodId).catch(() => null);
+        }
+      }),
+    );
+  } catch (e) {
+    data.error = e.message;
+  }
+  data.loading = false;
+  render();
+}
+
+/** Сколько вопросов анкеты заполнено: "full", "part", "none" или "unknown". */
+function surveyStatus(data, pupil) {
+  const saved = data.saved[pupil.id];
+  if (!saved) {
+    return "unknown";
+  }
+  const n = data.questions.filter(id => saved.has(id)).length;
+  return n === data.questions.length ? "full" : saved.size ? "part" : "none";
+}
+
+/** Заполнить пустые вопросы набором. Уже стоящие ответы не меняются. */
+const fillSurvey = (data, pupil, preset) =>
+  writeSurvey(
+    data,
+    pupil,
+    new Map(data.questions.map((id, k) => [id, data.saved[pupil.id].get(id) || data.answers[preset.a[k]]])),
+  );
+
+/** Отправить анкету (вопрос → ответ) и прочитать обратно. Бросает MeshError, если в МЭШ стоит другое. */
+async function writeSurvey(data, pupil, wanted) {
+  let refusal = null;
+  try {
+    await api("POST", SURVEY_API + "/survey", {
+      body: {
+        student_person_id: pupil.personId,
+        period_id: data.periodId,
+        answers: [...wanted].map(([question, answer]) => ({ question_id: String(question), answer_id: answer })),
+      },
+    });
+  } catch (e) {
+    refusal = e;
+  }
+  const after = await readSurvey(pupil.personId, data.periodId);
+  data.saved[pupil.id] = after;
+  if ([...wanted].some(([question, answer]) => after.get(question) !== answer)) {
+    throw new MeshError(refusal ? refusal.message : "в МЭШ стоит не то, что я отправила", 200);
+  }
+}
+
+// ===== src/page/learning-actions/survey-editor.js =====
+/**
+ * Правка уже заполненной анкеты одного ученика. Кнопка на весь класс готовые анкеты не меняет,
+ * поэтому случайно затереть их нельзя.
+ *
+ * state.surveyEdit = { groupId, pupilId, answers } — номера ответов из LEARNING_ANSWERS, по одному на вопрос.
+ */
+
+/** Ответы, которые стоят в МЭШ, номерами из LEARNING_ANSWERS. */
+const savedAnswers = (data, pupil) => data.questions.map(id => data.answers.indexOf(data.saved[pupil.id].get(id)));
+
+/** Название набора, если ответы с ним совпадают, иначе «свои ответы». */
+function savedAnswersName(data, pupil) {
+  const now = savedAnswers(data, pupil).join();
+  const same = presets().find(x => x.a.join() === now);
+  return same ? same.n : "свои ответы";
+}
+
+const isEditingSurvey = (l, pupil) =>
+  !!state.surveyEdit && state.surveyEdit.groupId === l.groupId && state.surveyEdit.pupilId === pupil.id;
+
+/** Кнопка «✓ Всё отлично» в строке ученика. */
+function savedSurveyButton(l, data, pupil) {
+  const editing = isEditingSurvey(l, pupil);
+  return el(
+    "button",
+    {
+      className: "mini done",
+      disabled: state.busy,
+      "aria-expanded": String(editing),
+      "aria-label": `Изменить анкету: ${pupil.name}`,
+      title: "Анкета заполнена. Нажми, чтобы посмотреть ответы и изменить",
+      onclick: () => {
+        state.surveyEdit = editing
+          ? null
+          : { groupId: l.groupId, pupilId: pupil.id, answers: savedAnswers(data, pupil) };
+        render();
+      },
+    },
+    "✓ " + savedAnswersName(data, pupil),
+  );
+}
+
+/** Сохранить изменённую анкету и перечитать её. */
+async function saveEditedSurvey(data, pupil) {
+  const { answers } = state.surveyEdit;
+  state.busy = true;
+  state.message = null;
+  render();
+  try {
+    await writeSurvey(data, pupil, new Map(data.questions.map((id, k) => [id, data.answers[answers[k]]])));
+    state.surveyEdit = null;
+    state.message = { t: `✓ ${pupil.name} — анкета изменена` };
+  } catch (e) {
+    state.message = { bad: 1, diag: 1, t: `${pupil.name}: не сохранилось. ${e.message}.` };
+  }
+  state.busy = false;
+  render();
+}
+
+/** Раскрытая правка под строкой ученика. */
+function surveyEditor(data, pupil) {
+  const edit = state.surveyEdit;
+  const changed = edit.answers.join() !== savedAnswers(data, pupil).join();
+  return el(
+    "div",
+    { className: "uded" },
+    el(
+      "div",
+      { className: "udq" },
+      el("b", {}, "Заменить набором"),
+      selectBox(
+        [["", "Выбери набор…"], ...presets().map((x, k) => [k, x.n])],
+        "",
+        v => {
+          if (v !== "") {
+            edit.answers = [...presets()[v].a];
+            render();
+          }
+        },
+        "Заменить набором",
+      ),
+    ),
+    questionRows(edit.answers, (k, answer) => {
+      edit.answers[k] = answer;
+      render();
+    }),
+    el(
+      "div",
+      { className: "row", style: "flex-wrap:nowrap" },
+      el(
+        "button",
+        {
+          className: "go",
+          style: "flex:1",
+          disabled: state.busy || !changed,
+          onclick: () => saveEditedSurvey(data, pupil),
+        },
+        state.busy ? "Сохраняю…" : changed ? "Сохранить изменения" : "Изменений нет",
+      ),
+      el(
+        "button",
+        {
+          disabled: state.busy,
+          onclick: () => {
+            state.surveyEdit = null;
+            render();
+          },
+        },
+        "Отмена",
+      ),
+    ),
+  );
+}
+
+// ===== src/page/learning-actions/class-survey.js =====
+/**
+ * «Учебные умения» сразу на класс: у каждого ученика свой набор ответов, отправка одной кнопкой.
+ * Полные анкеты не трогаем, неполные дополняем, каждую после отправки читаем из МЭШ.
+ */
+
+/** Набор по среднему баллу: только предложение, учитель меняет его в списке. */
+function suggestedPreset(average) {
+  if (average === null) {
+    return -1;
+  }
+  const graded = gradedPresets();
+  const limits = presetLimits();
+  const k = limits.findIndex(limit => reaches(average, limit));
+  const fit = graded[Math.min(k < 0 ? limits.length : k, graded.length - 1)];
+  return fit ? fit.index : -1;
+}
+
+/** Набор, больше всего похожий на уже стоящие ответы. */
+function closestPreset(data, saved) {
+  const same = presets().map(x => data.questions.filter((id, k) => saved.get(id) === data.answers[x.a[k]]).length);
+  return same.indexOf(Math.max(...same));
+}
+
+/**
+ * Ученики класса: [{ pupil, average, preset, status, visits }]. visits — сколько раз был, если почти не ходил.
+ * preset = -1 — не отправлять.
+ */
+function surveyRows(l, data) {
+  const counts = (markCounts[l.groupId] || {}).by || {};
+  const chosen = (state.surveyChoice || {})[l.groupId] || {};
+  return (rosters[l.groupId] || []).map(pupil => {
+    const q = counts[pupil.id];
+    const average = q && q.w ? q.sum / q.w : null;
+    const status = surveyStatus(data, pupil);
+    const visits = rareVisits(data.attendance, pupil);
+    const unsure = visits === null ? -1 : presets().findIndex(isUnsurePreset);
+    const suggested =
+      status === "part" ? closestPreset(data, data.saved[pupil.id]) : unsure >= 0 ? unsure : suggestedPreset(average);
+    return { pupil, average, status, visits, preset: chosen[pupil.id] === undefined ? suggested : chosen[pupil.id] };
+  });
+}
+
+/** Отправить анкеты. Первая ошибка останавливает отправку. */
+async function sendClassSurvey(l, data, rows) {
+  const sets = presets();
+  state.busy = true;
+  state.message = null;
+  let sent = 0;
+  let problem = null;
+  for (const row of rows) {
+    state.progressText = `Сохраняю ${sent + 1} из ${rows.length}…`;
+    render();
+    try {
+      await fillSurvey(data, row.pupil, sets[row.preset]);
+      sent++;
+    } catch (e) {
+      problem = `${row.pupil.name}: ${e.message}`;
+      break;
+    }
+  }
+  state.busy = false;
+  state.progressText = null;
+  state.message = problem
+    ? { bad: 1, diag: 1, t: `Остановилась. ${problem}. Сохранено и проверено: ${sent} из ${rows.length}.` }
+    : { t: `✓ Анкет в МЭШ сохранено: ${sent}` };
+  render();
+}
+
+/** Кто почти не ходил и что с их анкетами. Заполненные только показываем: менять их решает учитель. */
+function rareVisitsNote(data, rows) {
+  const rare = rows.filter(x => x.visits !== null);
+  const names = list => list.map(x => `${shortName(x.pupil.name)} (${x.visits} из ${data.attendance.held})`).join(", ");
+  const filled = rare.filter(x => x.status === "full");
+  const other = filled.filter(x => !savedAnswers(data, x.pupil).every(k => k === UNSURE));
+  const empty = rare.filter(x => x.status !== "full");
+  return [
+    empty.length > 0 &&
+      el(
+        "div",
+        { className: "msg" },
+        `Почти не были на уроках: ${names(empty)}. Им предложено «Затрудняюсь ответить» при любом среднем.`,
+      ),
+    other.length > 0 &&
+      el(
+        "div",
+        { className: "msg warn" },
+        `Почти не были на уроках, а в анкете оценены: ${names(other)}. Если судить не по чему, нажми на «✓» у ученика и выбери «Заменить набором». Сама ничего не меняю.`,
+      ),
+  ];
+}
+
+/** Список класса с наборами. */
+function surveyList(l, data) {
+  const rows = surveyRows(l, data);
+  const partial = rows.filter(x => x.status === "part");
+  const unread = rows.filter(x => x.status === "unknown");
+  const batch = rows.filter(x => (x.status === "none" || x.status === "part") && x.preset >= 0);
+  const chosen = (state.surveyChoice || {})[l.groupId] || {};
+  // среднего нет — предложить нечего, просим выбрать; сама выбрала пустое — значит, пропускаем ученика
+  const optionsFor = (pupil, average) => [
+    ...presets().map((x, k) => [k, x.n]),
+    [-1, average === null && chosen[pupil.id] === undefined ? "Выбери ответы" : "Пропустить"],
+  ];
+  const choose = (pupil, v) => {
+    const all = (state.surveyChoice = state.surveyChoice || {});
+    (all[l.groupId] = all[l.groupId] || {})[pupil.id] = +v;
+    render();
+  };
+  return [
+    partial.length > 0 &&
+      el(
+        "div",
+        { className: "msg warn" },
+        `Заполнены не все вопросы: ${partial.length} уч. Допишу только пустые, остальные ответы не изменю.`,
+      ),
+    unread.length > 0 &&
+      el(
+        "div",
+        { className: "msg warn" },
+        `Не смогла прочитать анкеты: ${unread.map(x => shortName(x.pupil.name)).join(", ")}. Их не трогаю.`,
+      ),
+    rareVisitsNote(data, rows),
+    !data.attendance &&
+      el(
+        "div",
+        { className: "msg warn" },
+        "Не смогла проверить посещаемость. Кто почти не ходил, тому поставь «Затрудняюсь ответить» сама.",
+      ),
+    pupilTable(
+      [
+        { wide: true },
+        AVERAGE_COLUMN,
+        data.attendance && data.attendance.held > 0 ? { text: "уроки", title: "На скольких уроках был ученик" } : "",
+        "ответы",
+      ],
+      rows.map(({ pupil, average, preset, status, visits }) => ({
+        cells: [
+          el("span", { title: pupil.name }, pupil.name),
+          el("i", {}, average === null ? "—" : formatAverage(average)),
+          data.attendance &&
+            data.attendance.held > 0 &&
+            el(
+              "i",
+              {
+                className: "vis" + (visits !== null ? " soon" : ""),
+                title: `Был на ${visitsOf(data.attendance, pupil)} из ${data.attendance.held} уроков за период`,
+              },
+              `${visitsOf(data.attendance, pupil)}/${data.attendance.held}`,
+            ),
+          status === "full"
+            ? savedSurveyButton(l, data, pupil)
+            : status === "unknown"
+              ? el("b", { className: "cnt" }, "?")
+              : selectBox(optionsFor(pupil, average), preset, v => choose(pupil, v), `Набор: ${pupil.name}`),
+        ],
+        after: status === "full" && isEditingSurvey(l, pupil) && surveyEditor(data, pupil),
+      })),
+    ),
+    batch.length > 0 &&
+      el(
+        "button",
+        { className: "go", disabled: state.busy, onclick: () => sendClassSurvey(l, data, batch) },
+        state.busy ? state.progressText || "Сохраняю…" : `Сохранить в МЭШ (${batch.length})`,
+      ),
+  ];
+}
+
+/** Раздел в «Четверти»: кнопка, а после нажатия список класса. */
+function classSurveyCard(l) {
+  if (state.surveyOpen !== l.groupId) {
+    return el(
+      "button",
+      {
+        disabled: state.busy,
+        onclick: () => {
+          state.surveyOpen = l.groupId;
+          state.finalsConfirm = null;
+          loadSurveys(l);
+        },
+      },
+      "Оценить учебные умения…",
+    );
+  }
+  const data = surveys[l.groupId];
+  if (!data) {
+    setTimeout(() => surveys[l.groupId] || loadSurveys(l), 0); // анкету поменяли в МЭШ, читаем заново
+  }
+  return el(
+    "div",
+    { className: "card udc" },
+    el(
+      "div",
+      { className: "row lh" },
+      el("b", { style: "flex:1" }, "Учебные умения"),
+      presetEditorToggle(),
+      el(
+        "button",
+        {
+          className: "link",
+          onclick: () => {
+            state.surveyOpen = state.presetEditing = state.surveyEdit = null;
+            render();
+          },
+        },
+        "Закрыть",
+      ),
+    ),
+    isEditingPresets()
+      ? presetEditor()
+      : !data || data.loading
+        ? el("div", { className: "s" }, "Читаю анкеты класса из МЭШ…")
+        : data.error
+          ? [
+              el("div", { className: "msg bad" }, `Не открыла анкеты: ${data.error}`),
+              el("button", { onclick: () => loadSurveys(l) }, "Попробовать ещё раз"),
+            ]
+          : surveyList(l, data),
+  );
+}
+
+// ===== src/page/todo/hidden-deals.js =====
+/**
+ * «Завтра» и «Убрать»: дела, о которых пока не напоминаем. В МЭШ ничего не меняется.
+ * Хранятся в настройках учителя: hiddenDeals = { ключ дела: последний день, когда его не показываем }.
+ */
+
+const isDealHidden = key => ((settings.get().hiddenDeals || {})[key] || "") >= today();
+
+/** Не показывать дело по день until включительно; null — показать снова. */
+function hideDeal(key, until) {
+  const o = settings.get();
+  const kept = Object.entries(o.hiddenDeals || {}).filter(([k, day]) => k !== key && day >= today());
+  o.hiddenDeals = Object.fromEntries(until ? [...kept, [key, until]] : kept);
+  settings.set(o);
+}
+
+/** Сколько дел сейчас убрано. */
+const hiddenDealsCount = () => Object.keys(settings.get().hiddenDeals || {}).filter(isDealHidden).length;
+
+function showHiddenDeals() {
+  const o = settings.get();
+  delete o.hiddenDeals;
+  settings.set(o);
+  render();
+}
+
+// ===== src/page/todo/quarter-deals.js =====
+/**
+ * Что не сделано к концу четверти: по строке на класс. Считается из списка «Четверти».
+ *
+ * МЭШ считает все классы не сразу, поэтому итог помним в этой вкладке браузера (state.quarterDeals)
+ * и обновляем в фоне не чаще раза в полчаса.
+ */
+
+const DEALS_FRESH_MS = 30 * 60000;
+const DEALS_START_MS = 8000; // сначала МЭШ отдаёт открытый урок, подсчёт классов подождёт
+
+/** Срок года считаем от сегодняшнего дня; открыт другой день — показываем то, что посчитали раньше. */
+const isTodayViewed = () => viewedDay() === today();
+
+/** Дело класса или null, если всё в порядке. x — подсчёт из classStatus. */
+function quarterDealOf(x) {
+  const parts = [
+    x.k &&
+      x.k.miss.length > 0 &&
+      `Нет ${finalMarkWords(x.l)[1].toLowerCase().replace(/ые$/, "ых")}: ${x.k.miss.length}`,
+    x.low.length > 0 && `Не хватает отметок: ${x.low.length}`,
+    x.k && x.k.diff.length > 0 && `Не сходится со средним: ${x.k.diff.length}`,
+  ].filter(Boolean);
+  const p = currentPeriod(x.l);
+  return parts.length
+    ? { gid: x.l.groupId, group: x.l.group, subject: subjectTitle(x.l), parts, type: p.type, to: p.to }
+    : null;
+}
+
+/** Дела всех классов. Класс, который ещё считается, показываем по прошлому подсчёту. */
+function quarterDeals() {
+  if (Array.isArray(state.myClasses) && state.myClasses.length && isTodayViewed()) {
+    const before = state.quarterDeals || [];
+    state.quarterDeals = [...state.myClasses].sort(compareClasses).flatMap(l => {
+      const x = classStatus(l);
+      if (x.pending || x.err) {
+        return before.filter(d => d.gid === l.groupId);
+      }
+      return (periodEndsSoon(l) && quarterDealOf(x)) || [];
+    });
+  }
+  return (state.quarterDeals || []).filter(d => d.to >= today());
+}
+
+/** Классы ещё считаются, и неизвестно, всё ли сделано. */
+const areQuarterDealsPending = () => state.myClassesLoading || (!state.quarterDealsAt && isTodayViewed());
+
+/** Обновить подсчёт. Открыта вкладка «Дела» — сразу, иначе в фоне и только ближе к концу четверти. */
+function ensureQuarterDeals() {
+  const opened = state.tab === "late";
+  if (
+    !isPanelWanted() ||
+    !isLoggedIn() ||
+    sessionEnded ||
+    state.loading ||
+    state.myClassesLoading ||
+    !isTodayViewed() ||
+    Date.now() - (state.quarterDealsAt || 0) < DEALS_FRESH_MS ||
+    (Array.isArray(state.myClasses) && state.quarterDealsAt && !state.myClasses.some(periodEndsSoon)) ||
+    (!opened && (Date.now() - startedAt < DEALS_START_MS || !state.lessons.some(periodEndsSoon)))
+  ) {
+    return;
+  }
+  state.quarterDealsAt = Date.now(); // и при сбое не чаще раза в полчаса
+  loadMyClasses(true, !opened).then(render);
+}
+
+// ===== src/page/todo/deals.js =====
+/**
+ * Дела: всё, что ждёт учителя. Дело уходит само, когда оно сделано и это видно в МЭШ.
+ *
+ * Дело: { key, cls, title, note, action, run, hides } — hides: что можно в выезжающих кнопках, [[подпись, до какого дня]].
+ */
+
+/** «9-М» из названия группы. */
+const classLabel = group => (core.classOf(group) || group).toUpperCase();
+
+/** Открыть урок сегодняшнего дня с раскрытым ДЗ. */
+async function openTodayHomework(id) {
+  state.tab = "les";
+  await (state.day === today() && lessonById(id) ? selectLesson(id) : openDay(today(), id));
+  const l = lessonById(id);
+  if (l) {
+    openHomework(l, homeworkStatus(l));
+    openJournal(l);
+  }
+}
+
+/** Открыть класс на «Четверти». */
+function openQuarterDeal(gid) {
+  setTab("per");
+  if (quarterClasses().some(l => l.groupId === gid)) {
+    return openQuarterClass(gid);
+  }
+  state.quarterGroupId = gid;
+  state.quarterShowAll = false;
+  render();
+}
+
+// Незаданные ДЗ помним, пока открыт другой день: homeworkDue считает только открытый
+let lastHomeworkDeals = null;
+
+/** ДЗ за сегодня: { deals, pending, unknown }. unknown — сегодняшний день в этой вкладке ещё не открывали. */
+function homeworkDeals() {
+  if (state.day === today() && !state.loading) {
+    const due = homeworkDue();
+    lastHomeworkDeals = {
+      day: today(),
+      deals: due.map(({ l, text }) => ({
+        key: "hw|" + l.groupId + "|" + today(),
+        cls: classLabel(l.group),
+        title: "ДЗ не задано",
+        note: text ? "есть заготовка" : `${core.nth(state.lessons, l)} урок, ${subjectTitle(l)}`,
+        action: "Задать",
+        run: () => openTodayHomework(l.id),
+        hides: [["Убрать", today()]],
+      })),
+      pending: homeworkDue(true).length > due.length,
+    };
+  }
+  const known = lastHomeworkDeals && lastHomeworkDeals.day === today() ? lastHomeworkDeals : null;
+  return known || { deals: [], pending: false, unknown: true };
+}
+
+/** Дела четверти строками списка. */
+const quarterRows = () =>
+  quarterDeals().map(d => ({
+    key: `per|${d.gid}|${d.to}`,
+    cls: classLabel(d.group),
+    title: d.parts[0],
+    note: d.parts.slice(1).join(" · ") || d.subject,
+    action: "Открыть",
+    run: () => openQuarterDeal(d.gid),
+    hides: [
+      ["Завтра", today()],
+      ["Убрать", d.to],
+    ],
+    type: d.type,
+    to: d.to,
+  }));
+
+/** Отложенные отметки, по делу на класс. */
+function postponedDeals() {
+  const by = new Map();
+  postponed().forEach(x => by.set(x.gid, [...(by.get(x.gid) || []), x]));
+  return [...by].map(([gid, marks]) => ({
+    key: "later|" + gid,
+    cls: classLabel(marks[0].group),
+    title: `Отметок: ${marks.length}`,
+    note: "в МЭШ их ещё нет",
+    gid,
+    marks,
+    hides: [["Завтра", today()]],
+  }));
+}
+
+/** Все дела сейчас: { homework, points, quarter, later, farPoints, count, pending, unknown }. */
+function collectDeals() {
+  const shown = list => list.filter(d => !isDealHidden(d.key));
+  const homework = homeworkDeals();
+  const points = allPoints();
+  const all = {
+    homework: shown(homework.deals),
+    points: points.filter(isPointDueSoon),
+    farPoints: points.filter(p => !isPointDueSoon(p)),
+    quarter: shown(quarterRows()),
+    later: shown(postponedDeals()),
+    pending: homework.pending || areQuarterDealsPending(),
+    unknown: !!homework.unknown || (!state.quarterDealsAt && !isTodayViewed()),
+  };
+  return { ...all, count: all.homework.length + all.points.length + all.quarter.length + all.later.length };
+}
+
+// ===== src/page/todo/todo-tab.js =====
+/**
+ * Вкладка «Дела»: строки дел по разделам. Нажатие на строку выдвигает сбоку «Завтра» и «Убрать».
+ */
+
+let dealOpenedAt = 0; // кнопки выезжают один раз, а не при каждой перерисовке
+
+/** Строка дела. details — что показать под ней, если раскрыто. */
+function dealRow(d, details) {
+  const open = state.dealOpen === d.key;
+  const hide = (label, until) => {
+    state.dealOpen = null;
+    hideDeal(d.key, until);
+    state.message = {
+      t: label === "Завтра" ? `${d.cls}: напомню завтра` : `${d.cls}: больше не напоминаю`,
+      back: () => {
+        hideDeal(d.key, null);
+        state.message = null;
+        render();
+      },
+    };
+    render();
+  };
+  return el(
+    "div",
+    { className: "deal" + (open ? " open" : "") },
+    el(
+      "button",
+      {
+        className: "dealt",
+        "aria-expanded": String(open),
+        title: "Нажми, чтобы отложить или убрать",
+        onclick: () => {
+          state.dealOpen = open ? null : d.key;
+          dealOpenedAt = Date.now();
+          render();
+        },
+      },
+      el("b", {}, d.cls),
+      el("span", {}, d.title, el("small", {}, d.note)),
+    ),
+    open
+      ? el(
+          "div",
+          { className: "slide" + (Date.now() - dealOpenedAt < 250 ? " fresh" : "") },
+          d.hides.map(([label, until]) => el("button", { onclick: () => hide(label, until) }, label)),
+        )
+      : el(
+          "button",
+          { "aria-label": `${d.action}: ${d.cls}, ${d.title}`, disabled: state.busy, onclick: d.run },
+          d.action,
+        ),
+    details,
+  );
+}
+
+const dayWord = n =>
+  n % 10 === 1 && n % 100 !== 11
+    ? "день"
+    : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)
+      ? "дня"
+      : "дней";
+
+/** «Конец четверти, осталось 3 дня». */
+function quarterHeading(rows) {
+  const names = { q: "четверти", h: "полугодия", t: "триместра", m: "месяца" };
+  const days = Math.round((new Date(rows.map(r => r.to).sort()[0]) - new Date(today())) / 86400000);
+  const left = days === 0 ? "последний день" : `осталось ${days} ${dayWord(days)}`;
+  return `Конец ${[...new Set(rows.map(r => names[r.type] || "периода"))].join(" и ")}, ${left}`;
+}
+
+/** Вкладка целиком. */
+function todoTab() {
+  const all = collectDeals();
+  const part = (title, ...rows) => rows.flat().length > 0 && [el("b", { className: "h2" }, title), rows];
+  const oneGroup = new Set(postponed().map(x => x.gid)).size === 1;
+  const later = all.later.map(d => {
+    const open = state.laterOpen === null ? oneGroup : state.laterOpen === d.gid;
+    return dealRow(
+      {
+        ...d,
+        action: open ? "Скрыть" : "Показать",
+        run: () => {
+          state.laterOpen = open ? "" : d.gid;
+          render();
+        },
+      },
+      open && el("div", { className: "under" }, postponedGroup(d.gid, d.marks)),
+    );
+  });
+  const hidden = hiddenDealsCount();
+  const far = all.farPoints.length;
+  return el(
+    "div",
+    { className: "set" },
+    part(
+      "Сегодня",
+      all.homework.map(d => dealRow(d)),
+    ),
+    part("Срок точек сегодня и завтра", all.points.map(pointRow)),
+    part(
+      all.quarter.length > 0 && quarterHeading(all.quarter),
+      all.quarter.map(d => dealRow(d)),
+    ),
+    part("Отложенные отметки", later),
+    !all.count && !all.pending && !all.unknown && allDoneScene(hidden),
+    !all.count && all.unknown && el("div", {}, "Больше ничего не ждёт."),
+    all.pending && el("div", { className: "s" }, "Проверяю, всё ли сделано…"),
+    all.unknown &&
+      el(
+        "div",
+        { className: "row lh" },
+        el(
+          "span",
+          { className: "s", style: "flex:1;white-space:normal" },
+          "Открыт другой день. ДЗ и четвертные проверю по сегодняшнему.",
+        ),
+        el("button", { disabled: state.loading, onclick: () => openDay(today()) }, "Открыть сегодня"),
+      ),
+    far > 0 &&
+      el(
+        "button",
+        {
+          className: "link",
+          "aria-expanded": String(!!state.farPointsOpen),
+          onclick: () => {
+            state.farPointsOpen = !state.farPointsOpen;
+            render();
+          },
+        },
+        `${state.farPointsOpen ? "▴" : "▾"} Ещё не срочно: точек ${far}`,
+      ),
+    state.farPointsOpen && all.farPoints.map(pointRow),
+    hidden > 0 && el("button", { className: "link", onclick: showHiddenDeals }, `Показать убранные: ${hidden}`),
+  );
+}
+
+/** Делать нечего. */
+const allDoneScene = hidden =>
+  el(
+    "div",
+    { className: "scene" },
+    mascotInHammock(),
+    el("b", {}, hidden ? "На сегодня всё" : "Всё сделано"),
+    el("div", { className: "s" }, "Можно отдохнуть"),
+  );
+
+// ===== src/page/help/topics.js =====
+/**
+ * Тексты инструкции «Как пользоваться». Отсюда же scripts/build-guide.mjs собирает страницу для коллег.
+ *
+ * **жирным** — названия кнопок и вкладок. {five}, {four} — границы пятёрки и четвёрки, {rare} — «почти не был».
+ * keys — слова, по которым тему найдёт поиск, если их нет в тексте.
+ */
+const HELP_TOPICS = [
+  {
+    id: "marks",
+    title: "Отметки и Н",
+    keys: "оценка оценки поставить исправить удалить убрать двойка пятерка отсутствие пропуск уважительная столбец вид работы",
+    lines: [
+      "Нажми цифру в строке ученика, и отметка сразу уйдёт в МЭШ. Нажми её ещё раз, и она уберётся.",
+      "**Н** ставится и снимается так же.",
+      "Если отметки на уроке уже есть, открывается их вид работы. Если нет, сначала выбери в строке **За что?**. Для Н выбирать не нужно. **+ вид** добавит другой.",
+      "Две одинаковые за одну работу: держи стоящую отметку, пока кнопка не зальётся.",
+      "Одинаковая всему классу: цифра над списком, в строке **всем**. Сначала покажу список, поставлю после подтверждения.",
+      "Нижняя строка говорит, что получилось. Там же **Отменить** для последнего действия и **↻**, чтобы обновить таблицу МЭШ.",
+      "Рядом с именем: сколько отметок уже есть и сколько нужно. Серая цифра — отметка в другом столбце.",
+    ],
+  },
+  {
+    id: "days",
+    title: "Уроки дня",
+    keys: "день дата календарь вчера задним числом замена класс другой урок итоги забыла пустой оранжевый",
+    lines: [
+      "**Уроки** — список дня: сколько отметок и Н стоит, задано ли ДЗ. Нажми на урок, и он откроется.",
+      "Вернуться к списку: нажми на класс вверху или ещё раз на **Уроки**.",
+      "Другой день: стрелки или дата над списком. **Сегодня** есть внизу календаря.",
+      "Внутри урока под классом — даты его соседних уроков.",
+      "Замены — отдельным списком под своими уроками.",
+      "Оранжевый урок прошёл, а журнал пустой: ни отметок, ни Н.",
+      "Идёт урок — сразу открывается он. Что показывать на перемене, выбери в «Настройки» → «Панель».",
+      "Откроешь в МЭШ журнал другого класса, и я перейду следом.",
+    ],
+  },
+  {
+    id: "todo",
+    title: "Дела",
+    keys: "напоминание забыла не сделано ждут завтра убрать скрыть задачи",
+    lines: [
+      "Вкладка **Дела** собирает всё, что ещё не сделано: ДЗ за сегодня, точки со сроком сегодня и завтра, отложенные отметки.",
+      "За две недели до конца четверти там появятся классы, где нет четвертных, не хватает отметок или отметка не сходится со средним.",
+      "Кнопка справа ведёт туда, где это делается. Когда всё сделано, строка исчезнет сама.",
+      "Нажми на саму строку, и сбоку выедут **Завтра** и **Убрать**. В МЭШ от этого ничего не меняется. Вернуть можно кнопкой **Показать убранные** внизу.",
+      "Число на вкладке — сколько дел сейчас.",
+    ],
+  },
+  {
+    id: "points",
+    title: "Точка и «Отложить»",
+    keys: "долг срок пересдача ждут предполагаемая потом сдал",
+    lines: [
+      "**Точка** — предполагаемая отметка со сроком. Включи, проверь дату и нажми цифру у ученика.",
+      "Сдал: нажми на точку у его имени и выбери настоящую отметку. Не сдал: в день срока МЭШ сам поставит предполагаемую.",
+      "До срока точка не идёт ни в минимум, ни в средний балл.",
+      "**Отложить** — отметка останется только здесь, в этом браузере. В МЭШ она уйдёт, когда нажмёшь **Поставить**. Если у класса в этот день два урока, можно выбрать, на какой.",
+      "Точки и отложенные отметки всех классов собраны на вкладке **Дела**.",
+    ],
+  },
+  {
+    id: "homework",
+    title: "Домашнее задание",
+    keys: "дз файл прикрепить задать последний урок без дз забыла автоматически",
+    lines: [
+      "Кнопка **ДЗ +** рядом с классом: напиши задание, приложи файл, если нужно, и нажми **Задать**.",
+      "**ДЗ ✓** — уже задано или отмечено «без ДЗ». Нажми, чтобы посмотреть или убрать.",
+      "Ничего не задаёшь: **Без ДЗ**. Передумаешь, задай как обычно, отметка снимется.",
+      "Текст сохраняется, пока ты его пишешь, поэтому заготовить задание можно заранее.",
+      "У класса два урока в день — ДЗ у них общее, видно у обоих.",
+      "**Последний урок** в списке дня: дальше в расписании МЭШ у класса уроков нет, задавать не к чему.",
+      "В «Настройках» можно включить, чтобы забытое ДЗ уходило само в выбранное время.",
+    ],
+  },
+  {
+    id: "quarter",
+    title: "Четверть и полугодие",
+    keys: "итоговая средний балл минимум округление каникулы триместр аз не хватает",
+    lines: [
+      "Видно, у кого не хватает отметок, у кого не стоит отметка за период и где она не сходится со средним.",
+      "**Проставить** поставит недостающие отметки по среднему: 5 с {five}, 4 с {four}. Сначала покажу список. Кому не хватает отметок, того пропущу и назову.",
+      "Минимум впиши прямо в карточке класса. Границы округления меняются в «Настройках».",
+      "Если итог не цифра (АЗ, зачёт, без отметки), он стоит в столбце «итог», и минимум этому ученику не нужен.",
+      "Кому минимум не нужен, нажми на его счёт в списке: **Не считать**.",
+      "Даты четвертей и каникул беру из МЭШ. Если у вас не так, нажми **Изменить** рядом с датами.",
+      "Вверху — открытый класс. Нажми на него или ещё раз на **Четверть**, и увидишь список всех классов: сначала те, где есть что доделать.",
+    ],
+  },
+  {
+    id: "survey",
+    title: "Учебные умения",
+    keys: "анкета действия уу затрудняюсь набор посещаемость",
+    lines: [
+      "«Четверть» → **Оценить учебные умения**. Каждому ученику предложен набор ответов, поменяй, у кого не так, и нажми **Сохранить в МЭШ**.",
+      "Нет отметок, значит, нет среднего, и предложить нечего: выбери ответы сама. Пока не выбраны, эта анкета в МЭШ не уйдёт.",
+      "Столбец «ср.» — средний балл, «уроки» — на скольких уроках был ученик: 6/8.",
+      "Кто был не больше {rare} раз и пропустил больше половины, тому предлагаю «Затрудняюсь ответить».",
+      "**✓** — анкета уже заполнена. Сама её не меняю. Нажми на неё, чтобы посмотреть, поправить ответ или заменить набором.",
+      "Если открыта форма в самом МЭШ, набор заполнит её целиком, а сохранишь ты.",
+      "Свои наборы: **Изменить наборы**.",
+    ],
+  },
+  {
+    id: "command",
+    title: "Голосом и текстом",
+    keys: "команда микрофон сказать написать диктовать",
+    lines: [
+      "**Команда** вверху открывает строку. Можно писать или нажать микрофон и говорить.",
+      "«Иванову 5, Петров нет» · «всем 4 кроме Сидорова» · «Казакова убрать Н».",
+      "«Иванову за дз 5, за устный 4» · «Иванову точка 2».",
+      "«дз 9-М: §12, №3» · «без дз 9-М».",
+      "Сначала покажу, как поняла. Если неясно, за что отметка, спрошу. В МЭШ уйдёт только после кнопки.",
+    ],
+  },
+  {
+    id: "panel",
+    title: "Панель и настройки",
+    keys: "ширина размер мелко масштаб закрыть свернуть меню alt",
+    lines: [
+      "**Alt + M** открывает и закрывает панель. Свёрнутую кнопку можно передвинуть вверх или вниз.",
+      "Потяни левый край, чтобы сделать панель шире или уже. Двойной щелчок по краю вернёт обычную ширину.",
+      "{zoom}",
+    ],
+  },
+  {
+    id: "trouble",
+    title: "Если что-то не так",
+    keys: "ошибка не работает не загружается войти диагностика зависло",
+    lines: [
+      "Не загрузилось: обнови страницу (F5) или нажми «Настройки» → «Помощь» → **Загрузить уроки заново**.",
+      "«МЭШ просит войти заново»: обнови страницу и войди. Отложенные отметки и заготовки ДЗ не пропадут.",
+      "После каждой записи я перечитываю журнал. Если написано, что не сохранилось, сначала посмотри в МЭШ и только потом повторяй.",
+      "Не помогло: не обновляя страницу, скопируй диагностику в «Помощи» и отправь её разработчику. Имён и входа в ней нет.",
+    ],
+  },
+];
+
+// ===== src/page/help/tips.js =====
+/**
+ * Подсказки, которые показываем один раз, в нижней строке: нажала «Понятно» или сделала сама — больше не появится.
+ * Что показано, помним в настройках учителя (tips). Полное объяснение — в инструкции.
+ */
+
+const TIPS = {
+  hold: "Ещё такую же: держи кнопку",
+  point: "Сдал: нажми на точку у имени",
+  postpone: "Поставить потом: «Дела»",
+  survey: "Нажми на «✓», чтобы посмотреть ответы",
+  skip: "Минимум не нужен? Нажми на счёт",
+};
+
+/** Больше не показывать подсказку. */
+function markTipSeen(key) {
+  const o = settings.get();
+  if (!(o.tips || {})[key]) {
+    o.tips = { ...o.tips, [key]: 1 };
+    settings.set(o);
+  }
+}
+
+/** Какая подсказка подходит к тому, что на экране, и ещё не показана; иначе null. L — открытый урок на «Уроке». */
+function currentTip(L) {
+  if (!isLoggedIn() || state.plan || state.helpTopic) {
+    return null;
+  }
+  const seen = settings.get().tips || {};
+  let key = null;
+  if (L) {
+    key = state.pointMode ? "point" : state.postponeMode ? "postpone" : hasStandingMark(L) ? "hold" : null;
+  } else if (state.tab === "per" && !state.quarterShowAll) {
+    const l = quarterClass();
+    const status = l && classStatus(l);
+    if (l && state.surveyOpen === l.groupId) {
+      const data = surveys[l.groupId];
+      const read = data && !data.loading && !data.error && !isEditingPresets();
+      key = read && surveyRows(l, data).some(x => x.status === "full") ? "survey" : null;
+    } else {
+      key = status && status.low.length ? "skip" : null;
+    }
+  }
+  return key && !seen[key] ? key : null;
+}
+
+/** В выбранном столбце стоит хотя бы одна отметка. */
+function hasStandingMark(L) {
+  const q = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
+  const marks = Object.values(state.marks[L.id] || {}).flat();
+  return !!q && !isFutureDay() && marks.some(m => m.form === q.form && !m.until && /^[2-5]$/.test(m.v));
+}
+
+/** Показать все подсказки заново. */
+function resetTips() {
+  const o = settings.get();
+  delete o.tips;
+  settings.set(o);
+  state.message = { t: "Подсказки снова появятся, каждая по одному разу." };
+  render();
+}
+
+// ===== src/page/help/help-screen.js =====
+/**
+ * «Как пользоваться»: темы, поиск. Открывается знаком «?» в шапке сразу на теме того, что сейчас на экране.
+ */
+
+/** Тема к тому, что открыто сейчас. */
+function currentHelpTopic() {
+  const L = lessonById(state.selectedLessonId);
+  if (learningForm || (state.tab === "per" && state.surveyOpen)) {
+    return "survey";
+  }
+  if (state.tab === "les") {
+    if (state.pointMode || state.postponeMode) {
+      return "points";
+    }
+    return state.commandOpen ? "command" : L && isHomeworkOpen(L) ? "homework" : "marks";
+  }
+  return { day: "days", per: "quarter", late: "todo", set: "panel" }[state.tab] || "marks";
+}
+
+/** Открыть инструкцию; "all" — список тем. Нажали ещё раз — закрыть. */
+function toggleHelp(topic) {
+  state.helpTopic = state.helpTopic ? null : topic || currentHelpTopic();
+  state.helpQuery = "";
+  render();
+  const open = state.helpTopic && ui.view.querySelector(".sec.open");
+  ui.view.parentElement.scrollTop = 0;
+  if (open) {
+    open.scrollIntoView({ block: "nearest" });
+  }
+}
+
+/** Строка темы: подставить числа и выделить **жирное**. */
+function helpLine(text) {
+  const values = {
+    five: formatAverage(4 + roundingThreshold()),
+    four: formatAverage(3 + roundingThreshold()),
+    rare: RARE_VISITS,
+    zoom: CAN_ZOOM
+      ? "Журнал МЭШ становится мельче, чтобы столбцы не прятались под панелью. Отключить это можно в «Настройки» → «Панель»."
+      : "Столбцы журнала МЭШ не помещаются рядом с панелью? Уменьши страницу: Ctrl и «−».",
+  };
+  return text
+    .replace(/\{(\w+)\}/g, (_, k) => values[k])
+    .split("**")
+    .map((part, k) => (k % 2 ? el("b", {}, part) : part));
+}
+
+/** То, что зависит от класса и настроек: пометки в списке, свои наборы ответов. */
+function helpExtra(id) {
+  const L = lessonById(state.selectedLessonId);
+  if (id === "marks" && L && state.tab === "les") {
+    return [el("b", { className: "h2" }, "Пометки в этом списке"), lessonLegend(L)];
+  }
+  return id === "survey" ? [el("b", { className: "h2" }, "Что в наборах"), presetsHelp()] : null;
+}
+
+/** Темы, где есть все слова запроса. Начало слова подходит: «оценк» найдёт «отметки». */
+function findHelpTopics(query) {
+  const plain = t => t.toLowerCase().replace(/ё/g, "е");
+  const words = plain(query)
+    .split(/[^а-яa-z0-9]+/)
+    .filter(Boolean);
+  return HELP_TOPICS.filter(x => {
+    const text = plain([x.title, x.keys, ...x.lines].join(" "));
+    return words.every(w => text.includes(w));
+  });
+}
+
+function helpTopicCard(x, open) {
+  return el(
+    "div",
+    { className: "sec" + (open ? " open" : "") },
+    el(
+      "button",
+      {
+        className: "sech",
+        "aria-expanded": String(open),
+        onclick: () => {
+          state.helpTopic = open ? "all" : x.id;
+          state.helpQuery = "";
+          render();
+        },
+      },
+      el("b", {}, x.title),
+      el("small", { "aria-hidden": "true" }, open ? "▴" : "▾"),
+    ),
+    open &&
+      el(
+        "div",
+        { className: "set secb" },
+        el(
+          "ul",
+          { className: "how" },
+          x.lines.map(t => el("li", {}, helpLine(t))),
+        ),
+        helpExtra(x.id),
+      ),
+  );
+}
+
+/** Список тем: по запросу или весь. */
+function helpList() {
+  const query = (state.helpQuery || "").trim();
+  if (!query) {
+    return HELP_TOPICS.map(x => helpTopicCard(x, x.id === state.helpTopic));
+  }
+  const found = findHelpTopics(query);
+  return found.length
+    ? found.map(x => helpTopicCard(x, found.length < 3))
+    : [el("div", { className: "s" }, "Не нашла. Попробуй одно слово: «точка», «файл», «средний».")];
+}
+
+/** Весь экран инструкции. */
+function helpScreen() {
+  const list = el("div", { className: "set" }, helpList());
+  return el(
+    "div",
+    { className: "set howto" },
+    el(
+      "div",
+      { className: "row lh" },
+      el("b", { className: "h2", style: "flex:1" }, "Как пользоваться"),
+      el("button", { className: "link", onclick: () => toggleHelp() }, "Закрыть"),
+    ),
+    el("input", {
+      type: "search",
+      className: "spare keepf",
+      placeholder: "Найти: точка, файл, средний…",
+      "aria-label": "Поиск по инструкции",
+      value: state.helpQuery || "",
+      oninput: e => {
+        state.helpQuery = e.target.value;
+        list.replaceChildren(...helpList()); // поле не пересоздаём, чтобы не сбить ввод
+      },
+    }),
+    list,
+  );
+}
+
+// ===== src/page/mesh-page/journal-title.js =====
+/**
+ * Что открыто на странице МЭШ: журнал какого класса, расписание, какой урок в адресе.
+ */
+
+// Помощник переключили на другой класс — открываем его журнал и в самом МЭШ (только если сейчас открыт журнал)
+const tidy = x =>
+  String(x || "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const urlIdsOf = l =>
+  [
+    ["g", l.groupId],
+    ["s", l.subjectId],
+    ["c", l.raw.class_unit_id],
+  ].filter(([, v]) => v && String(v).length > 3);
+
+const urlHasId = (u, v) => new RegExp("(^|\\D)" + v + "(?!\\d)").test(u);
+
+/** Класс, чей журнал открыт в МЭШ, или null. */
+function journalTitle() {
+  const x = document.evaluate(
+    "//*[starts-with(normalize-space(text()),'Журнал ')]",
+    document.body,
+    null,
+    XPathResult.FIRST_ORDERED_NODE_TYPE,
+    null,
+  ).singleNodeValue;
+  return x ? tidy(x.textContent).slice(7) : null;
+}
+
+// Полоска, если в МЭШ и в помощнике разные классы
+const isSchedulePage = () =>
+  !!document.evaluate(
+    "//*[contains(text(),'асписание уроков')]",
+    document.body,
+    null,
+    XPathResult.FIRST_ORDERED_NODE_TYPE,
+    null,
+  ).singleNodeValue;
+
+/** Урок, указанный в адресе страницы. */
+const scheduleItemIdInUrl = () => (location.href.match(/scheduleItemId=(\d+)/) || [])[1] || null;
+
+// ===== src/page/mesh-page/open-journal.js =====
+/**
+ * Журнальчик → МЭШ: выбрали здесь класс, открываем его журнал на странице.
+ */
+
+function learnJournalUrl() {
+  // запоминаем адрес журнала этого класса, а если в нём есть номер группы — и общий образец
+  if (meshClass) {
+    const o = settings.get();
+    const q = location.pathname + location.search + location.hash;
+    const m = (o.jmap = o.jmap || {});
+    if (m[meshClass] !== q) {
+      m[meshClass] = q;
+      const k = Object.keys(m);
+      if (k.length > 60) {
+        delete m[k[0]];
+      }
+      settings.set(o);
+    }
+  }
+  const l = state.lessons.find(x => tidy(x.group) === meshClass);
+  const u = location.pathname + location.search + location.hash;
+  if (!l || !urlHasId(u, l.groupId)) {
+    return;
+  }
+  const o = settings.get();
+  const tpl = urlIdsOf(l).reduce((t, [k, v]) => t.replace(new RegExp("(^|\\D)" + v + "(?!\\d)", "g"), `$1{${k}}`), u);
+  if (o.jurl === tpl) {
+    return;
+  }
+  o.jurl = tpl;
+  settings.set(o);
+}
+
+let journalRequestId = 0;
+let journalRequestedAt = 0;
+
+// Адрес журнала класса: по общему образцу или запомненный с прошлого раза
+function journalUrlOf(l) {
+  const o = settings.get();
+  const m = o.jmap || {};
+  const own = m[tidy(l.group)];
+  let u = o.jurl;
+  if (u) {
+    for (const [k, v] of urlIdsOf(l)) {
+      u = u.split(`{${k}}`).join(v);
+    }
+    if (!/\{[gsc]\}/.test(u) && u.startsWith("/")) {
+      return u.replace(/(scheduleItemId=)\d+/, "$1" + l.id);
+    }
+  }
+  return own && own.startsWith("/") && Object.values(m).filter(x => x === own).length === 1 ? own : null;
+}
+
+// Запасной путь: список классов на самой странице журнала
+async function openViaClassList(want) {
+  const press = e =>
+    ["pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(t =>
+      e.dispatchEvent(
+        new (t.startsWith("pointer") ? PointerEvent : MouseEvent)(t, {
+          bubbles: true,
+          cancelable: true,
+          view: window,
+          button: 0,
+        }),
+      ),
+    );
+  const vis = e => {
+    const q = e.getBoundingClientRect();
+    return q.width > 0 && q.height > 0;
+  };
+  const leaf = f =>
+    [...document.body.querySelectorAll("*")].filter(e => !e.children.length && f(tidy(e.textContent)) && vis(e));
+  const cur = meshClass;
+  const box = leaf(t => t === cur)[0];
+  if (!box) {
+    return false;
+  }
+  press(box);
+  await sleep(700);
+  const opt = leaf(t => t === want)[0];
+  if (!opt) {
+    document.activeElement &&
+      document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    press(document.body);
+    return false;
+  }
+  press(opt);
+  await sleep(2500);
+  return journalTitle() === want;
+}
+
+/** Открыть журнал класса в МЭШ. asked — учитель нажал кнопку сам. */
+async function openJournal(l, asked) {
+  const plan = !meshClass && isSchedulePage();
+  if (
+    !l ||
+    (!meshClass && !plan && !asked) ||
+    tidy(l.group) === meshClass ||
+    state.busy ||
+    pendingClicks.size ||
+    recording ||
+    (!asked && (settings.get().nosync || state.commandText.trim()))
+  ) {
+    return;
+  }
+  const my = ++journalRequestId;
+  const want = tidy(l.group);
+  const u = journalUrlOf(l);
+  const ok = () => {
+    journalRequestedAt = 0;
+    if (state.message && /^Открываю/.test(state.message.t)) {
+      state.message = null;
+    }
+    render();
+  };
+  journalRequestedAt = Date.now();
+  state.message = { t: `Открываю в МЭШ ${(core.classOf(l.group) || "").toUpperCase() || "журнал"}…` };
+  render();
+  if (u) {
+    history.pushState(null, "", u);
+    dispatchEvent(new PopStateEvent("popstate", { state: null }));
+    if (u.includes("#")) {
+      dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+    await sleep(2500);
+    if (my !== journalRequestId) {
+      return;
+    }
+    if (journalTitle() === want) {
+      return ok();
+    }
+    // Сайт сам не переключился: перезагружаем страницу, урок, день и окно помощника сохранятся
+    if (!state.busy && !pendingClicks.size && !state.commandText.trim()) {
+      saveTabState();
+      return location.reload();
+    }
+  } else if (meshClass && (await openViaClassList(want).catch(() => false))) {
+    if (my === journalRequestId) {
+      ok();
+    }
+    return;
+  }
+  if (my !== journalRequestId) {
+    return;
+  }
+  journalRequestedAt = 0;
+  state.message = {
+    warn: 1,
+    t: `Не смогла сама открыть журнал ${l.group}. Открой его в МЭШ один раз, я запомню адрес.`,
+  };
+  render();
+}
+
+function mismatchNotice(L) {
+  if (!meshClass && L && Date.now() - journalRequestedAt > 4000 && isSchedulePage()) {
+    return el(
+      "div",
+      { className: "msg warn row", style: "flex-wrap:nowrap" },
+      el("span", { style: "flex:1" }, "В МЭШ открыто расписание."),
+      el(
+        "button",
+        { disabled: state.loading || state.busy || pendingClicks.size > 0, onclick: () => openJournal(L, true) },
+        `Открыть журнал ${(core.classOf(L.group) || "").toUpperCase()}`,
+      ),
+    );
+  }
+  if (!meshClass || !L || tidy(L.group) === meshClass || Date.now() - journalRequestedAt < 4000) {
+    return null;
+  }
+  const c = g => (core.classOf(g) || g).toUpperCase();
+  const a = c(meshClass);
+  const b = c(L.group);
+  const full = a === b;
+  const off = state.loading || state.busy || pendingClicks.size > 0;
+  return el(
+    "div",
+    { className: "msg warn apart" },
+    el("div", {}, `В МЭШ открыт ${full ? meshClass : a}, а здесь ${full ? L.group : b}.`),
+    el(
+      "div",
+      { className: "row" },
+      el(
+        "button",
+        { disabled: off, onclick: () => openJournal(L, true) },
+        full ? "Открыть этот в МЭШ" : `Открыть ${b} в МЭШ`,
+      ),
+      el(
+        "button",
+        { disabled: off, onclick: () => showMeshClass() },
+        full ? "Показать здесь тот" : `Показать здесь ${a}`,
+      ),
+    ),
+  );
+}
+
+// ===== src/page/mesh-page/follow-mesh.js =====
+/**
+ * МЭШ → Журнальчик: открыли на странице другой класс или расписание, панель переходит следом.
+ */
+
+// Показать в помощнике класс, чей журнал открыт в МЭШ: урок этого дня или последний прошедший
+async function showMeshClass(sid) {
+  const name = meshClass;
+  const here = state.lessons.filter(l => tidy(l.group) === name);
+  catchUpNeeded = false;
+  if (here.length) {
+    return selectLesson((here.find(l => String(l.id) === String(sid)) || here[0]).id);
+  }
+  const known = !sid && Array.isArray(state.myClasses) && state.myClasses.find(x => tidy(x.group) === name);
+  if (known) {
+    return openDay(known.day, known.id, true, true);
+  }
+  state.message = { t: "Ищу последний урок этого класса…" };
+  render();
+  try {
+    const is = (
+      await loadSchedule({
+        teacher_id: authHeaders["profile-id"],
+        from: shiftDay(today(), -60),
+        to: sid ? shiftDay(today(), 60) : today(),
+      })
+    )
+      .filter(i => tidy(i.group_name) === name)
+      .sort((a, c) => dayOfItem(a).localeCompare(dayOfItem(c)) || String(a.time).localeCompare(String(c.time)));
+    const last = is.find(i => sid && String(i.id) === String(sid)) || is.filter(i => dayOfItem(i) <= today()).pop();
+    if (meshClass !== name) {
+      return;
+    }
+    if (last) {
+      if (state.loading || state.busy || pendingClicks.size) {
+        catchUpNeeded = true; // сейчас нельзя: повторим на следующей проверке
+        return;
+      }
+      return openDay(dayOfItem(last), last.id, true);
+    }
+    state.message = { bad: 1, t: `За последние два месяца у тебя не было урока: ${name}` };
+  } catch (e) {
+    state.message = { bad: 1, t: e.message };
+  }
+  render();
+}
+
+/** Пришли с «Четверти»: показываем урок того же класса, этого дня или последний прошедший. */
+function showCarriedClass() {
+  const l = state.carriedClass;
+  const L = lessonById(state.selectedLessonId);
+  state.carriedClass = null;
+  catchUpNeeded = false;
+  if (L && L.groupId === l.groupId) {
+    return;
+  }
+  const here = state.lessons.find(x => x.groupId === l.groupId);
+  return here ? selectLesson(here.id) : l.day && openDay(l.day, l.id, true, true);
+}
+
+// В МЭШ открыли другой класс, пока была открыта другая вкладка: догоняем, когда вернулись на «Урок»
+let catchUpNeeded = false;
+
+function catchUp() {
+  if (state.carriedClass && !state.loading && !state.busy && !pendingClicks.size) {
+    return showCarriedClass();
+  }
+  if (!catchUpNeeded || !meshClass || settings.get().nosync || state.loading || state.busy) {
+    return;
+  }
+  catchUpNeeded = false;
+  const L = lessonById(state.selectedLessonId);
+  if (!L || tidy(L.group) !== meshClass) {
+    showMeshClass();
+  }
+}
+
+// Открыла журнал класса — помощник сам переключается на сегодняшний урок этого класса
+let meshClass = null;
+let lastScheduleItemId = scheduleItemIdInUrl();
+let meshClassSeen = false;
+
+const initialPath = location.pathname;
+
+/** Учитель что-то печатает, экран менять нельзя. */
+const isTyping = () => {
+  const a = ui.root.activeElement;
+  return !!(
+    state.commandText.trim() ||
+    state.plan ||
+    (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.type !== "checkbox" && a.value)
+  );
+};
+
+function followMesh() {
+  if (!isLoggedIn() || sessionEnded || state.loading || state.busy || pendingClicks.size) {
+    return;
+  }
+  const name = journalTitle();
+  const sid = scheduleItemIdInUrl();
+  const L = lessonById(state.selectedLessonId);
+  if (name && name === meshClass) {
+    learnJournalUrl();
+  }
+  if (state.commandText.trim()) {
+    return;
+  }
+  if (name === meshClass) {
+    // тот же класс, но в МЭШ перешли на другой его урок
+    const go =
+      name &&
+      sid &&
+      sid !== lastScheduleItemId &&
+      L &&
+      tidy(L.group) === name &&
+      String(L.id) !== sid &&
+      !settings.get().nosync &&
+      !isTyping() &&
+      Date.now() - journalRequestedAt > 4000;
+    lastScheduleItemId = sid;
+    if (!go) {
+      if (state.open && state.tab === "les" && !isTyping()) {
+        catchUp();
+      }
+      return;
+    }
+    if (state.lessons.some(l => String(l.id) === sid)) {
+      return selectLesson(state.lessons.find(l => String(l.id) === sid).id);
+    }
+    const x = mySchedule && (mySchedule.d || []).find(i => String(i.id) === sid && tidy(i.group_name) === name);
+    if (x && state.tab === "les") {
+      openDay(dayOfItem(x), x.id, true);
+    }
+    return;
+  }
+  const first = !meshClassSeen && location.pathname === initialPath;
+  const fresh = sid !== lastScheduleItemId ? sid : null;
+  lastScheduleItemId = sid;
+  meshClass = name;
+  state.carriedClass = null; // в МЭШ выбрали другой класс, он важнее
+  if (name) {
+    meshClassSeen = true;
+    learnJournalUrl();
+  }
+  // «Четверть» забывает прежний выбор и берёт класс из МЭШ, даже если список классов загрузится позже.
+  // Если журнал открывали отсюда, выбор учителя остаётся
+  const askedHere = Date.now() - journalRequestedAt < 4000 || (first && state.reloadedForJournal);
+  if (name && state.tab === "per" && !askedHere && !settings.get().nosync) {
+    state.quarterGroupId = null;
+    loadQuarterClass(quarterClass());
+  }
+  const ls = state.lessons.filter(l => tidy(l.group) === name);
+  const n = minuteOfViewedDay();
+  if (state.open) {
+    render();
+  }
+  if (!name || (L && tidy(L.group) === name)) {
+    return;
+  }
+  if (ls.length) {
+    return selectLesson(
+      (
+        ls.find(l => String(l.id) === sid) ||
+        ls.find(l => core.mins(l.begin) <= n && n <= core.mins(l.end)) ||
+        ls.filter(l => core.mins(l.end) < n).pop() ||
+        ls[0]
+      ).id,
+    );
+  }
+  // Этого класса сегодня нет: показываем его последний урок. Сразу после открытия страницы с уроками дня не прыгаем
+  if (settings.get().nosync || Date.now() - journalRequestedAt < 4000 || (first && state.lessons.length)) {
+    return;
+  }
+  if (!state.open || state.tab !== "les" || isTyping()) {
+    catchUpNeeded = true;
+    return;
+  }
+  showMeshClass(fresh);
+}
+
+// В МЭШ открыли расписание — показываем сегодняшний день, а не тот урок, на котором остановились
+let scheduleShown = false;
+
+function watchSchedulePage() {
+  const now = !meshClass && !isGuestPage() && isSchedulePage();
+  if (now === scheduleShown) {
+    return;
+  }
+  if (!now) {
+    scheduleShown = false;
+    return;
+  }
+  if (!isLoggedIn() || state.loading || state.busy || pendingClicks.size) {
+    return;
+  } // дождёмся конца загрузки
+  scheduleShown = true;
+  const a = ui.root.activeElement;
+  if (
+    state.plan ||
+    state.tab === "set" ||
+    learningForm ||
+    Date.now() - lastTouchAt < 3000 ||
+    (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.value)
+  ) {
+    return;
+  }
+  state.tab = "day";
+  state.homeworkOpen = {};
+  if (state.chosenDate) {
+    openDay(today());
+  } else if (state.lessons.length) {
+    setTab("day");
+  } else {
+    render();
+  }
+}
+
+// ===== src/page/mesh-page/zoom-and-dock.js =====
+/**
+ * Панель сбоку и масштаб вкладки.
+ * Страница сужается, а чтобы журнал не терял столбцы, вкладка становится мельче (service-worker.js меняет масштаб браузера).
+ * Панель при этом увеличивается в 1/zoomFactor раз и на глаз остаётся прежней.
+ */
+
+// Помощник — боковая панель на всю высоту, страница МЭШ ужимается слева от неё и ничего не закрыто.
+// Свёрнутый помощник — только кнопка у края, её можно двигать вверх и вниз. Если перетащить за шапку, это снова плавающее окно.
+const PANEL_WIDTH = 404;
+
+// Чтобы МЭШ не терял столбцы, вкладка становится мельче (масштаб браузера), а сам помощник остаётся прежнего размера.
+let zoomFactor = 1;
+let zoomRequestId = 0;
+let zoomRetries = 0;
+let requestedZoom = null;
+let zoomAnsweredId = 0;
+let dockedWidth = 0;
+let panelVisible = false;
+let showTimer = null;
+let pendingZoom = null;
+let zoomUnavailable = false; // zoomFactor — во сколько раз вкладка мельче обычного
+
+// После F5 вкладка уже мелкая: узнаём это сразу, а не после ответа браузера
+try {
+  const z = JSON.parse(sessionStorage.getItem("meshHelperZoom") || "{}");
+  const k = devicePixelRatio / z.d;
+  if (z.d > 0 && Math.abs(k - z.set / z.base) < 0.02) {
+    zoomFactor = z.set / z.base;
+  }
+} catch {}
+
+// Панель и масштаб меняются одним движением: панель ждёт, пока браузер сменит масштаб (не дольше 0,6 с), и встаёт в том же кадре
+const showPanelNow = () => {
+  if (showTimer) {
+    clearTimeout(showTimer);
+  }
+  showTimer = null;
+  if (panelVisible !== isPanelWanted()) {
+    panelVisible = isPanelWanted();
+    render();
+  }
+};
+
+const onZoomApplied = () => {
+  // пришло изменение размера: это наш масштаб или она сама тянет окно?
+  if (!pendingZoom || Math.abs(innerWidth * pendingZoom.k - pendingZoom.w) > pendingZoom.w * 0.015) {
+    return false;
+  }
+  zoomFactor = pendingZoom.k;
+  pendingZoom = null;
+  dockedWidth = -1;
+  if (showTimer) {
+    clearTimeout(showTimer);
+    showTimer = null;
+    panelVisible = isPanelWanted();
+    render(true);
+  } else {
+    dockPanel(0, true);
+  }
+  return true;
+};
+
+let wokenAt = 0;
+
+const wakeServiceWorker = () => {
+  if (CAN_ZOOM && Date.now() - wokenAt > 15000) {
+    wokenAt = Date.now();
+    dispatchEvent(new CustomEvent("meshHelperFit", { detail: '{"wake":1}' }));
+  }
+}; // браузер усыпляет расширение, будим заранее
+
+const realWidth = () => innerWidth * zoomFactor;
+const realHeight = () => innerHeight * zoomFactor;
+const isWideScreen = () => realWidth() >= 1000;
+
+/** Ширина панели. */
+const panelWidth = () => Math.round(Math.max(360, Math.min(settings.get().w || PANEL_WIDTH, realWidth() - 560)));
+
+/** Каким должен быть масштаб сейчас. */
+const wantedZoom = () => {
+  const st = settings.get();
+  const W = realWidth();
+  return !CAN_ZOOM || !state.open || isGuestPage() || st.pos || st.nodock || st.nofit || !isWideScreen()
+    ? 1
+    : Math.round(Math.max(0.65, Math.min(1, (W - panelWidth()) / Math.min(W, 1280))) * 100) / 100;
+};
+
+/** Попросить браузер сменить масштаб вкладки. */
+function requestZoom() {
+  const k = wantedZoom();
+  if (requestedZoom === k) {
+    return;
+  }
+  requestedZoom = k;
+  let z = {};
+  try {
+    z = JSON.parse(sessionStorage.getItem("meshHelperZoom") || "{}");
+  } catch {}
+  if (k === 1 && !z.set) {
+    return;
+  }
+  const n = ++zoomRequestId;
+  pendingZoom = Math.abs(k - zoomFactor) > 0.005 ? { k, w: realWidth() } : null;
+  const got = e => {
+    let d;
+    try {
+      d = JSON.parse(e.detail);
+    } catch {
+      return;
+    }
+    if (d.n !== n) {
+      return;
+    }
+    removeEventListener("meshHelperFitted", got);
+    zoomAnsweredId = n;
+    if (d.err || !(d.set > 0)) {
+      zoomUnavailable = !!d.err;
+      pendingZoom = null;
+      return showPanelNow();
+    }
+    try {
+      k === 1
+        ? sessionStorage.removeItem("meshHelperZoom")
+        : sessionStorage.setItem(
+            "meshHelperZoom",
+            JSON.stringify({
+              base: d.base,
+              set: d.set,
+              d: devicePixelRatio / (pendingZoom ? zoomFactor : d.set / d.base),
+            }),
+          );
+    } catch {}
+    const end = () => {
+      if (n !== zoomRequestId) {
+        return;
+      }
+      const kk = d.set / d.base;
+      const same = Math.abs(kk - zoomFactor) < 0.005;
+      pendingZoom = null;
+      zoomFactor = kk;
+      if (!same) {
+        dockedWidth = -1;
+        dockPanel();
+      }
+      showPanelNow();
+    };
+    if (pendingZoom) {
+      pendingZoom.k = d.set / d.base;
+      if (!onZoomApplied()) {
+        return setTimeout(() => {
+          if (pendingZoom) {
+            end();
+          }
+        }, 300);
+      }
+    }
+    end();
+  };
+  addEventListener("meshHelperFitted", got);
+  dispatchEvent(new CustomEvent("meshHelperFit", { detail: JSON.stringify({ n, k, base: z.base, set: z.set }) }));
+  // при загрузке страницы мостик может ещё не проснуться, а браузер сбросить масштаб: переспросим
+  setTimeout(() => {
+    if (n !== zoomRequestId || zoomRetries > 5) {
+      return;
+    }
+    if (zoomAnsweredId !== n || (n === 1 && k < 1)) {
+      zoomRetries++;
+      removeEventListener("meshHelperFitted", got);
+      requestedZoom = null;
+      dockPanel();
+    }
+  }, 700);
+}
+
+/** Расставить панель и страницу. w — ширина, пока тянут край. */
+function dockPanel(w, quiet) {
+  const b = document.body;
+  const st = settings.get();
+  const pos = st.pos;
+  const side = !st.nodock && isWideScreen() && !isGuestPage();
+  const full = side && !pos;
+  const x = ui.box.style;
+  const H = realHeight();
+  if (!b) {
+    return;
+  }
+  if (!w) {
+    requestZoom();
+  }
+  x.zoom = ui.tab.style.zoom = String(1 / zoomFactor); // внутри помощника все размеры — «настоящие», до уменьшения
+  ui.box.classList.toggle("side", full);
+  ui.grip.hidden = !full;
+  ui.tab.style.bottom = Math.max(8, Math.min(H - 190, st.tabY === undefined ? 110 : st.tabY)) + "px";
+  const pw = w || panelWidth();
+  if (full) {
+    x.left = x.top = x.maxHeight = x.right = "";
+    x.width = pw + "px";
+    x.height = H + "px";
+  } else {
+    const bw = Math.min(PANEL_WIDTH, realWidth() - 24);
+    const top = pos ? Math.max(0, Math.min(H - 120, pos[1])) : 72;
+    x.width = x.height = "";
+    x.left = pos ? Math.max(0, Math.min(realWidth() - bw, pos[0])) + "px" : "";
+    x.right = pos ? "auto" : "";
+    x.top = top + "px";
+    x.maxHeight = H - top - 12 + "px";
+  }
+  const off = panelVisible && full ? pw : 0;
+  if (dockedWidth === off && (!off || b.style.width)) {
+    return;
+  }
+  if (off) {
+    const c = getComputedStyle(b);
+    const mg = parseFloat(c.marginLeft) || 0;
+    b.style.setProperty("width", `calc(100% - ${off / zoomFactor + mg}px)`, "important");
+    b.style.setProperty("min-width", "0", "important");
+  } else {
+    b.style.removeProperty("width");
+    b.style.removeProperty("min-width");
+  }
+  dockedWidth = off;
+  updateSiteMenuSoon();
+  squeezeOverlays(true);
+  if (!w && !quiet) {
+    setTimeout(() => dispatchEvent(new Event("resize")), 0);
+  }
+}
+
+addEventListener("resize", e => {
+  if (ui && e.isTrusted && !onZoomApplied()) {
+    dockPanel();
+  }
+});
+
+// ===== src/page/mesh-page/site-menu.js =====
+/**
+ * Левое меню МЭШ: складываем его, пока открыта панель, и возвращаем потом.
+ */
+
+// Синее меню МЭШ слева: пока открыт Журнальчик, складываем его в полоску значков его же кнопкой, потом возвращаем.
+// Открыла меню сама — не трогаем. Кнопку ищем по месту: правый верхний угол меню, без текста и без ссылки
+const siteMenu = { on: false, mine: false, keep: false, tries: 0, at: 0, tap: 0, px: 999, py: 0, note: "не искала" };
+
+/** elementFromPoint, который заглядывает в Shadow DOM. */
+const deepElementFromPoint = (x, y) => {
+  let e = document.elementFromPoint(x, y);
+  while (e && e.shadowRoot && e !== ui.host) {
+    const d = e.shadowRoot.elementFromPoint(x, y);
+    if (!d || d === e) {
+      break;
+    }
+    e = d;
+  }
+  return e;
+};
+
+const parentThroughShadow = e =>
+  e.parentElement || (e.getRootNode() instanceof ShadowRoot ? e.getRootNode().host : null);
+
+/** Найти меню; strip — искать сложенную полоску. */
+function findSiteMenu(strip) {
+  for (const y of [0.5, 0.35, 0.7]) {
+    let hit = null;
+    for (
+      let e = deepElementFromPoint(strip ? 12 : 90, innerHeight * y);
+      e && e !== document.body;
+      e = parentThroughShadow(e)
+    ) {
+      const q = e.getBoundingClientRect();
+      if (
+        q.left > -3 &&
+        q.left < 4 &&
+        q.height > innerHeight * 0.45 &&
+        (strip ? q.width > 28 && q.width < 120 : q.width > 160 && q.width < 400)
+      ) {
+        hit = e;
+      }
+    }
+    if (
+      hit &&
+      (strip ||
+        /расписание|рабочий стол|мои инструменты/i.test(
+          (hit.textContent || "") + (hit.shadowRoot ? hit.shadowRoot.textContent : ""),
+        ))
+    ) {
+      return hit;
+    }
+  }
+  return null;
+}
+
+/** Найти кнопку, которая складывает меню. */
+function findSiteMenuButton(box, strip) {
+  const q = box.getBoundingClientRect();
+  const xs = strip
+    ? [q.width / 2, q.width / 2 - 7, q.width / 2 + 7]
+    : [36, 30, 42, 24, 48, 18, 54, 60].map(d => q.width - d);
+  let top = null;
+  for (let y = Math.max(0, q.top) + 3; y < Math.max(0, q.top) + 170; y += 4) {
+    for (const x of xs) {
+      const e = deepElementFromPoint(q.left + x, y);
+      if (!e) {
+        continue;
+      }
+      let link = false;
+      let inside = false;
+      for (let a = e; a; a = parentThroughShadow(a)) {
+        if (a === box) {
+          inside = true;
+          break;
+        }
+        if (/^(A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) {
+          link = true;
+        }
+      }
+      if (!inside) {
+        continue;
+      }
+      if (top === null) {
+        top = y;
+      }
+      if (strip && y > top + 34) {
+        return null;
+      }
+      const w = e.getBoundingClientRect();
+      if (e === box || link || w.width > 60 || w.height > 60 || w.width < 3 || (e.textContent || "").trim()) {
+        continue;
+      }
+      return e;
+    }
+  }
+  return null;
+}
+
+const simulateClick = e =>
+  ["pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(t =>
+    e.dispatchEvent(
+      new (t.startsWith("pointer") ? PointerEvent : MouseEvent)(t, {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        view: window,
+        button: 0,
+      }),
+    ),
+  );
+
+/**
+ * Меню складывается сразу, а не тянется: иначе МЭШ на каждом шаге заново раскладывает журнал и страница прыгает.
+ * Не ноль, а 1 мс: МЭШ может ждать конца анимации.
+ */
+function skipMenuAnimation(box) {
+  const roots = new Set([document.head]);
+  for (let e = box; e; e = parentThroughShadow(e)) {
+    if (e.shadowRoot) {
+      roots.add(e.shadowRoot);
+    }
+    if (e.getRootNode() instanceof ShadowRoot) {
+      roots.add(e.getRootNode());
+    }
+  }
+  for (const root of roots) {
+    const style = document.createElement("style");
+    style.textContent =
+      "*,*::before,*::after{transition-duration:1ms!important;transition-delay:0s!important;" +
+      "animation-duration:1ms!important;animation-delay:0s!important}";
+    root.append(style);
+    setTimeout(() => style.remove(), 700);
+  }
+}
+
+/** Сложить или вернуть меню, если пора. */
+function updateSiteMenu() {
+  if (!ui || showTimer || pendingZoom) {
+    return;
+  }
+  const on = panelVisible && dockedWidth > 0 && !settings.get().nomenu;
+  const now = performance.now();
+  if (on !== siteMenu.on) {
+    siteMenu.on = on;
+    siteMenu.keep = false;
+    siteMenu.tries = 0;
+    siteMenu.at = 0;
+  }
+  if (!on && !siteMenu.mine) {
+    return;
+  }
+  if (now - siteMenu.at < 1200) {
+    return;
+  }
+  const box = findSiteMenu(false);
+  if (!on) {
+    siteMenu.mine = false;
+    if (box) {
+      return;
+    }
+    const st = findSiteMenu(true);
+    const b = st && findSiteMenuButton(st, true);
+    if (b) {
+      skipMenuAnimation(st);
+      simulateClick(b);
+    }
+    return;
+  }
+  if (!box) {
+    if (now - siteMenu.tap > 3000) {
+      siteMenu.keep = false;
+    }
+    return;
+  }
+  if (siteMenu.tap && now - siteMenu.tap < 3000) {
+    siteMenu.keep = true;
+    siteMenu.mine = false;
+  }
+  const q = box.getBoundingClientRect();
+  if (siteMenu.keep || siteMenu.tries > 2 || (siteMenu.px < q.right && siteMenu.py > q.top)) {
+    return;
+  }
+  const b = findSiteMenuButton(box, false);
+  siteMenu.tries++;
+  siteMenu.at = now;
+  siteMenu.note =
+    `меню ${Math.round(q.width)}×${Math.round(q.height)}, попытка ${siteMenu.tries}: ` +
+    (b
+      ? "нажала " +
+        [b, parentThroughShadow(b), parentThroughShadow(parentThroughShadow(b) || b)]
+          .filter(Boolean)
+          .map(e => e.tagName.toLowerCase() + "." + String(e.getAttribute("class") || "").slice(0, 60))
+          .join(" < ")
+      : "кнопку не нашла");
+  if (b) {
+    siteMenu.mine = true;
+    skipMenuAnimation(box);
+    simulateClick(b);
+  }
+}
+
+addEventListener(
+  "pointermove",
+  e => {
+    siteMenu.px = e.clientX;
+    siteMenu.py = e.clientY;
+  },
+  { capture: true, passive: true },
+);
+
+addEventListener(
+  "pointerdown",
+  e => {
+    if (!e.isTrusted) {
+      return;
+    }
+    siteMenu.px = e.clientX;
+    siteMenu.py = e.clientY;
+    if (e.clientX > 400) {
+      return;
+    }
+    const wide = findSiteMenu(false);
+    const strip = !wide && findSiteMenu(true);
+    if (e.clientX < 120 && strip) {
+      siteMenu.tap = performance.now();
+    }
+    // учитель сам нажал на верх меню, где кнопка «сложить»: пусть тоже не прыгает
+    const box = wide || strip;
+    if (box && dockedWidth > 0 && e.clientY < Math.max(0, box.getBoundingClientRect().top) + 60) {
+      skipMenuAnimation(box);
+    }
+  },
+  true,
+);
+
+const updateSiteMenuSoon = () =>
+  [0, 150, 500].forEach(t =>
+    setTimeout(() => {
+      try {
+        updateSiteMenu();
+      } catch (e) {
+        siteMenu.note = String(e.stack);
+      }
+    }, t),
+  );
+
+// ===== src/page/mesh-page/site-overlays.js =====
+/**
+ * Окна МЭШ поверх страницы: ужимаем, чтобы панель их не закрывала.
+ */
+
+// Окна МЭШ «поверх страницы» (урок, ДЗ) не знают про панель и уходят под неё: ужимаем их так же, как страницу
+const squeezedElements = new Map();
+
+/**
+ * Небольшие окошки у клетки журнала (отметка, итог): МЭШ ставит их рядом с клеткой и не знает, что справа панель.
+ * Сдвигаем влево целиком. Сдвиг каждый раз считаем заново: МЭШ двигает то же окошко к другой клетке.
+ */
+const shiftedPopovers = new Set();
+
+function shiftPopovers() {
+  shiftedPopovers.forEach(e => e.style.removeProperty("translate"));
+  shiftedPopovers.clear();
+  if (!(dockedWidth > 0)) {
+    return;
+  }
+  const lim = innerWidth - dockedWidth / zoomFactor;
+  const found = new Set();
+  for (let y = 0.04; y < 1; y += 0.06) {
+    for (const under of document.elementsFromPoint(lim + 4, innerHeight * y)) {
+      let popover = null;
+      for (let e = under; e && e !== document.body; e = e.parentElement) {
+        if (squeezedElements.has(e)) {
+          popover = null; // внутри большого окна, его ужимаем отдельно
+          break;
+        }
+        const q = e.getBoundingClientRect();
+        const floating = /^(absolute|fixed)$/.test(getComputedStyle(e).position);
+        if (floating && q.width > 60 && q.width < lim * 0.6 && q.left < lim && q.right > lim + 1) {
+          popover = e;
+        }
+      }
+      if (popover && popover !== ui.host && !popover.style.translate) {
+        found.add(popover);
+      }
+    }
+  }
+  for (const e of found) {
+    const q = e.getBoundingClientRect();
+    e.style.setProperty(
+      "translate",
+      `${-Math.round(Math.min(q.right - lim + 8, Math.max(0, q.left - 8)))}px 0`,
+      "important",
+    );
+    shiftedPopovers.add(e);
+  }
+}
+
+function squeezeOverlays(reset) {
+  squeezeWindows(reset);
+  shiftPopovers();
+}
+
+/** Большие окна поверх страницы. reset — вернуть прежние размеры и посчитать заново. */
+function squeezeWindows(reset) {
+  const put = (e, k, v) => {
+    const m = squeezedElements.get(e) || {};
+    if (!(k in m)) {
+      m[k] = [e.style.getPropertyValue(k), e.style.getPropertyPriority(k)];
+    }
+    squeezedElements.set(e, m);
+    e.style.setProperty(k, v, "important");
+  };
+  if (reset || !(dockedWidth > 0)) {
+    for (const [e, m] of squeezedElements) {
+      for (const [k, [v, i]] of Object.entries(m)) {
+        v ? e.style.setProperty(k, v, i) : e.style.removeProperty(k);
+      }
+    }
+    squeezedElements.clear();
+  }
+  if (!(dockedWidth > 0)) {
+    return;
+  }
+  for (const e of squeezedElements.keys()) {
+    if (!e.isConnected) {
+      squeezedElements.delete(e);
+    }
+  }
+  const off = dockedWidth / zoomFactor;
+  const lim = innerWidth - off;
+  for (let n = 0; n < 4; n++) {
+    const under = new Set();
+    for (const y of [0.08, 0.3, 0.5, 0.7, 0.92]) {
+      for (const x of [lim + 6, lim + off / 2, innerWidth - 8]) {
+        document.elementsFromPoint(x, innerHeight * y).forEach(e => under.add(e));
+      }
+    }
+    let did = 0;
+    for (const e of under) {
+      if (e === ui.host || e === document.body || e === document.documentElement || !e.style) {
+        continue;
+      }
+      const q = e.getBoundingClientRect();
+      const pos = getComputedStyle(e).position;
+      const out = pos === "fixed" || (pos === "absolute" && (!e.offsetParent || e.offsetParent === document.body));
+      if (q.right <= lim + 1 || q.height < innerHeight * 0.5) {
+        continue;
+      }
+      const m = squeezedElements.get(e) || {};
+      if (out && !("right" in m)) {
+        put(e, "right", off + "px");
+        if (q.left < lim - 200) {
+          put(e, "max-width", lim - Math.max(0, q.left) + "px");
+        }
+        did++;
+      } else if (
+        !out &&
+        q.width >= lim - 1 &&
+        !("max-width" in m) &&
+        [...squeezedElements.keys()].some(p => p !== e && p.contains(e))
+      ) {
+        put(e, "max-width", "100%");
+        put(e, "min-width", "0");
+        did++;
+      }
+    }
+    if (!did) {
+      break;
+    }
+  }
+  // Мелочи таких окон, которые МЭШ ставит по ширине экрана («Закрыть ✕»), сдвигаем влево вместе с соседями
+  const small = new Set();
+  for (const [w] of [...squeezedElements]) {
+    if (getComputedStyle(w).position !== "fixed") {
+      continue;
+    }
+    const root = w.parentElement && w.parentElement !== document.body ? w.parentElement : w;
+    const all = root.getElementsByTagName("*");
+    if (all.length > 4000) {
+      continue;
+    }
+    for (const e of all) {
+      if (!e.style || e === ui.host || squeezedElements.has(e)) {
+        continue;
+      }
+      const q = e.getBoundingClientRect();
+      const top = q.top < 70 && q.left > lim - 220 && (w.contains(e) || /^\s*закрыть/i.test(e.textContent || "")); // верхний угол окна: там «Закрыть», ему нужен запас
+      if (
+        q.right <= lim + (top ? -8 : 1) ||
+        !q.width ||
+        !q.height ||
+        q.width > 320 ||
+        q.height > 90 ||
+        q.left >= innerWidth
+      ) {
+        continue;
+      }
+      let a = e.parentElement;
+      let bad = false;
+      while (a && a !== document.body) {
+        if (small.has(a) || (!top && a !== w && /auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX))) {
+          bad = true;
+          break;
+        }
+        a = a.parentElement;
+      }
+      if (!bad) {
+        small.add(e);
+      }
+    }
+  }
+  const fam = new Map();
+  for (const e of small) {
+    fam.set(e.parentElement, Math.max(fam.get(e.parentElement) || 0, e.getBoundingClientRect().right));
+  }
+  for (const e of small) {
+    put(e, "translate", `${Math.round(lim - 14 - fam.get(e.parentElement))}px 0`);
+  }
+}
+
+let overlaysTimer = null;
+
+const squeezeOverlaysSoon = () => {
+  if (!(dockedWidth > 0) || overlaysTimer) {
+    return;
+  }
+  overlaysTimer = setTimeout(() => {
+    overlaysTimer = null;
+    squeezeOverlays();
+    setTimeout(() => squeezeOverlays(), 500);
+  }, 60);
+};
+
+// ===== src/page/panel/styles.js =====
+/**
+ * Стили панели. Сами правила в panel.css, сборка вставляет их сюда.
+ */
+
+const PANEL_CSS = `:host {
+  all: initial;
+}
+* {
+  box-sizing: border-box;
+  font:
+    14px/1.4 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.tab {
+  position: fixed;
+  right: 4px;
+  bottom: 110px;
+  touch-action: none;
+  z-index: 2147483646;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 44px;
+  box-sizing: border-box;
+  padding: 9px 0 14px;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  box-shadow: 0 4px 14px #1b233333;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.pill .nm {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.pill .bdg {
+  background: #fff;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 0 4px;
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 700;
+  max-width: 40px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.face {
+  display: block;
+  flex: none;
+}
+.tab:hover .pill {
+  background: #1e40af;
+  transform: translateX(-2px);
+}
+.tab:focus-visible {
+  outline: none;
+}
+.tab:focus-visible .pill {
+  outline: 3px solid #1b2333;
+  outline-offset: 2px;
+}
+.hwr {
+  min-height: 26px;
+  font-size: 13px;
+}
+.hwr button {
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.tm {
+  width: 96px !important;
+  flex: none;
+}
+.aut {
+  color: #1d4ed8;
+}
+.dim {
+  opacity: 0.5;
+  transition: opacity 0.1s 0.12s;
+}
+.days {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.days button {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-align: center;
+}
+.days button.arr {
+  flex: none;
+  width: 26px;
+}
+.days button.sel {
+  font-weight: 600;
+  background: #eaf0ff;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+.st.all .mode {
+  width: auto;
+  flex: none;
+  padding: 0 8px;
+  height: 30px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.st.all .mode.pointMode {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #fff;
+  font-weight: 600;
+}
+.st.all .mode.postponeMode {
+  background: #b45309;
+  border-color: #b45309;
+  color: #fff;
+  font-weight: 600;
+}
+.dc {
+  border: 1px solid #cfd6e4;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dc.sub {
+  border-left-color: #94a3b8;
+}
+.dc.empty {
+  border-color: #d9a05b;
+}
+.dc.empty .dn {
+  color: #8a4b06;
+  font-weight: 600;
+}
+.dr {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 0;
+  padding: 7px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.dr b {
+  font-weight: 600;
+}
+.dr .one {
+  flex: 1;
+}
+.dn {
+  font-size: 13px;
+}
+.dc .hwr {
+  padding: 0 10px 7px;
+}
+.dc .card {
+  border: 0;
+  border-top: 1px solid #e4e8f0;
+  border-radius: 0;
+}
+.top {
+  position: relative;
+}
+.top > .cal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  z-index: 6;
+  background: #fff;
+  box-shadow: 0 10px 30px #1b233333;
+}
+.itg {
+  font-weight: 600;
+  min-width: 26px;
+  text-align: center;
+  border: 1px solid #9bd0ab;
+  background: #eef8f0;
+  color: #14532d;
+  border-radius: 6px;
+  margin-right: 4px;
+}
+.itg.bad {
+  border-color: #d9a05b;
+  background: #fff4dc;
+  color: #8a4b06;
+}
+.itg.no {
+  border: 1px dashed #9aa5ba;
+  background: #fff;
+  color: #5a6478;
+}
+.itw {
+  color: #8a4b06 !important;
+}
+.udc {
+  border-color: #1d4ed8;
+  background: #f5f8ff;
+}
+.udc .st .dd {
+  width: 158px !important;
+  flex: none;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+.udc .udon {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.udq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.udq span {
+  flex: 1;
+}
+.udq .dd {
+  width: 150px;
+  flex: none;
+  padding: 4px 6px;
+}
+.st button:disabled {
+  opacity: 0.45;
+}
+.warnb {
+  border-color: #b91c1c !important;
+  color: #b91c1c;
+}
+.spare {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 8px 9px;
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+}
+.tab.due .pill {
+  background: #b45309;
+}
+.tab.due:hover .pill {
+  background: #92400e;
+}
+.box.side {
+  right: 0;
+  top: 0;
+  max-height: none;
+  max-width: none;
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.box.side .bd {
+  flex: 1;
+}
+.grip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.grip:hover {
+  background: #1d4ed833;
+}
+.hd {
+  cursor: move;
+  user-select: none;
+}
+.hd button {
+  cursor: pointer;
+}
+.box {
+  position: fixed;
+  right: 12px;
+  top: 72px;
+  max-height: calc(100vh - 84px);
+  width: 404px;
+  z-index: 2147483647;
+  background: #fff;
+  color: #1b2333;
+  border: 1px solid #cfd6e4;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px #1b233340;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 12px;
+  border-bottom: 1px solid #e4e8f0;
+}
+.hd b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.bd {
+  padding: 8px 12px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #cfd6e4;
+  background: #fff;
+  color: #1b2333;
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+button:hover {
+  background: #f1f4fa;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+.ddi:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 1px;
+}
+.go {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+.go:hover {
+  background: #1e40af;
+}
+.on {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+.x {
+  border: 0;
+  padding: 4px 9px;
+  font-size: 17px;
+  line-height: 1;
+}
+textarea {
+  width: 100%;
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff;
+  color: #1b2333;
+}
+textarea {
+  resize: none;
+  height: 58px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.msg {
+  white-space: pre-wrap;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #e8f3ec;
+  color: #14532d;
+}
+.msg.warn {
+  background: #fff4dc;
+  color: #6b4300;
+}
+.msg.bad {
+  background: #fdecec;
+  color: #8a1c1c;
+}
+.card {
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.card.due {
+  border-color: #d9a05b;
+  background: #fff8ee;
+}
+.ln {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.g {
+  font-weight: 700;
+  font-size: 17px;
+  min-width: 24px;
+  text-align: right;
+  white-space: nowrap;
+}
+.g.cut {
+  color: #b91c1c;
+  font-size: 15px;
+}
+.s {
+  color: #5a6478;
+  font-size: 13px;
+}
+.st {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+  border-bottom: 1px solid #eef1f7;
+}
+.st span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cols button {
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+.cols button {
+  font-size: 12.5px;
+  padding: 3px 8px;
+}
+
+.cols .sel,
+.again.sel {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.again {
+  white-space: nowrap;
+}
+.st i {
+  font-style: normal;
+  color: #6b7488;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.bd,
+.ft .msg,
+pre,
+textarea {
+  scrollbar-width: none;
+}
+.bd::-webkit-scrollbar,
+.ft .msg::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  display: none;
+}
+.st.all {
+  border-bottom: 2px solid #dbe2ee;
+  padding-bottom: 4px;
+  color: #5a6478;
+}
+.st.all span {
+  text-align: right;
+  padding-right: 4px;
+}
+.st.all .again {
+  width: auto;
+  padding: 0 10px;
+}
+.st .gap {
+  width: 32px;
+  flex: none;
+}
+.sm b {
+  font-weight: 600;
+}
+.sm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1px;
+}
+.sm.empty {
+  background: #fff4dc;
+  border-color: #d9a05b;
+}
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav .day {
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+.nav .day[aria-expanded="true"] {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3f4a5e;
+  background: #e8ecf3;
+  border-radius: 6px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.subh {
+  color: #3f4a5e;
+}
+.sm.sub {
+  border-left: 4px solid #94a3b8;
+}
+.cal {
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.calh,
+.calf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.calh button {
+  width: 34px;
+  padding: 5px 0;
+}
+.calg {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.calg span {
+  text-align: center;
+  font-size: 12.5px;
+  color: #6b7488;
+}
+.calg button {
+  height: 38px;
+  padding: 3px 0 0;
+  border-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.calg button.none {
+  color: #8a93a6;
+}
+.calg button.now {
+  border-color: #1d4ed8;
+  font-weight: 700;
+}
+.calg button.sel {
+  background: #1d4ed8;
+  color: #fff;
+}
+.calg u {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  text-decoration: none;
+}
+.cal s {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.cal s.own {
+  background: #1d4ed8;
+}
+.cal s.sb {
+  background: #94a3b8;
+}
+.calg .sel s {
+  background: #fff;
+}
+.calf button {
+  padding: 5px 11px;
+}
+.les {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px !important;
+  white-space: nowrap;
+}
+.les b {
+  font-weight: 600;
+}
+.les {
+  overflow: hidden;
+}
+.les b,
+.les span:not(.one),
+.les em {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.range span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.range .date {
+  flex: none;
+  width: 94px;
+  padding: 6px 4px;
+  justify-content: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.range .date.blank {
+  color: #5a6478;
+}
+.dcal {
+  padding: 10px;
+}
+.dcal .calh {
+  margin-bottom: 8px;
+}
+.dcal .calg button {
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.range .gear {
+  padding: 4px 6px;
+}
+.calg button.free {
+  background: #e7f5ec;
+}
+.calg button.part {
+  background: linear-gradient(135deg, #e7f5ec 50%, transparent 50%);
+}
+.chips button {
+  padding: 5px 10px;
+}
+.chips .udon {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.dc > .why {
+  padding: 0 10px 7px;
+}
+.calg button.part.sel,
+.calg button.free.sel {
+  background: #1d4ed8;
+}
+.cal s.fr {
+  background: #a9d8b8;
+}
+.les span {
+  color: #5a6478;
+}
+.les .one {
+  font-size: 13px;
+  flex: 1;
+}
+.les.sub {
+  border-left: 4px solid #94a3b8;
+}
+.cols .plus {
+  border-style: dashed;
+  text-align: center;
+}
+.cnt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3f4a5e;
+  background: #eef1f7;
+  border-radius: 8px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.cnt.low {
+  color: #b91c1c;
+  background: #fdecec;
+}
+.cnt.fin {
+  color: #6b3a00;
+  background: #fdeccb;
+}
+.st button.kept {
+  border: 2px dashed #b45309;
+  color: #7a3d06;
+}
+.st button.kept.sel {
+  color: #fff;
+}
+.st button.mini {
+  width: auto;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+.tiny {
+  border: 1px solid #cfd6e4;
+  border-radius: 6px;
+  padding: 4px 6px;
+  text-align: center;
+  color: #1b2333;
+  background: #fff;
+}
+.cal .cols {
+  margin-top: 5px;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 12px 14px;
+}
+.scene b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.scene .s {
+  max-width: 290px;
+}
+.scene .go {
+  margin-top: 8px;
+}
+.buddy {
+  width: 286px;
+  max-width: 100%;
+  height: 187px;
+  display: block;
+}
+.buddy .bob {
+  transform-origin: 100px 128px;
+  animation: bob 1.6s ease-in-out infinite;
+}
+.buddy.sleep .bob {
+  animation: nap 3.4s ease-in-out infinite;
+}
+.buddy.rest .bob,
+.buddy.oops .bob {
+  animation: nap 3s ease-in-out infinite;
+}
+.buddy.work .tick {
+  stroke-dasharray: 14;
+  animation: tick 2.4s linear infinite;
+}
+.buddy.work .t1 {
+  animation-delay: 0.45s;
+}
+.buddy.work .t2 {
+  animation-delay: 0.9s;
+}
+.buddy.work .pen {
+  transform-origin: 142px 86px;
+  animation: pen 0.8s ease-in-out infinite;
+}
+.buddy .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+.buddy .zz {
+  animation: zz 3.4s ease-in-out infinite;
+}
+.buddy .z1 {
+  animation-delay: 0.5s;
+}
+.buddy .z2 {
+  animation-delay: 1s;
+}
+.buddy .twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.buddy .drift {
+  animation: drift 4s ease-in-out infinite;
+}
+.buddy .sway {
+  transform-origin: 45px 104px;
+  animation: sway 4.5s ease-in-out infinite;
+}
+.buddy .wave {
+  transform-origin: 142px 86px;
+  animation: pen 1.4s ease-in-out infinite;
+}
+.buddy .d1 {
+  animation-delay: -1.3s;
+}
+.buddy .d2 {
+  animation-delay: -2.6s;
+}
+.buddy .steam {
+  animation: steam 2.6s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+@keyframes nap {
+  50% {
+    transform: scaleY(0.975);
+  }
+}
+@keyframes tick {
+  0% {
+    stroke-dashoffset: 14;
+  }
+  18%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes pen {
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  40%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translate(3px, 6px);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide.fresh,
+  .buddy * {
+    animation: none !important;
+  }
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e4e8f0;
+  padding: 0 8px;
+}
+.tabs button {
+  flex: 1 1 auto;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 6px 4px 5px;
+  color: #5a6478;
+  white-space: nowrap;
+}
+.tabs .sel {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+  font-weight: 600;
+}
+.tabs i {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: #b45309;
+  border-radius: 8px;
+  padding: 1px 6px;
+  margin-left: 5px;
+}
+.onn {
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+.gear {
+  border: 0;
+  color: #5a6478;
+  padding: 5px 8px;
+}
+.hd .row {
+  gap: 2px;
+}
+.h2 {
+  font-weight: 600;
+  margin-top: 4px;
+}
+.seg {
+  display: flex;
+}
+.seg button {
+  flex: 1;
+  border-radius: 0;
+  padding: 6px 4px;
+  font-size: 13px;
+  margin-left: -1px;
+  white-space: nowrap;
+}
+.seg button:first-child {
+  border-radius: 8px 0 0 8px;
+  margin: 0;
+}
+.seg button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.seg .sel {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.seg .sel.keep {
+  background: #b45309;
+  border-color: #b45309;
+}
+.seg .sel.add {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+.note {
+  margin-top: 5px;
+}
+.st.all span {
+  text-align: left;
+}
+.lh {
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.lh small {
+  margin-left: auto;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.one {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.lh b {
+  white-space: nowrap;
+  flex: none;
+}
+.lh em {
+  flex: none;
+}
+.lh button {
+  flex: none;
+}
+.lh .s:not(.one) {
+  flex: none;
+}
+.grp .lh b,
+.card .lh b:not(.yes) {
+  min-width: 40px;
+}
+.yes {
+  color: #15803d;
+}
+.card.ok {
+  padding: 6px 11px;
+}
+.card.ok button {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.apart {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.apart button {
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.card.ok {
+  background: #f0f8f3;
+  border-color: #bfe0cb;
+}
+.hwt {
+  height: auto;
+  min-height: 52px;
+}
+.chk {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.chk span {
+  flex: 1;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 8px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lg {
+  border: 2px dashed #b91c1c;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 0 5px;
+  font-size: 12.5px;
+}
+.lg.k {
+  border-color: #b45309;
+  color: #7a3d06;
+}
+.un {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grp {
+  padding: 0;
+  gap: 0;
+}
+.grp > div {
+  padding: 0 11px 11px;
+}
+.gh {
+  border: 0;
+  background: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 8px;
+}
+.grp.lack {
+  border-left: 4px solid #d9a05b;
+}
+.stick {
+  position: sticky;
+  top: -8px;
+  z-index: 2;
+  background: #fff;
+  margin: -4px -12px -6px;
+  padding: 4px 12px 0;
+}
+.st small {
+  width: 18px;
+  color: #6b7488;
+  font-size: 12.5px;
+  text-align: right;
+  margin-right: 4px;
+  flex: none;
+}
+.st .off {
+  color: #6b7488;
+}
+.st:not(.all):hover {
+  background: #f1f5fd;
+}
+.nav input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: #fff;
+  color: #1b2333;
+  color-scheme: light;
+}
+.nav button {
+  min-width: 32px;
+  padding: 7px 4px;
+}
+.set {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.st button.ab.sel {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+.st button.ab.sel.up {
+  background: #fff;
+  border: 2px dashed #b91c1c;
+  color: #b91c1c;
+}
+.st button.wait {
+  background: #fde9b8;
+  border-color: #d9a05b;
+  color: #6b4300;
+}
+.st button {
+  width: 31px;
+  height: 29px;
+  padding: 0;
+  border-color: #e1e6f0;
+}
+.st button.sel {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+label.row {
+  flex-wrap: nowrap;
+}
+.cmd {
+  display: flex;
+  gap: 8px;
+}
+.cmd textarea {
+  flex: 1;
+  height: 40px;
+  line-height: 1.35;
+}
+.cmd button {
+  width: 44px;
+  padding: 0;
+  font-size: 17px;
+}
+.link {
+  border: 0;
+  padding: 4px 0;
+  color: #1d4ed8;
+  background: none;
+}
+.link:hover {
+  background: none;
+  text-decoration: underline;
+}
+[hidden] {
+  display: none !important;
+}
+pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  max-height: 180px;
+  overflow: auto;
+  background: #f6f8fc;
+  padding: 8px;
+  border-radius: 8px;
+  margin: 0;
+}
+.dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  text-align: left;
+  background: #fff;
+}
+.dd > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dd > small {
+  flex: none;
+  color: inherit;
+  opacity: 0.7;
+}
+.dd[aria-expanded="true"] {
+  border-color: #1d4ed8;
+}
+.ddl {
+  position: absolute;
+  z-index: 8;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 4px;
+  background: #fff;
+  color: #1b2333;
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #1b233333;
+}
+.ddi {
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.ddi:hover,
+.ddi:focus {
+  background: #f1f4fa;
+}
+.ddi.cur {
+  background: #eaf0ff;
+  color: #1d4ed8;
+}
+.st .done {
+  color: #166534;
+  background: #e7f5ec;
+  border-color: #bfe3cc;
+}
+.uded {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 10px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #cfd6e4;
+  border-radius: 8px;
+}
+.uded .udq b {
+  flex: 1;
+}
+.scene .row > button {
+  margin-top: 0;
+}
+.st button.dot,
+.lg.d {
+  background: #ede9fe;
+  border: 2px solid #8b5cf6;
+  color: #5b21b6;
+  font-weight: 700;
+}
+.cnt.dot {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.st i.soon {
+  color: #b45309;
+  font-weight: 600;
+}
+.row > .dd.date {
+  flex: none;
+  width: 104px;
+  justify-content: center;
+}
+.ftb button:not(.un) {
+  flex: none;
+}
+.st button.cnt.dot {
+  width: auto;
+  height: 24px;
+  padding: 0 6px;
+  border-width: 1px;
+  font-size: 12.5px;
+}
+.st.closing {
+  background: #f5f3ff;
+}
+.st button.hold {
+  background: linear-gradient(#1e3a8a, #1e3a8a) left / 0 100% no-repeat #1d4ed8;
+  animation: hold var(--hold) linear forwards;
+}
+@keyframes hold {
+  to {
+    background-size: 100% 100%;
+  }
+}
+.msg.sum {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: normal;
+}
+.st button.cnt:not(.dot) {
+  width: auto;
+  height: 21px;
+  padding: 0 6px;
+  border: 0;
+  font-weight: 600;
+}
+.st button.cnt:not(.dot):hover {
+  text-decoration: underline;
+}
+.nav .hwb {
+  flex: none;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+.nav .hwb.ok {
+  color: #15803d;
+}
+.nav .hwb[aria-expanded="true"] {
+  border-color: #1d4ed8;
+}
+.tabs i.hot {
+  background: #b91c1c;
+}
+.sec {
+  border: 1px solid #d5dbe8;
+  border-radius: 8px;
+}
+.sech {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  text-align: left;
+}
+.sech b {
+  flex: none;
+  font-weight: 600;
+}
+.sech .one {
+  flex: 1;
+  text-align: right;
+}
+.sech small {
+  margin-left: auto;
+  color: #5a6478;
+}
+.secb {
+  padding: 8px 12px 12px;
+}
+.tm.wide {
+  width: 118px !important;
+}
+.st i.vis {
+  min-width: 26px;
+  text-align: right;
+}
+.st.all .noh {
+  width: 31px;
+  flex: none;
+  padding: 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-style: normal;
+}
+.how {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  line-height: 1.45;
+}
+.how b {
+  font-weight: 600;
+}
+.legend .oth {
+  color: #5a6478;
+  font-weight: 600;
+}
+.hd .row {
+  flex-wrap: nowrap;
+}
+.hd .row button {
+  white-space: nowrap;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.ft {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border-top: 1px solid #e4e8f0;
+  background: #f7f9fc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ft[hidden] {
+  display: none;
+}
+.ft.bare {
+  height: 0;
+  border: 0;
+}
+.say {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #5a6478;
+}
+.say.ok {
+  color: #14532d;
+}
+.say.tip {
+  color: #1b2333;
+}
+.ftb {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  max-width: 65%;
+  gap: 4px;
+}
+.ftb button {
+  border: 0;
+  background: none;
+  padding: 5px 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #1d4ed8;
+}
+.ftb .un {
+  min-width: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ftb .link,
+.ftb .un.short,
+.ftb .again {
+  flex: none;
+}
+.ftb .again {
+  font-size: 15px;
+  line-height: 1;
+}
+.ft .bub {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  max-height: 240px;
+  overflow: auto;
+  box-shadow: 0 6px 24px #1b233333;
+}
+/* под последней строкой остаётся место, чтобы её можно было вытащить из-под сообщения; список не сдвигается */
+.box:has(.ft .bub) .bd::after {
+  content: "";
+  flex: none;
+  height: 130px;
+}
+.bubt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.bubt span {
+  flex: 1;
+}
+.bubt .x {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+}
+.bub .row {
+  margin-top: 8px;
+}
+.wait {
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  height: 42px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.les small {
+  font-size: 17px;
+  line-height: 1;
+  color: #1d4ed8;
+}
+.les .date {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.dc.now {
+  background: #f3f6ff;
+}
+.dr {
+  background: none;
+}
+em.live {
+  color: #1d4ed8;
+  background: #dfe8ff;
+}
+.les .one {
+  text-align: left;
+}
+.dd.tm.wide,
+.tm.wide {
+  width: auto;
+  min-width: 160px;
+  flex: none;
+}
+/* в одну строку: после выбора список учеников остаётся на месте */
+.cols.ask {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.cols.ask button {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cols.ask .plus {
+  flex: none;
+}
+.cols.ask span {
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.gh .lh b,
+.dr > .s:last-child {
+  font-weight: 600;
+}
+.dr > .s:last-child {
+  color: #1d4ed8;
+}
+/* с ДЗ всё решено: кнопка тихая, заметной остаётся только у незаданных */
+.dc .hwr .link {
+  padding: 3px 0;
+}
+.lgrp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* рамка внутри рамки не нужна: хватает линии сверху */
+.card .card {
+  border: 0;
+  border-top: 1px solid #e4e8f0;
+  border-radius: 0;
+  padding: 9px 0 0;
+  background: none;
+}
+.itg.blank {
+  visibility: hidden;
+}
+.nav .les + button {
+  padding: 7px 10px;
+}
+/* Ровные столбцы: строки берут ширину столбцов у всей таблицы */
+.tbl {
+  display: grid;
+  column-gap: 8px;
+}
+.tbl > .st,
+.tbl > .th {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 0 8px;
+  align-items: center;
+}
+.tbl > .st {
+  min-height: 30px;
+  padding: 3px 0;
+  border-bottom: 1px solid #e4e8f0;
+}
+.tbl > .th {
+  padding: 0 0 3px;
+  font-size: 12px;
+  color: #6b7488;
+}
+.tbl > .under {
+  grid-column: 1 / -1;
+}
+.td {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.td.wide {
+  justify-content: flex-start;
+}
+.td > * {
+  margin: 0 !important;
+}
+.td:last-child {
+  justify-content: center;
+}
+.tbl .cnt,
+.tbl .itg {
+  box-sizing: border-box;
+  min-width: 26px;
+  text-align: center;
+}
+.td:last-child > .cnt:only-child,
+.udc .td:last-child > .mini {
+  width: 100%;
+}
+/* в списке урока и в списке дня столбцы тоже стоят ровно */
+.st > .cnt:not(.dot):not(.fin) {
+  box-sizing: border-box;
+  min-width: 36px;
+  text-align: center;
+}
+.dr > b:first-child {
+  min-width: 54px;
+}
+.dn.abs {
+  min-width: 30px;
+  text-align: right;
+}
+/* «Дела»: строка, а по нажатию на неё сбоку выезжают кнопки */
+.deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e4e8f0;
+  overflow: hidden;
+}
+.deal > button:not(.dealt),
+.slide button {
+  flex: none;
+  padding: 5px 11px;
+}
+.dealt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.deal.open .dealt {
+  background: #f1f5fd;
+}
+.dealt b {
+  flex: none;
+  min-width: 42px;
+  font-weight: 600;
+}
+.dealt span {
+  min-width: 0;
+}
+.dealt small {
+  display: block;
+  font-size: 12.5px;
+  color: #5a6478;
+}
+.slide {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+.slide.fresh {
+  animation: slide-in 0.18s ease-out;
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.deal .under {
+  flex: 0 0 100%;
+  padding: 4px 0;
+}
+.buddy .swing {
+  transform-origin: 100px 40px;
+  animation: hammock 4.5s ease-in-out infinite;
+}
+@keyframes hammock {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+.itg.code {
+  border-color: #e0b97c;
+  background: #fdeccb;
+  color: #6b3a00;
+  padding: 0 4px;
+}
+`;
+
+// ===== src/page/panel/dropdown.js =====
+/**
+ * Выпадающий список в стиле панели вместо <select>, который браузер не даёт оформить.
+ *
+ * Кнопка списка пересоздаётся при каждой render(), поэтому раскрытый список живёт отдельно, прямо в .box,
+ * и находит свою кнопку по подписи (aria-label). Клавиши: стрелки, Home, End, Enter, Esc и первые буквы.
+ */
+
+/** Раскрытый список: { label, node, top } или null. top — где была кнопка при открытии. */
+let openedDropdown = null;
+
+const dropdownButton = label => [...ui.box.querySelectorAll(".dd")].find(b => b.getAttribute("aria-label") === label);
+
+/** Закрыть список. focus — вернуть фокус на кнопку. */
+function closeDropdown(focus) {
+  if (!openedDropdown) {
+    return;
+  }
+  const { label, node } = openedDropdown;
+  openedDropdown = null;
+  node.remove();
+  const button = dropdownButton(label);
+  if (button) {
+    button.setAttribute("aria-expanded", "false");
+    focus && button.focus();
+  }
+}
+
+/** Панель прокрутили: если кнопка уехала из-под списка, закрываем его. */
+function onPanelScroll() {
+  const button = openedDropdown && dropdownButton(openedDropdown.label);
+  if (button && Math.abs(button.getBoundingClientRect().top - openedDropdown.top) > 2) {
+    closeDropdown();
+  }
+}
+
+/** После render(): кнопка новая, а если её больше нет, список закрываем. */
+function refreshDropdown() {
+  if (!openedDropdown) {
+    return;
+  }
+  const button = dropdownButton(openedDropdown.label);
+  if (button && !button.disabled && !ui.box.hidden) {
+    button.setAttribute("aria-expanded", "true");
+  } else {
+    closeDropdown();
+  }
+}
+
+/** Поставить список под кнопкой или над ней, где больше места, не выходя за панель. */
+function placeDropdown(node, button, minWidth) {
+  const gap = 4;
+  node.style.cssText = "left:0;top:0;width:100px";
+  const scale = node.getBoundingClientRect().width / 100 || 1; // панель увеличена, когда вкладка уменьшена
+  const box = ui.box.getBoundingClientRect();
+  const at = button.getBoundingClientRect();
+  const boxWidth = box.width / scale;
+  const boxHeight = box.height / scale;
+  const top = (at.top - box.top) / scale;
+  const bottom = (at.bottom - box.top) / scale;
+  const width = Math.min(Math.max(at.width / scale, minWidth), boxWidth - 16);
+  const left = Math.max(8, Math.min((at.left - box.left) / scale, boxWidth - width - 10));
+  node.style.cssText = `left:${left}px;top:0;width:${width}px`;
+  const height = node.scrollHeight + 2;
+  const below = boxHeight - bottom - gap - 8;
+  const above = top - gap - 8;
+  const down = height <= below || below >= above;
+  const max = Math.min(height, down ? below : above);
+  node.style.cssText = `left:${left}px;width:${width}px;max-height:${max}px;top:${down ? bottom + gap : top - gap - max}px`;
+}
+
+/** Показать всплывающую карточку у кнопки. Открытая раньше закрывается. */
+function openPopup(node, button, label, minWidth) {
+  closeDropdown();
+  ui.box.append(node);
+  openedDropdown = { label, node, top: button.getBoundingClientRect().top };
+  placeDropdown(node, button, minWidth);
+  button.setAttribute("aria-expanded", "true");
+}
+
+/** Раскрыть список. */
+function openDropdown(button, options, value, on, label) {
+  const items = options.map(([v, text]) =>
+    el(
+      "div",
+      {
+        role: "option",
+        tabIndex: -1,
+        className: "ddi" + (String(v) === String(value) ? " cur" : ""),
+        "aria-selected": String(String(v) === String(value)),
+        "data-value": String(v),
+        onclick: () => {
+          closeDropdown();
+          on(String(v));
+          const next = dropdownButton(label);
+          next && next.focus();
+        },
+      },
+      el("span", {}, text),
+    ),
+  );
+  let typed = "";
+  let typedAt = 0;
+  const node = el(
+    "div",
+    {
+      role: "listbox",
+      className: "ddl",
+      "aria-label": label,
+      onkeydown: e => {
+        const k = items.indexOf(ui.root.activeElement);
+        const go = n => items[Math.max(0, Math.min(items.length - 1, n))].focus();
+        const moves = {
+          ArrowDown: () => go(k + 1),
+          ArrowUp: () => go(k - 1),
+          Home: () => go(0),
+          End: () => go(items.length - 1),
+          Escape: () => closeDropdown(true),
+          Tab: () => closeDropdown(true),
+          Enter: () => items[k] && items[k].click(),
+          " ": () => items[k] && items[k].click(),
+        };
+        if (moves[e.key]) {
+          e.preventDefault();
+          moves[e.key]();
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.altKey) {
+          typed = Date.now() - typedAt < 900 ? typed + e.key.toLowerCase() : e.key.toLowerCase();
+          typedAt = Date.now();
+          const hit = items.find(x => x.textContent.toLowerCase().startsWith(typed));
+          hit && hit.focus();
+        }
+      },
+    },
+    items,
+  );
+  openPopup(node, button, label, 190);
+  (items.find(x => x.classList.contains("cur")) || items[0]).focus();
+}
+
+/**
+ * Выпадающий список. options: [[значение, подпись]], on получает значение строкой.
+ * label — подпись для чтения с экрана, на экране должна быть одна такая.
+ */
+function selectBox(options, value, on, label, tip) {
+  const [, text] = options.find(([v]) => String(v) === String(value)) || options[0] || ["", ""];
+  const button = el(
+    "button",
+    {
+      type: "button",
+      role: "combobox",
+      className: "dd",
+      "aria-label": label,
+      "aria-haspopup": "listbox",
+      "aria-expanded": "false",
+      "data-value": String(value),
+      title: tip || label,
+      disabled: state.busy,
+      onclick: e => {
+        e.preventDefault();
+        if (openedDropdown && openedDropdown.label === label) {
+          closeDropdown(true);
+        } else {
+          openDropdown(e.currentTarget, options, value, on, label);
+        }
+      },
+      onkeydown: e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          e.currentTarget.click();
+        }
+      },
+    },
+    el("span", {}, text),
+    el("small", { "aria-hidden": "true" }, "▾"),
+  );
+  return button;
+}
+
+// Щелчок мимо, прокрутка и смена размера закрывают список
+addEventListener(
+  "pointerdown",
+  e => {
+    const path = e.composedPath();
+    if (openedDropdown && !path.includes(openedDropdown.node) && !path.includes(dropdownButton(openedDropdown.label))) {
+      closeDropdown();
+    }
+  },
+  true,
+);
+addEventListener("resize", () => closeDropdown());
+
+// ===== src/page/panel/pupil-table.js =====
+/**
+ * Список с ровными столбцами: ширину столбца задаёт самая длинная ячейка, поэтому числа и кнопки стоят друг под другом.
+ */
+
+const AVERAGE_COLUMN = { text: "ср.", title: "Средний балл за период" };
+
+/**
+ * columns: подписи столбцов, строкой или { text, title } с пояснением при наведении; { wide } — столбец с именем, он забирает свободное место.
+ * rows: [{ cells, after }] — ячейки по числу столбцов; after — что показать под строкой во всю ширину.
+ */
+function pupilTable(columns, rows) {
+  const label = c => (typeof c === "string" ? c : c.text || "");
+  const cell = (x, k) => el("div", { className: columns[k].wide ? "td wide" : "td" }, x);
+  return el(
+    "div",
+    {
+      className: "tbl",
+      style: `grid-template-columns:${columns.map(c => (c.wide ? "minmax(0,1fr)" : "auto")).join(" ")}`,
+    },
+    columns.some(label) &&
+      el(
+        "div",
+        { className: "th" },
+        columns.map((c, k) => cell(label(c) && el("span", { title: c.title || "" }, label(c)), k)),
+      ),
+    rows.map(({ cells, after }) => [
+      el("div", { className: "st" }, cells.map(cell)),
+      after && el("div", { className: "under" }, after),
+    ]),
+  );
+}
+
+// ===== src/page/panel/date-picker.js =====
+/**
+ * Выбор даты в стиле панели вместо <input type="date">, календарь которого рисует браузер.
+ * Раскрытый календарь — такая же всплывающая карточка, как у списков (dropdown.js): те же места, Esc и щелчок мимо.
+ */
+
+/** «2026-09-01» → «01.09.2026». */
+const dateLabel = day => day.split("-").reverse().join(".");
+
+/**
+ * Кнопка с датой. value — «ГГГГ-ММ-ДД» или "", on получает новую дату,
+ * near — какой месяц открыть, если даты ещё нет.
+ */
+function dateBox(value, on, label, near) {
+  return el(
+    "button",
+    {
+      type: "button",
+      className: "dd date" + (value ? "" : " blank"),
+      "aria-label": label,
+      "aria-haspopup": "dialog",
+      "aria-expanded": "false",
+      "data-value": value,
+      title: label,
+      onclick: e => {
+        e.preventDefault();
+        if (openedDropdown && openedDropdown.label === label) {
+          closeDropdown(true);
+        } else {
+          openDatePicker(e.currentTarget, value, on, label, near);
+        }
+      },
+    },
+    value ? dateLabel(value) : "Выбрать",
+  );
+}
+
+/** Раскрыть календарь под кнопкой. */
+function openDatePicker(button, value, on, label, near) {
+  let month = (value || near || today()).slice(0, 7);
+  const node = el("div", { role: "dialog", className: "ddl dcal", "aria-label": label });
+  const focusDay = day => {
+    if (day.slice(0, 7) !== month) {
+      month = day.slice(0, 7);
+      fill();
+    }
+    node.querySelector(`[data-date="${day}"]`).focus();
+  };
+  const turn = by => {
+    month = shiftMonth(month, by);
+    fill();
+    node.querySelector(by < 0 ? ".prev" : ".next").focus();
+  };
+
+  function fill() {
+    const [y, m] = month.split("-").map(Number);
+    const first = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const count = new Date(y, m, 0).getDate();
+    const title = new Date(y, m - 1, 1).toLocaleDateString("ru-RU", { month: "long" });
+    node.replaceChildren(
+      el(
+        "div",
+        { className: "calh" },
+        el("button", { className: "prev", "aria-label": "Предыдущий месяц", onclick: () => turn(-1) }, "‹"),
+        el("b", {}, `${title[0].toUpperCase()}${title.slice(1)} ${y}`),
+        el("button", { className: "next", "aria-label": "Следующий месяц", onclick: () => turn(1) }, "›"),
+      ),
+      el(
+        "div",
+        { className: "calg" },
+        ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(d => el("span", {}, d)),
+        Array.from({ length: first }, () => el("i")),
+        Array.from({ length: count }, (_, k) => {
+          const day = `${month}-${pad2(k + 1)}`;
+          return el(
+            "button",
+            {
+              className: (day === value ? "sel " : "") + (day === today() ? "now" : ""),
+              "data-date": day,
+              "aria-label": dateLabel(day),
+              onclick: () => {
+                closeDropdown(true);
+                on(day);
+              },
+            },
+            String(k + 1),
+          );
+        }),
+      ),
+    );
+  }
+
+  node.onkeydown = e => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      return closeDropdown(true);
+    }
+    const from = ui.root.activeElement && ui.root.activeElement.dataset.date;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (from && step) {
+      e.preventDefault();
+      focusDay(shiftDay(from, step));
+    }
+  };
+  fill();
+  openPopup(node, button, label, 290);
+  (node.querySelector(".sel") || node.querySelector(".next")).focus();
+}
+
+// ===== src/page/panel/mount.js =====
+/**
+ * Создание панели в Shadow DOM, открытие и закрытие, перетаскивание.
+ */
+
+/** Создать панель. */
+function mount() {
+  if (ui || !document.body) {
+    return;
+  }
+  const host = el("div", { id: "mesh-helper" });
+  const root = host.attachShadow({ mode: "open" });
+  ["keydown", "keyup", "keypress"].forEach(e => host.addEventListener(e, x => x.stopPropagation()));
+  const inp = el("textarea", {
+    rows: 1,
+    placeholder: "Иванову 5, Петров нет, всем 4…",
+    "aria-label": "Команда",
+    oninput: () => onCommandInput(inp.value),
+    onkeydown: e => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        if (!e.repeat) {
+          onEnterPressed();
+        }
+      } else if (e.key === "Escape" && (state.calendarMonth || state.formPickerOpen)) {
+        state.calendarMonth = null;
+        state.formPickerOpen = false;
+        render();
+      } else if (e.key === "Escape") {
+        setCommandText("");
+        onCommandInput("");
+      }
+    },
+  });
+  const css = new CSSStyleSheet();
+  css.replaceSync(PANEL_CSS);
+  root.adoptedStyleSheets = [css]; // так не мешают запреты сайта
+  // Поле ввода не пересоздаётся: иначе обрывается голосовой ввод Windows
+  ui = {
+    host,
+    root,
+    inp,
+    tab: el("button", { className: "tab", onclick: openPanel }),
+    top: el("div"),
+    mic: el("button", { "aria-label": "Голосом", title: "Голосом", onclick: toggleMic }),
+    view: el("div", { style: "display:flex;flex-direction:column;gap:12px" }),
+  };
+  ui.foot = el("div", { className: "ft" });
+  ui.box = el(
+    "div",
+    { className: "box", role: "dialog", "aria-label": APP_NAME },
+    (ui.hd = el(
+      "div",
+      { className: "hd" },
+      el("b", {}, APP_NAME),
+      el(
+        "div",
+        { className: "row" },
+        (ui.cb = el(
+          "button",
+          {
+            className: "gear",
+            title: "Написать или сказать: «Иванову 5, Петров нет»",
+            onclick: () => {
+              state.commandOpen = !(state.commandOpen && state.tab === "les");
+              if (!state.commandOpen && state.commandText) {
+                setCommandText("");
+                onCommandInput("");
+              }
+              const o = settings.get();
+              o.cmd = state.commandOpen;
+              settings.set(o);
+              if (state.tab !== "les") {
+                setTab("les");
+              }
+              render();
+              if (state.commandOpen) {
+                ui.inp.focus();
+              }
+            },
+          },
+          "🎤 Команда",
+        )),
+        el("button", { className: "gear", onclick: () => setTab(state.tab === "set" ? "les" : "set") }, "Настройки"),
+        (ui.help = el(
+          "button",
+          {
+            className: "gear",
+            "aria-label": "Как пользоваться",
+            title: "Как пользоваться тем, что сейчас на экране",
+            onclick: () => toggleHelp(),
+          },
+          "?",
+        )),
+        el("button", { className: "x", "aria-label": "Свернуть", onclick: closePanel }, "×"),
+      ),
+    )),
+    (ui.tabs = el("div", { className: "tabs", role: "tablist" })),
+    el("div", { className: "bd" }, ui.top, (ui.cmd = el("div", { className: "cmd" }, inp, ui.mic)), ui.view),
+    ui.foot,
+  );
+  root.append(ui.tab, ui.box);
+  ui.box.append(
+    (ui.grip = el("div", {
+      className: "grip",
+      title: "Потяни, чтобы сделать панель шире или уже. Двойной щелчок вернёт обычную ширину",
+    })),
+  );
+  ui.view.parentElement.addEventListener("scroll", onPanelScroll, { passive: true });
+  makePanelDraggable(ui.hd);
+  makePanelResizable(ui.grip);
+  makeTabSlidable(ui.tab);
+  for (const e of [ui.tab, ui.box]) {
+    e.addEventListener("pointermove", wakeServiceWorker, { passive: true });
+  }
+  ui.box.addEventListener(
+    "click",
+    e => {
+      if (
+        state.calendarMonth &&
+        !e.composedPath().some(x => x.classList && (x.classList.contains("cal") || x.classList.contains("day")))
+      ) {
+        state.calendarMonth = null;
+        // вкладки и шапка срабатывают сразу, а нажатие мимо календаря только закрывает его
+        if (!e.composedPath().some(x => x === ui.tabs || x === ui.hd)) {
+          e.stopPropagation();
+          e.preventDefault();
+          render();
+        }
+      }
+    },
+    true,
+  );
+  new MutationObserver(squeezeOverlaysSoon).observe(document.body, { childList: true, subtree: true });
+  document.documentElement.append(host);
+  render();
+}
+
+// Кнопку можно передвинуть вверх или вниз, чтобы ничего не закрывала
+function makeTabSlidable(t) {
+  let moved = false;
+  t.addEventListener("pointerdown", e => {
+    if (e.button) {
+      return;
+    }
+    const y0 = e.clientY;
+    const b0 = parseFloat(t.style.bottom) || 0;
+    moved = false;
+    let y = null;
+    const mv = m => {
+      const d = (y0 - m.clientY) * zoomFactor;
+      if (y === null && Math.abs(d) < 6) {
+        return;
+      }
+      moved = true;
+      y = Math.max(8, Math.min(realHeight() - 190, b0 + d));
+      t.style.bottom = y + "px";
+    };
+    const up = () => {
+      t.removeEventListener("pointermove", mv);
+      t.removeEventListener("pointerup", up);
+      t.removeEventListener("pointercancel", up);
+      if (y !== null) {
+        const o = settings.get();
+        o.tabY = Math.round(y);
+        settings.set(o);
+      }
+    };
+    t.setPointerCapture(e.pointerId);
+    t.addEventListener("pointermove", mv);
+    t.addEventListener("pointerup", up);
+    t.addEventListener("pointercancel", up);
+  });
+  t.addEventListener(
+    "click",
+    e => {
+      if (moved) {
+        moved = false;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    },
+    true,
+  );
+}
+
+/** Изменение ширины за левый край. */
+function makePanelResizable(g) {
+  g.addEventListener("pointerdown", e => {
+    if (e.button) {
+      return;
+    }
+    e.preventDefault();
+    let w = 0;
+    const mv = m => {
+      w = Math.round(Math.max(360, Math.min(realWidth() - 560, realWidth() - m.clientX * zoomFactor)));
+      dockPanel(w);
+    };
+    const up = () => {
+      g.removeEventListener("pointermove", mv);
+      g.removeEventListener("pointerup", up);
+      g.removeEventListener("pointercancel", up);
+      if (w) {
+        const o = settings.get();
+        o.w = w;
+        settings.set(o);
+        dockedWidth = -1;
+        render();
+      }
+    };
+    g.setPointerCapture(e.pointerId);
+    g.addEventListener("pointermove", mv);
+    g.addEventListener("pointerup", up);
+    g.addEventListener("pointercancel", up);
+  });
+  g.addEventListener("dblclick", () => {
+    const o = settings.get();
+    delete o.w;
+    settings.set(o);
+    render();
+  });
+}
+
+/** Перетаскивание за шапку. */
+function makePanelDraggable(hd) {
+  hd.title = "Можно перетащить за шапку и сделать отдельным окном. Двойной щелчок вернёт на место";
+  hd.addEventListener("pointerdown", e => {
+    if (e.button || (e.target.closest && e.target.closest("button"))) {
+      return;
+    }
+    const q = ui.box.getBoundingClientRect();
+    const dx = Math.min(e.clientX - q.left, 300 / zoomFactor);
+    const dy = e.clientY - q.top;
+    let pos = null;
+    const mv = m => {
+      if (!pos && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 6) {
+        return;
+      }
+      pos = [(m.clientX - dx) * zoomFactor, (m.clientY - dy) * zoomFactor];
+      ui.box.style.right = "auto";
+      ui.box.style.left = pos[0] + "px";
+      ui.box.style.top = pos[1] + "px";
+    };
+    const up = () => {
+      hd.removeEventListener("pointermove", mv);
+      hd.removeEventListener("pointerup", up);
+      hd.removeEventListener("pointercancel", up);
+      if (pos) {
+        const o = settings.get();
+        o.pos = pos;
+        settings.set(o);
+        render();
+      }
+    };
+    hd.setPointerCapture(e.pointerId);
+    hd.addEventListener("pointermove", mv);
+    hd.addEventListener("pointerup", up);
+    hd.addEventListener("pointercancel", up);
+  });
+  hd.addEventListener("dblclick", e => {
+    if (e.target.closest && e.target.closest("button")) {
+      return;
+    }
+    const o = settings.get();
+    delete o.pos;
+    settings.set(o);
+    render();
+  });
+}
+
+function closePanel() {
+  if (isGuestPage()) {
+    state.guestOpen = false;
+  } else {
+    state.open = false;
+  }
+  render();
+}
+
+function openPanel() {
+  if (isGuestPage()) {
+    state.guestOpen = true;
+    return render();
+  }
+  state.open = true;
+  chooseLessonsView();
+  render();
+  if (!state.lessons.length && !catchUpNeeded) {
+    loadDay();
+  }
+  if (state.tab === "les") {
+    catchUp();
+  }
+  if (state.commandOpen) {
+    ui.inp.focus();
+  }
+}
+
+addEventListener(
+  "keydown",
+  e => {
+    if (e.altKey && e.code === "KeyM" && !e.ctrlKey && ui) {
+      e.preventDefault();
+      isPanelWanted() ? closePanel() : openPanel();
+    }
+  },
+  true,
+);
+
+// ===== src/page/panel/bell.js =====
+/**
+ * Начался новый урок — переключаемся на него, если панель давно не трогали.
+ */
+
+// Начался новый урок — переключаемся сами, но не под рукой: только если три минуты ничего не нажимали
+let lastTouchAt = 0;
+
+/** Уроки, которые идут прямо сейчас. */
+const lessonsNow = () => state.lessons.filter(l => core.mins(l.begin) <= minuteNow() && minuteNow() < core.mins(l.end));
+
+const currentLessonBegin = () => (lessonsNow()[0] || {}).begin || null;
+
+/**
+ * Открыли панель: идёт урок — показываем его, на перемене и после уроков — то, что учитель выбрал в настройках
+ * (homeView): последний открытый класс или список уроков дня.
+ */
+function chooseLessonsView() {
+  if (!onLessonsTab() || state.day !== today() || !state.lessons.length || state.plan || state.commandText.trim()) {
+    return;
+  }
+  if (Date.now() - lastTouchAt < 180000) {
+    return; // только что здесь работали: не уводим
+  }
+  const now = lessonsNow();
+  if (now.length) {
+    if (!now.some(l => l.id === state.selectedLessonId)) {
+      state.lessonSlot = now[0].begin;
+      selectLesson(now[0].id);
+    }
+    state.tab = "les";
+  } else if (settings.get().homeView === "day") {
+    state.tab = "day";
+    loadDaySummary();
+  }
+}
+
+function followBell() {
+  if (
+    state.day !== today() ||
+    state.loading ||
+    state.busy ||
+    pendingClicks.size ||
+    state.commandText.trim() ||
+    state.plan ||
+    recording ||
+    Date.now() - lastTouchAt < 180000
+  ) {
+    return;
+  }
+  const c = lessonsNow();
+  if (!c.length || state.lessonSlot === c[0].begin) {
+    return;
+  }
+  state.lessonSlot = c[0].begin;
+  if (c.some(l => l.id === state.selectedLessonId)) {
+    return;
+  }
+  if (state.tab === "day") {
+    state.tab = "les";
+  }
+  selectLesson(c[0].id);
+  state.message = { t: `Начался урок, открыла ${(core.classOf(c[0].group) || c[0].group).toUpperCase()}` };
+  render();
+}
+
+// ===== src/page/panel/day-strip.js =====
+/**
+ * Лента дней, когда у класса есть урок.
+ */
+
+// Дни одного класса: быстрый переход, не выходя из журнала
+let mySchedule = null;
+
+function daysOfClass(L) {
+  const w = state.day || today();
+  if (!mySchedule || Date.now() - mySchedule.at > 600000 || w < mySchedule.from || w > mySchedule.to) {
+    if (!mySchedule || !mySchedule.p) {
+      const from = shiftDay(w, -45);
+      const to = shiftDay(w, 45);
+      const old = mySchedule;
+      mySchedule = { ...(old || { from, to }), at: Date.now(), p: true };
+      loadSchedule({ teacher_id: authHeaders["profile-id"], from, to })
+        .then(d => {
+          mySchedule = { at: Date.now(), from, to, d: d.filter(i => i.id && i.group_id) };
+          render();
+        })
+        .catch(() => {
+          mySchedule = { ...mySchedule, p: false, at: Date.now() };
+        });
+    }
+  }
+  const m = new Map();
+  for (const i of mySchedule.d || []) {
+    if (String(i.group_id) === String(L.groupId) && !i.cancelled) {
+      const d = dayOfItem(i);
+      if (!m.has(d)) {
+        m.set(d, i.id);
+      }
+    }
+  }
+  return [...m].map(([d, id]) => ({ d, id })).sort((a, b) => a.d.localeCompare(b.d));
+}
+
+/** Лента дней класса. */
+function dayStrip(L) {
+  const all = daysOfClass(L);
+  const at = all.findIndex(x => x.d === state.day);
+  if (at < 0 || all.length < 2) {
+    return null;
+  }
+  const a = Math.max(0, Math.min(at - 2, all.length - 5));
+  const win = all.slice(a, a + 5);
+  const off = state.loading || state.busy || pendingClicks.size > 0;
+  const go = x => openDay(x.d, x.id);
+  const c = (core.classOf(L.group) || "класса").toUpperCase();
+  const arr = (x, t, n) =>
+    el("button", { className: "arr", disabled: off || !x, "aria-label": n, title: n, onclick: () => go(x) }, t);
+  return el(
+    "div",
+    { className: "days", role: "group", "aria-label": `Уроки ${c} по дням` },
+    arr(all[at - 1], "‹", `Предыдущий урок ${c}`),
+    win.map(x =>
+      el(
+        "button",
+        {
+          className: x.d === state.day ? "sel" : "",
+          "aria-pressed": String(x.d === state.day),
+          "aria-label": `${c}, ${dayName(x.d)}`,
+          title: `${c}, ${dayName(x.d)}`,
+          disabled: off,
+          onclick: () => x.d !== state.day && go(x),
+        },
+        x.d === today() ? "сегодня" : dayShort(x.d).replace(/^[^,]+,\s*/, ""),
+      ),
+    ),
+    arr(all[at + 1], "›", `Следующий урок ${c}`),
+  );
+}
+
+// ===== src/page/panel/calendar.js =====
+/**
+ * Календарь с отметками «свои уроки» и «замены».
+ */
+
+// Свой календарь: точками отмечены дни с уроками и заменами
+const calendarCache = new Map();
+
+/** Открыть месяц и загрузить дни с уроками. */
+async function openCalendar(m) {
+  state.calendarMonth = m;
+  render();
+  if (calendarCache.has(m)) {
+    return;
+  }
+  try {
+    const days = {};
+    for (const i of await loadSchedule({
+      teacher_id: authHeaders["profile-id"],
+      from: m + "-01",
+      to: shiftDay(shiftMonth(m, 1) + "-01", -1),
+    })) {
+      const d = (days[dayOfItem(i)] = days[dayOfItem(i)] || { own: 0, sub: 0 });
+      isSubstitution(i) ? d.sub++ : d.own++;
+    }
+    calendarCache.set(m, days);
+  } catch (e) {
+    if (state.calendarMonth === m) {
+      state.message = { bad: 1, t: "Не загрузила дни с уроками: " + e.message };
+    }
+  }
+  if (state.calendarMonth === m) {
+    render();
+  }
+}
+
+/** Календарь. */
+function calendarCard() {
+  const m = state.calendarMonth;
+  const [y, k] = m.split("-").map(Number);
+  const days = calendarCache.get(m);
+  const first = (new Date(y, k - 1, 1).getDay() + 6) % 7;
+  const n = new Date(y, k, 0).getDate();
+  const title = new Date(y, k - 1, 1)
+    .toLocaleDateString("ru-RU", { month: "long", year: "numeric" })
+    .replace(" г.", "");
+  return el(
+    "div",
+    { className: "cal", role: "dialog", "aria-label": "Календарь" },
+    el(
+      "div",
+      { className: "calh" },
+      el("button", { "aria-label": "Предыдущий месяц", onclick: () => openCalendar(shiftMonth(m, -1)) }, "‹"),
+      el("b", {}, title[0].toUpperCase() + title.slice(1)),
+      el("button", { "aria-label": "Следующий месяц", onclick: () => openCalendar(shiftMonth(m, 1)) }, "›"),
+    ),
+    el(
+      "div",
+      { className: "calg" },
+      ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(d => el("span", {}, d)),
+      Array.from({ length: first }, () => el("i")),
+      Array.from({ length: n }, (_, x) => {
+        const d = `${m}-${pad2(x + 1)}`;
+        const q = days && days[d];
+        const free = holidayOn(d);
+        const whose = free && free.classes ? `Каникулы только у ${free.classes.join(", ")}` : "Каникулы";
+        return el(
+          "button",
+          {
+            className:
+              (d === viewedDay() ? "sel " : "") +
+              (d === today() ? "now " : "") +
+              (days && !q ? "none " : "") +
+              (free ? (free.classes ? "part" : "free") : ""),
+            "aria-label":
+              dayName(d) +
+              (q
+                ? `, уроков ${q.own + q.sub}` + (q.sub ? `, из них замен ${q.sub}` : "")
+                : days
+                  ? ", уроков нет"
+                  : "") +
+              (free ? `, ${whose.toLowerCase()}` : ""),
+            title: q
+              ? `Моих уроков: ${q.own}` + (q.sub ? `, замен: ${q.sub}` : "") + (free ? `. ${whose}` : "")
+              : free
+                ? whose
+                : days
+                  ? "Уроков нет"
+                  : "",
+            onclick: () => {
+              state.calendarMonth = null;
+              d === viewedDay() ? render() : openDay(d);
+            },
+          },
+          String(x + 1),
+          el("u", {}, q && q.own > 0 && el("s", { className: "own" }), q && q.sub > 0 && el("s", { className: "sb" })),
+        );
+      }),
+    ),
+    el(
+      "div",
+      { className: "calf" },
+      el(
+        "span",
+        { className: "s" },
+        days
+          ? [
+              el("s", { className: "own" }),
+              " мои уроки  ",
+              el("s", { className: "sb" }),
+              " замены  ",
+              el("s", { className: "fr" }),
+              " каникулы",
+            ]
+          : "Ищу дни с уроками…",
+      ),
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.calendarMonth = null;
+            viewedDay() === today() ? render() : openDay(today());
+          },
+        },
+        "Сегодня",
+      ),
+    ),
+  );
+}
+
+// ===== src/page/panel/day-tab.js =====
+/**
+ * Вкладка «Уроки», список дня: итоги по урокам и ДЗ.
+ */
+
+/** Перечитать отметки и «Н» уроков дня. Список виден сразу, числа подставляются по мере ответа МЭШ. */
+async function loadDaySummary() {
+  if (state.daySummary === "wait" || !state.lessons.length) {
+    return;
+  }
+  state.daySummary = "wait";
+  const stale = state.lessons.filter(
+    l => !isLessonLoaded(l.id) || Date.now() - (state.marksLoadedAt[l.id] || 0) > 10000,
+  );
+  let problem = null;
+  await Promise.all(
+    stale.map(l =>
+      loadMarks(l.id).then(render, e => {
+        problem = e;
+      }),
+    ),
+  );
+  state.daySummary = null;
+  if (problem) {
+    state.message = { bad: 1, t: "Прочитала не все уроки дня: " + problem.message };
+  }
+  render();
+}
+
+/** Список уроков дня: что уже стоит, где пусто, что с ДЗ. */
+function dayCard() {
+  const s = settings.get();
+  const row = l => {
+    const m = Object.values(state.marks[l.id] || {}).flat().length;
+    const a = absences[l.id];
+    const n = a ? Object.keys(a).length : null;
+    const known = isLessonLoaded(l.id) || state.daySummary !== "wait"; // ещё не прочитали — не говорим, что пусто
+    const past = core.mins(l.end) <= minuteOfViewedDay();
+    const now = state.day === today() && lessonsNow().includes(l);
+    const none = known && past && !m && n === 0 && !l.given;
+    const showsTotals = known && !none && (core.mins(l.begin) <= minuteOfViewedDay() || m > 0 || n > 0);
+    return el(
+      "div",
+      { className: "dc" + (l.sub ? " sub" : "") + (none ? " empty" : "") + (now ? " now" : "") },
+      el(
+        "button",
+        {
+          className: "dr" + (l.id === state.selectedLessonId ? " cur" : ""),
+          "data-id": l.id,
+          title: l.group + ". Открыть урок",
+          onclick: () => {
+            state.tab = "les";
+            selectLesson(l.id);
+            openJournal(l);
+          },
+        },
+        el("b", {}, `${core.nth(state.lessons, l)} · ${(core.classOf(l.group) || "").toUpperCase()}`),
+        el("span", { className: "s" }, l.begin),
+        el("span", { className: "s one" }, subjectTitle(l)),
+        l.given && el("em", {}, lessonTag(l)), // «замена» написано над списком
+        now && el("em", { className: "live" }, "идёт"),
+        el("span", { className: "dn" }, !known ? "…" : showsTotals ? `отметок ${m}` : ""),
+        el("span", { className: "dn abs" }, showsTotals ? `Н ${n === null ? "?" : n}` : ""),
+        el("span", { className: "s", "aria-hidden": "true" }, "›"),
+      ),
+      none && el("div", { className: "dn why" }, "Журнал пустой"),
+      known &&
+        n === null &&
+        past &&
+        el("div", { className: "s why" }, "Н не загрузились. Открой урок, чтобы проверить."),
+      homeworkRow(l), // у двух уроков одного класса ДЗ общее, показываем у обоих
+    );
+  };
+  const mine = state.lessons.filter(l => !l.sub);
+  const subs = state.lessons.filter(l => l.sub);
+  const auto = state.day === today() && s.hwAuto && s.hwOk;
+  return el(
+    "div",
+    { className: "set" },
+    mine.length > 0 && el("b", { className: "h2" }, `Мои уроки: ${mine.length}`),
+    mine.map(row),
+    subs.length > 0 && el("b", { className: "h2 subh" }, `Замены: ${subs.length}`),
+    subs.map(row),
+    auto &&
+      el(
+        "div",
+        { className: "s row" },
+        `⏰ Забытое ДЗ уйдёт само в ${autoSendTime()}.`,
+        el("button", { className: "link", onclick: () => openSettings("homework") }, "Изменить"),
+      ),
+  );
+}
+
+// ===== src/page/panel/school-calendar-card.js =====
+/**
+ * Настройка учебного календаря: даты периодов и каникулы.
+ * Правки копятся в state.calendarDraft и действуют только после «Сохранить».
+ */
+
+const PERIOD_TYPES_SHOWN = [
+  ["q", "Четверти"],
+  ["h", "Полугодия"],
+  ["t", "Триместры"],
+];
+
+const CALENDAR_SOURCES = {
+  own: "Твои даты.",
+  mesh: "Даты из МЭШ.",
+  default: "МЭШ даты не отдал, это примерные. Проверь их.",
+};
+
+/** Урок класса, чьи даты сейчас в форме; null — даты общие. */
+const draftClass = draft =>
+  draft.classes.length ? calendarClasses().find(l => classKey(l) === draft.classes[0]) : null;
+
+/** Откуда даты. Если календарь МЭШ известен, но таких периодов в нём нет, так и говорим. */
+function calendarSourceNote(draft) {
+  const { type, day } = draft;
+  const l = draftClass(draft);
+  const { source } = calendarPeriods(type, day, l);
+  if (source === "own" && l && !classCalendar(l, day)[type]) {
+    return "Твои общие даты, те же, что у всех классов.";
+  }
+  if (source === "default" && meshCalendars(l).length) {
+    const none = { q: "четвертей", h: "полугодий", t: "триместров" }[type];
+    return `В МЭШ у ${l ? "этого класса" : "твоих классов"} ${none} нет. Даты примерные, нужны только классу, для которого выберешь такой период.`;
+  }
+  return CALENDAR_SOURCES[source];
+}
+
+/** Взять в черновик даты, которые действуют сейчас: общие или первого выбранного класса. */
+function fillCalendarDraft(draft) {
+  const copy = x => x.map(r => [...r]);
+  const l = draftClass(draft);
+  for (const [type] of PERIOD_TYPES_SHOWN) {
+    draft[type] = copy(calendarPeriods(type, draft.day, l).ranges);
+  }
+  draft.off = copy(calendarHolidays(draft.day, l).ranges);
+  draft.changed = {};
+}
+
+/** Начать правку. */
+function openSchoolCalendar(type) {
+  state.calendarDraft = { day: viewedDay(), type, separate: false, classes: [] };
+  fillCalendarDraft(state.calendarDraft);
+}
+
+/** Для кого даты: для всех или для отмеченных классов. */
+function calendarScope(draft) {
+  const own = ownCalendar(draft.day).classes || {};
+  const separate = on => {
+    draft.separate = on;
+    draft.classes = [];
+    fillCalendarDraft(draft);
+    render();
+    if (on) {
+      loadMyClasses();
+    }
+  };
+  const toggle = key => {
+    const first = !draft.classes.length;
+    draft.classes = draft.classes.includes(key) ? draft.classes.filter(x => x !== key) : [...draft.classes, key];
+    // Второй и следующие классы получают то, что уже в форме
+    if (first || !draft.classes.length) {
+      const l = draftClass(draft);
+      fillCalendarDraft(draft);
+      draft.type = l ? currentPeriod(l).type.replace("m", "q") : draft.type;
+    }
+    render();
+  };
+  const list = calendarClasses();
+  return [
+    el(
+      "div",
+      { className: "seg", role: "group", "aria-label": "Для кого даты" },
+      [
+        [false, "Для всех классов"],
+        [true, "Для отдельных"],
+      ].map(([v, name]) =>
+        el(
+          "button",
+          {
+            className: draft.separate === v ? "sel" : "",
+            "aria-pressed": String(draft.separate === v),
+            onclick: () => separate(v),
+          },
+          name,
+        ),
+      ),
+    ),
+    draft.separate && [
+      el(
+        "div",
+        { className: "s" },
+        state.myClasses === "wait"
+          ? "Собираю твои классы…"
+          : "Отметь классы, у которых всё не так, как у остальных. Точка — у класса уже свои даты.",
+      ),
+      el(
+        "div",
+        { className: "row chips" },
+        list.map(l => {
+          const key = classKey(l);
+          const on = draft.classes.includes(key);
+          return el(
+            "button",
+            {
+              className: on ? "udon" : "",
+              "aria-pressed": String(on),
+              "aria-label": `Класс ${key.toUpperCase()}${own[key] ? ", свои даты" : ""}`,
+              onclick: () => toggle(key),
+            },
+            key.toUpperCase() + (own[key] ? " •" : ""),
+          );
+        }),
+      ),
+    ],
+  ];
+}
+
+/** Строка «подпись, с, по». key — раздел черновика, k — номер строки. */
+function dateRangeRow(draft, key, k, label, onRemove) {
+  const row = draft[key][k];
+  const input = (side, title) =>
+    dateBox(
+      row[side],
+      day => {
+        row[side] = day;
+        draft.changed[key] = true;
+        render();
+      },
+      `${label}: ${title}`,
+      row[1 - side] || draft.day,
+    );
+  return el(
+    "div",
+    { className: "range" },
+    el("span", {}, key === "off" ? "Каникулы" : label),
+    input(0, "начало"),
+    el("i", {}, "–"),
+    input(1, "конец"),
+    onRemove && el("button", { className: "gear", "aria-label": `Убрать: ${label}`, onclick: onRemove }, "×"),
+  );
+}
+
+/** Проверить черновик и сохранить. */
+function saveCalendarDraft() {
+  const draft = state.calendarDraft;
+  const year = core.schoolYearOf(draft.day);
+  const off = draft.off.filter(([a, b]) => a || b).sort((x, y) => x[0].localeCompare(y[0]));
+  const patch = {};
+  for (const [type] of PERIOD_TYPES_SHOWN) {
+    if (type !== draft.type && !draft.changed[type]) {
+      continue;
+    }
+    const problem = core.rangesProblem(
+      draft[type],
+      draft[type].map((_, k) => `${k + 1} ${PERIOD_NAMES[type]}`),
+      year,
+    );
+    if (problem) {
+      state.message = { bad: 1, t: problem };
+      return render();
+    }
+    if (draft.changed[type]) {
+      patch[type] = draft[type];
+    }
+  }
+  if (draft.changed.off) {
+    const problem = core.rangesProblem(
+      off,
+      off.map((_, k) => `Каникулы ${k + 1}`),
+      year,
+    );
+    if (problem) {
+      state.message = { bad: 1, t: problem };
+      return render();
+    }
+    patch.off = off;
+  }
+  // Ничего не меняла, но нажала «Сохранить»: закрепляем то, что на экране
+  if (!Object.keys(patch).length) {
+    patch[draft.type] = draft[draft.type];
+    patch.off = off;
+  }
+  state.calendarDraft = null;
+  const names = draft.classes.map(x => x.toUpperCase()).join(", ");
+  const kind = { q: "четвертям", h: "полугодиям", t: "триместрам" }[draft.type];
+  state.message = {
+    t: names
+      ? `Сохранила даты для ${names}. Отметки там считаю по ${kind}.`
+      : "Сохранила даты. Они действуют для всех классов, кроме тех, у кого свои.",
+  };
+  saveCalendar(draft.day, patch, draft.classes, draft.type);
+  render();
+}
+
+/** Раскрытая форма. */
+function calendarForm(draft) {
+  const { type, day } = draft;
+  const own = ownCalendar(day);
+  const separateOwn = draft.classes.filter(key => (own.classes || {})[key]);
+  if (draft.separate && !draft.classes.length) {
+    return el(
+      "div",
+      { className: "card" },
+      calendarScope(draft),
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.calendarDraft = null;
+            render();
+          },
+        },
+        "Отмена",
+      ),
+    );
+  }
+  return el(
+    "div",
+    { className: "card" },
+    calendarScope(draft),
+    el(
+      "div",
+      { className: "seg", role: "group", "aria-label": "Какие периоды" },
+      PERIOD_TYPES_SHOWN.map(([k, name]) =>
+        el(
+          "button",
+          {
+            className: k === type ? "sel" : "",
+            "aria-pressed": String(k === type),
+            onclick: () => {
+              draft.type = k;
+              render();
+            },
+          },
+          name,
+        ),
+      ),
+    ),
+    el("div", { className: "s" }, calendarSourceNote(draft)),
+    draft[type].map((_, k) => dateRangeRow(draft, type, k, `${k + 1} ${PERIOD_NAMES[type]}`)),
+    el("b", { className: "h2" }, "Каникулы"),
+    !draft.off.length && el("div", { className: "s" }, "Пока не указаны."),
+    draft.off.map((_, k) =>
+      dateRangeRow(draft, "off", k, `Каникулы ${k + 1}`, () => {
+        draft.off.splice(k, 1);
+        draft.changed.off = true;
+        render();
+      }),
+    ),
+    el(
+      "button",
+      {
+        onclick: () => {
+          draft.off.push(["", ""]);
+          render();
+        },
+      },
+      "+ Добавить каникулы",
+    ),
+    el(
+      "div",
+      { className: "row" },
+      el("button", { className: "go", onclick: saveCalendarDraft }, "Сохранить даты"),
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.calendarDraft = null;
+            state.message = null;
+            render();
+          },
+        },
+        "Отмена",
+      ),
+      separateOwn.length > 0 &&
+        el(
+          "button",
+          {
+            className: "link",
+            onclick: () => {
+              state.calendarDraft = null;
+              state.message = { t: `${separateOwn.map(x => x.toUpperCase()).join(", ")}: снова общие даты.` };
+              dropClassCalendars(day, separateOwn);
+              render();
+            },
+          },
+          "Вернуть общие даты",
+        ),
+      !draft.separate &&
+        (own[type] || own.off) &&
+        el(
+          "button",
+          {
+            className: "link",
+            onclick: () => {
+              state.calendarDraft = null;
+              state.message = { t: "Твои даты убраны, снова беру их из МЭШ." };
+              saveCalendar(day, { [type]: null, off: null });
+              render();
+            },
+          },
+          "Вернуть даты МЭШ",
+        ),
+    ),
+  );
+}
+
+/** Раздел «Учебный календарь» в настройках. */
+function schoolCalendarCard() {
+  const draft = state.calendarDraft;
+  return draft
+    ? calendarForm(draft)
+    : [
+        el(
+          "div",
+          { className: "s" },
+          "Когда кончаются четверти, полугодия, триместры и когда каникулы. Если у вас не так, как в МЭШ, впиши свои даты: для всех или для отдельных классов.",
+        ),
+        el(
+          "button",
+          {
+            onclick: () => {
+              const l = quarterClass();
+              openSchoolCalendar(l ? currentPeriod(l).type.replace("m", "q") : "q");
+              render();
+            },
+          },
+          "Изменить даты",
+        ),
+      ];
+}
+
+// ===== src/page/panel/settings-tab.js =====
+/**
+ * «Настройки»: разделы, которые раскрываются по одному. Под названием видно, что выбрано сейчас.
+ */
+
+/** Открыть настройки сразу на нужном разделе. */
+function openSettings(section) {
+  state.settingsOpen = section;
+  setTab("set");
+}
+
+/** Раздел: заголовок-кнопка и содержимое. */
+function settingsSection(key, title, now, body) {
+  const open = state.settingsOpen === key;
+  return el(
+    "div",
+    { className: "sec" + (open ? " open" : "") },
+    el(
+      "button",
+      {
+        className: "sech",
+        "aria-expanded": String(open),
+        onclick: () => {
+          state.settingsOpen = open ? null : key;
+          render();
+        },
+      },
+      el("b", {}, title),
+      !open && now && el("span", { className: "s one" }, now),
+      el("small", { "aria-hidden": "true" }, open ? "▴" : "▾"),
+    ),
+    open && el("div", { className: "set secb" }, body()),
+  );
+}
+
+/** Галочка: apply меняет настройки, они сохраняются сразу. */
+const settingsCheckbox = (checked, text, apply) =>
+  el(
+    "label",
+    { className: "row chk" },
+    el("input", {
+      type: "checkbox",
+      checked,
+      onchange: e => {
+        const o = settings.get();
+        apply(o, e.target.checked);
+        settings.set(o);
+        render();
+      },
+    }),
+    el("span", {}, text),
+  );
+
+const averageAsText = x => Number(x).toFixed(2).replace(".", ",");
+
+function marksSettings() {
+  const from = ["0.5", "0.55", "0.6", "0.65", "0.7"].map(x => [x, `4,${x.slice(2).padEnd(2, "0")} → 5`]);
+  const rounding = selectBox(
+    from,
+    String(roundingThreshold()),
+    v => {
+      const o = settings.get();
+      o.round = v;
+      settings.set(o);
+      render();
+    },
+    "Порог округления",
+  );
+  rounding.classList.add("tm", "wide");
+  const own = settings.get().minText;
+  const minimums = el("textarea", {
+    className: "hwt",
+    rows: 6,
+    "aria-label": "Список минимумов",
+    value: own !== undefined ? own : (window.__meshMine || {}).mins || "",
+    placeholder: "9-А Информатика 3 за четверть\n10-И Информатика 9 за полугодие",
+  });
+  const saveMinimums = () => {
+    const q = core.parseMins(minimums.value);
+    const o = settings.get();
+    o.minText = minimums.value.trim();
+    delete o.mins;
+    settings.set(o);
+    state.message = q.bad.length
+      ? { warn: 1, t: `Сохранила строк: ${q.rules.length}. Не поняла: ${q.bad.slice(0, 3).join("; ")}` }
+      : { t: `Сохранила строк: ${q.rules.length}.` };
+    ui.root.activeElement && ui.root.activeElement.blur();
+    render();
+  };
+  return [
+    el(
+      "div",
+      { className: "row", style: "flex-wrap:nowrap" },
+      el("span", { style: "flex:1" }, "Округлять четвертные с"),
+      rounding,
+    ),
+    settingsCheckbox(!!state.absenceForAllLessons, "Н ставить сразу на все уроки этого класса за день", (o, v) => {
+      state.absenceForAllLessons = o.both = v;
+    }),
+    el("b", {}, "Минимумы отметок"),
+    el(
+      "div",
+      { className: "s" },
+      "По строке на класс: «9-А Информатика 3 за четверть». Можно вставить из таблицы. Вместо класса можно фамилию ученика.",
+    ),
+    minimums,
+    el("button", { onclick: saveMinimums }, "Сохранить минимумы"),
+  ];
+}
+
+function panelSettings() {
+  const s = settings.get();
+  const home = selectBox(
+    [
+      ["last", "последний класс"],
+      ["day", "список уроков"],
+    ],
+    s.homeView === "day" ? "day" : "last",
+    v => {
+      const o = settings.get();
+      o.homeView = v;
+      settings.set(o);
+      render();
+    },
+    "Что открывать на перемене",
+  );
+  home.classList.add("tm", "wide");
+  return [
+    el("div", { className: "row lh" }, el("span", { style: "flex:1" }, "На перемене открывать"), home),
+    settingsCheckbox(!s.nosync, "Держать здесь и в МЭШ один и тот же класс", (o, v) => {
+      o.nosync = !v;
+    }),
+    settingsCheckbox(!s.nodock, "Панель сбоку, журнал МЭШ рядом, а не под ней", (o, v) => {
+      o.nodock = !v;
+      if (v) {
+        delete o.pos;
+      }
+    }),
+    CAN_ZOOM &&
+      !s.nodock &&
+      settingsCheckbox(!s.nofit, "Показывать журнал МЭШ целиком, но мельче", (o, v) => {
+        o.nofit = !v;
+      }),
+    !s.nodock &&
+      settingsCheckbox(!s.nomenu, "Прятать левое меню МЭШ, пока я открыт", (o, v) => {
+        o.nomenu = !v;
+      }),
+    s.pos &&
+      el(
+        "button",
+        {
+          onclick: () => {
+            const o = settings.get();
+            delete o.pos;
+            settings.set(o);
+            render();
+          },
+        },
+        "Вернуть панель на место",
+      ),
+  ];
+}
+
+function helpSettings() {
+  return [
+    el("button", { className: "go", onclick: () => toggleHelp("all") }, "Как пользоваться"),
+    settings.get().tips && el("button", { onclick: resetTips }, "Показать подсказки заново"),
+    el(
+      "button",
+      {
+        disabled: state.loading || state.busy,
+        onclick: () => {
+          state.tab = "les";
+          loadDay(true);
+        },
+      },
+      "Загрузить уроки заново",
+    ),
+    el("button", { onclick: () => copyText(buildReport(), REPORT.copied) }, REPORT.button),
+    !FOR_SHARING && el("button", { onclick: startRecording }, "Записать образец для Claude"),
+    el("div", { className: "s" }, "Имена учеников и вход в отчёт не попадают."),
+  ];
+}
+
+/** Вкладка «Настройки». */
+function settingsCard() {
+  const s = settings.get();
+  return el(
+    "div",
+    { className: "set" },
+    el("b", { className: "h2" }, "Настройки"),
+    settingsSection("marks", "Отметки и минимумы", `5 с ${averageAsText(4 + +roundingThreshold())}`, marksSettings),
+    settingsSection("calendar", "Даты и каникулы", "четверти, полугодия, триместры", schoolCalendarCard),
+    settingsSection(
+      "homework",
+      "Домашнее задание",
+      s.hwAuto && s.hwOk ? `забытое уйдёт само в ${autoSendTime()}` : "само не отправляется",
+      autoSendCard,
+    ),
+    settingsSection("panel", "Панель", s.nodock ? "поверх журнала" : "сбоку от журнала", panelSettings),
+    settingsSection("help", "Помощь", "инструкция, если что-то не так", helpSettings),
+    el("div", { className: "s" }, `${APP_NAME} ${VERSION}`),
+  );
+}
+
+// ===== src/page/panel/lesson-list.js =====
+/**
+ * Детали списка учеников: сокращение имён, столбцы, выбор вида работы.
+ */
+
+// «Журавлева Е.» и «Журавлёва С.» различимы, а «Журавлев…» — нет: если не влезает, сокращаем имя, не фамилию
+// Имена в списке — все в одном виде: либо у всех полностью, либо у всех «Фамилия И.». Полностью — только если совпали и фамилия, и буква
+const shortName = n => {
+  const [f, ...im] = n.split(/\s+/);
+  return im.length ? f + " " + im.map(x => x[0] + ".").join("") : f;
+};
+
+function nameFormatter(names, extra) {
+  const room = 15 + Math.floor((panelWidth() - PANEL_WIDTH) / 7.8) - (extra ? 1 + Math.min(extra, 3) * 2 : 0);
+  if (names.every(n => n.length <= room)) {
+    return n => n;
+  }
+  const cnt = {};
+  for (const n of names) {
+    cnt[shortName(n)] = (cnt[shortName(n)] || 0) + 1;
+  }
+  return n => (cnt[shortName(n)] > 1 ? n : shortName(n));
+}
+
+/** Открыть или закрыть полный список видов работ. */
+const moreFormsButton = text =>
+  el(
+    "button",
+    {
+      className: "plus",
+      "aria-label": "Добавить столбец",
+      title: "Другой вид работы",
+      "aria-expanded": String(!!state.formPickerOpen),
+      onclick: () => {
+        state.formPickerOpen = !state.formPickerOpen;
+        render();
+      },
+    },
+    state.formPickerOpen ? "закрыть" : text,
+  );
+
+function formColumns(L, q, mk) {
+  const n = new Map();
+  Object.values(mk)
+    .flat()
+    .forEach(m => {
+      if (!m.until && /^[2-5]$/.test(m.v) && q.forms.some(f => f.id === m.form)) {
+        n.set(m.form, (n.get(m.form) || 0) + 1);
+      }
+    });
+  const ids = [...n.keys()];
+  if (q.form && !n.has(q.form)) {
+    ids.push(q.form);
+  }
+  if (!ids.length) {
+    return el(
+      "div",
+      { className: "cols ask", role: "group", "aria-label": "Столбцы урока" },
+      el("span", {}, isLessonLoaded(L.id) ? "За что?" : "Смотрю, что уже стоит…"),
+      isLessonLoaded(L.id) && [
+        suggestedForms(L, q.forms).map(f =>
+          el(
+            "button",
+            { "aria-label": "Вид работы: " + f.name, title: f.name, onclick: () => setWorkForm(L, q, f.id) },
+            f.name,
+          ),
+        ),
+        moreFormsButton("ещё"),
+      ],
+    );
+  }
+  return el(
+    "div",
+    { className: "cols", role: "group", "aria-label": "Столбцы урока" },
+    ids.map(id => {
+      const f = q.forms.find(x => x.id === id);
+      return el(
+        "button",
+        {
+          className: id === q.form ? "sel" : "",
+          "aria-pressed": String(id === q.form),
+          "aria-label": `Столбец: ${f.name}`,
+          onclick: () => setWorkForm(L, q, id),
+        },
+        (photoWarning(f) ? "📷 " : "") + f.name + (n.get(id) ? ` · ${n.get(id)}` : ""),
+      );
+    }),
+    moreFormsButton("+ вид"),
+  );
+}
+
+// Свой список видов работ: сначала те, что уже встречаются в журнале этого класса, отдельно — с загрузкой фото
+function formPicker(L, q, mk) {
+  const u = usedWorkForms(L);
+  const now = new Set(
+    Object.values(mk)
+      .flat()
+      .map(m => m.form),
+  );
+  if (q.form) {
+    now.add(q.form);
+  }
+  const left = q.forms.filter(f => !now.has(f.id));
+  const photo = left.filter(f => photoWarning(f));
+  const free = left.filter(f => !photoWarning(f));
+  const often = free
+    .filter(f => u[f.id])
+    .sort((a, c) => u[c.id].n - u[a.id].n)
+    .slice(0, 6);
+  const rest = free.filter(f => !often.includes(f));
+  const part = (t, a) =>
+    a.length > 0 &&
+    el(
+      "div",
+      {},
+      el("div", { className: "s" }, t),
+      el(
+        "div",
+        { className: "cols" },
+        a.map(f =>
+          el(
+            "button",
+            {
+              "aria-label": "Вид работы: " + f.name,
+              onclick: () => {
+                state.formPickerOpen = false;
+                setWorkForm(L, q, f.id);
+              },
+            },
+            f.name,
+          ),
+        ),
+      ),
+    );
+  return el(
+    "div",
+    { className: "cal", role: "dialog", "aria-label": "Выбор вида работы" },
+    part("Часто в этом классе", often),
+    part(often.length ? "Остальные" : "Виды работ", rest),
+    part("📷 Нужно загрузить фото работ", photo),
+  );
+}
+
+// ===== src/page/panel/mascot.js =====
+/**
+ * Рисованный Журнальчик для пустых экранов. Своя графика, без внешних картинок.
+ */
+
+// Журнальчик: рисунок для загрузки, входа, дня без уроков и ошибки. Свой, без внешних картинок.
+const svgNode = (tag, a = {}, ...kids) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(a)) {
+    e.setAttribute(k, v);
+  }
+  e.append(...kids.flat(Infinity).filter(Boolean));
+  return e;
+};
+
+// Мордочка с иконки, маленькая
+const mascotFace = () =>
+  svgNode(
+    "svg",
+    { viewBox: "0 0 64 64", width: 34, height: 34, class: "face", "aria-hidden": "true" },
+    svgNode("rect", { x: 10, y: 3, width: 50, height: 58, rx: 11, fill: "#fff" }),
+    [15, 32, 49].map(y =>
+      svgNode("rect", {
+        x: 3,
+        y: y - 3,
+        width: 14,
+        height: 6,
+        rx: 3,
+        fill: "#c9d8fb",
+        stroke: "#1e3a8a",
+        "stroke-width": 1.5,
+      }),
+    ),
+    [28, 45].map(x => [
+      svgNode("circle", { cx: x, cy: 25, r: 4.2, fill: "#1b2333" }),
+      svgNode("circle", { cx: x + 1.4, cy: 23.6, r: 1.3, fill: "#fff" }),
+      svgNode("ellipse", { cx: x + (x < 36 ? -4 : 4), cy: 33, rx: 4, ry: 2.4, fill: "#f9b4c6" }),
+    ]),
+    svgNode("path", {
+      d: "M31 32q5.5 6 11 0",
+      fill: "none",
+      stroke: "#1b2333",
+      "stroke-width": 2.8,
+      "stroke-linecap": "round",
+    }),
+    svgNode("path", {
+      d: "M27 47l5 5 11-11",
+      fill: "none",
+      stroke: "#15803d",
+      "stroke-width": 4.5,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }),
+  );
+
+/** Праздник, каникулы или выходной в этот день. Каникулы — только если они у всех классов. */
+const occasionOn = day => {
+  const holiday = holidayOn(day);
+  return core.occasionOf(day, holiday && !holiday.classes ? holiday.range : null);
+};
+
+/** Линия рисунка с круглыми концами. */
+const mascotLine = (d, w = 3.5, c = "#1b2333") =>
+  svgNode("path", {
+    d,
+    fill: "none",
+    stroke: c,
+    "stroke-width": w,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+  });
+
+/** Сам журнал: обложка, страница, лицо, строки с галочками. Без рук и ног. */
+function mascotBody(mood) {
+  const line = mascotLine;
+  const eye = x =>
+    mood === "sleep"
+      ? line(`M${x - 5} 61q5 5 10 0`, 2.8)
+      : mood === "rest"
+        ? line(`M${x - 5} 63q5 -6 10 0`, 2.8)
+        : svgNode(
+            "g",
+            { class: "eye" },
+            svgNode("circle", { cx: x, cy: 61, r: 4.2, fill: "#1b2333" }),
+            svgNode("circle", { cx: x + 1.4, cy: 59.6, r: 1.3, fill: "#fff" }),
+          );
+  const mouth =
+    mood === "sleep"
+      ? svgNode("ellipse", { cx: 102, cy: 71, rx: 3, ry: 2.4, fill: "#1b2333" })
+      : mood === "oops"
+        ? line("M96 73q6 -5 12 0", 2.8)
+        : line("M95 69q7 7 14 0", 2.8);
+  return [
+    svgNode("rect", { x: 60, y: 22, width: 82, height: 106, rx: 11, fill: "#1d4ed8" }),
+    svgNode("rect", { x: 70, y: 28, width: 66, height: 94, rx: 6, fill: "#fff" }),
+    [40, 62, 84, 106].map(y => svgNode("rect", { x: 54, y, width: 15, height: 5, rx: 2.5, fill: "#b8c4da" })),
+    [85, 119].map(cx => svgNode("ellipse", { cx, cy: 70, rx: 5, ry: 3, fill: "#fbcad4" })),
+    eye(90),
+    eye(114),
+    mouth,
+    [86, 98, 110].map((y, k) => [
+      svgNode("rect", { x: 90, y, width: 38 - k * 6, height: 4.5, rx: 2.2, fill: "#dbe2ee" }),
+      mood !== "sleep" &&
+        svgNode("path", {
+          d: `M77 ${y + 2}l3 3.4l5.4 -6.4`,
+          class: "tick t" + k,
+          fill: "none",
+          stroke: "#15803d",
+          "stroke-width": 3,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+        }),
+    ]),
+  ];
+}
+
+/** Рисунок целиком. mood — настроение, day — день, по которому подбирается праздничный вид. */
+function mascot(mood, day = today()) {
+  const line = mascotLine;
+  const occasion = occasionOn(day);
+  const look = LOOKS[occasion.look] || {};
+  return svgNode(
+    "svg",
+    { viewBox: "-30 -14 260 170", class: `buddy ${mood} ${occasion.look || ""}`, "aria-hidden": "true" },
+    look.back && [
+      svgNode("clipPath", { id: "look-frame" }, svgNode("rect", { x: -28, y: -12, width: 256, height: 159, rx: 22 })),
+      svgNode("g", { "clip-path": "url(#look-frame)" }, look.back()),
+    ],
+    svgNode("ellipse", { cx: 100, cy: 147, rx: 46, ry: 5, fill: "#dfe6f3" }),
+    line("M86 126v14M114 126v14", 5, "#1e3a8a"),
+    line("M86 141h-7M114 141h7", 5, "#1e3a8a"),
+    svgNode(
+      "g",
+      { class: "bob" },
+      line("M62 88q-15 3 -17 17", 5, "#1e3a8a"),
+      mascotBody(mood),
+      look.head && look.head(),
+      occasion.hat && santaHat(),
+      mood === "rest"
+        ? svgNode("g", {}, (look.right || cup)())
+        : mood === "sleep"
+          ? line("M142 90q10 5 9 17", 5, "#1e3a8a")
+          : svgNode(
+              "g",
+              { class: "pen" },
+              line("M142 86q13 -3 17 -15", 5, "#1e3a8a"),
+              svgNode(
+                "g",
+                { transform: "rotate(28 160 62)" },
+                svgNode("rect", { x: 156, y: 40, width: 9, height: 30, fill: "#f59e0b" }),
+                svgNode("rect", { x: 156, y: 35, width: 9, height: 7, rx: 2, fill: "#f472b6" }),
+                svgNode("path", { d: "M156 70h9l-4.5 10z", fill: "#fde8c8" }),
+                svgNode("path", { d: "M159 76.6h3l-1.500 3.400z", fill: "#1b2333" }),
+              ),
+            ),
+    ),
+    look.front && look.front(),
+    mood === "sleep" &&
+      ["z", "z", "Z"].map((t, k) => {
+        const e = svgNode("text", {
+          x: 148 + k * 11,
+          y: 52 - k * 13,
+          class: "zz z" + k,
+          fill: "#6b84c4",
+          "font-size": 13 + k * 4,
+          "font-weight": 700,
+        });
+        e.textContent = t;
+        return e;
+      }),
+    mood === "oops" &&
+      (() => {
+        const e = svgNode("text", { x: 36, y: 56, fill: "#b45309", "font-size": 30, "font-weight": 700 });
+        e.textContent = "?";
+        return e;
+      })(),
+  );
+}
+
+const PHRASES = [
+  "Листаю журнал…",
+  "Раскладываю классы по местам…",
+  "Точу карандаш…",
+  "Проверяю, кто сегодня в списке…",
+  "Ищу свободную клеточку…",
+];
+
+const startedAt = Date.now();
+const waitingPhrase = () => PHRASES[Math.floor((Date.now() - startedAt) / 2600) % PHRASES.length];
+
+/** Заголовок и первая фраза для дня без уроков. */
+function freeDayText(day) {
+  const { festival, vacation, weekend } = occasionOn(day);
+  const now = day === today();
+  const none = now ? "Сегодня уроков нет" : "В этот день уроков нет";
+  const until = vacation && `${vacation.name} до ${vacation.to.split("-").reverse().slice(0, 2).join(".")}`;
+  if (festival) {
+    return [now ? festival.greeting : festival.name, until ? `${until}. ` : `${none}. `];
+  }
+  return until ? [until, ""] : [none, weekend ? "Выходной. " : ""];
+}
+
+// Что показать вместо списка, когда показывать ещё нечего
+function emptyScene() {
+  if (!sessionEnded && state.lessons.length && (!state.loading || state.softSwitch)) {
+    return null;
+  }
+  const scene = (day, mood, t, s, ...btn) =>
+    el(
+      "div",
+      { className: "scene", role: "status" },
+      mascot(mood, day),
+      el("b", {}, t),
+      s && el("div", { className: "s" }, s),
+      btn,
+    );
+  const pic = (...rest) => scene(today(), ...rest);
+  const reload = t => el("button", { className: "go", onclick: () => location.reload() }, t);
+  if (!isLoggedIn()) {
+    return Date.now() - startedAt < 7000
+      ? pic("work", "Просыпаюсь…", "Жду, пока загрузится МЭШ")
+      : pic(
+          "sleep",
+          "Журнал ещё спит",
+          "Не вижу твой вход. Войди в МЭШ, открой расписание или журнал, и я проснусь.",
+          reload("Обновить страницу"),
+        );
+  }
+  if (sessionEnded) {
+    return pic(
+      "sleep",
+      "МЭШ просит войти заново",
+      "Вход в МЭШ закончился, поэтому и сам журнал не открывается. Обнови страницу. Если появится окно входа, войди, " +
+        "и продолжим с этого же места. Всё, что стоит в МЭШ, отложенные отметки и заготовки ДЗ на месте.",
+      el(
+        "div",
+        { className: "row", style: "margin-top:8px;justify-content:center" },
+        el(
+          "button",
+          {
+            className: "go",
+            onclick: () => {
+              saveTabState();
+              location.reload();
+            },
+          },
+          "Обновить страницу",
+        ),
+        el("button", { onclick: resumeSession }, "Проверить ещё раз"),
+      ),
+    );
+  }
+  if (state.loading) {
+    return pic("work", waitingPhrase(), "Смотрю расписание");
+  }
+  if (state.message && state.message.load) {
+    return pic(
+      "oops",
+      "Не получилось загрузить уроки",
+      "Причина внизу.",
+      el(
+        "button",
+        {
+          className: "go",
+          onclick: () => {
+            state.message = null;
+            loadDay(true);
+          },
+        },
+        "Попробовать ещё раз",
+      ),
+    );
+  }
+  if (state.day) {
+    const [title, note] = freeDayText(state.day);
+    return scene(
+      state.day,
+      "rest",
+      title,
+      `${note}${hasCup(state.day) ? "Можно выпить чаю" : "Можно отдохнуть"}. А если нужно что-то доделать:`,
+      el(
+        "div",
+        { className: "row", style: "margin-top:8px;justify-content:center" },
+        el("button", { onclick: () => stepDay(-1) }, "‹ Прошлые уроки"),
+        el("button", { onclick: () => stepDay(1) }, "Следующие уроки ›"),
+      ),
+    );
+  }
+  return pic("work", waitingPhrase(), "Смотрю расписание");
+}
+
+// Рисунок не пересоздаём, пока настроение то же: иначе анимация дёргается
+let keptScene = null;
+
+function keepScene(n) {
+  const a = n.querySelector(".buddy");
+  const b = keptScene && keptScene.querySelector(".buddy");
+  if (b && a && b.getAttribute("class") === a.getAttribute("class")) {
+    a.replaceWith(b);
+  }
+  return (keptScene = n);
+}
+
+setInterval(() => {
+  if (ui && (state.open || state.guestOpen) && !state.lessons.length && (state.loading || !isLoggedIn())) {
+    render();
+  }
+}, 2600);
+
+// ===== src/page/panel/mascot-looks.js =====
+/**
+ * Праздничные рисунки вокруг Журнальчика. Ключи — из core/occasions.js.
+ *
+ * У каждого до трёх слоёв: back — место вокруг, за Журнальчиком; head — на голове, качается вместе с ним;
+ * front — перед ним, на земле или в левой руке; right — правая рука в день без уроков, без него — чашка чая. Поле рисунка: x от -30 до 230, y от -14 до 156, земля на 147,
+ * голова на 22, левая рука держит предмет в точке (45, 105).
+ */
+
+const shape = (d, fill, more = {}) => svgNode("path", { d, fill, ...more });
+const stroke = (d, color, width = 2.5) =>
+  shape(d, "none", { stroke: color, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
+const dot = (cx, cy, r, fill, more = {}) => svgNode("circle", { cx, cy, r, fill, ...more });
+const oval = (cx, cy, rx, ry, fill, more = {}) => svgNode("ellipse", { cx, cy, rx, ry, fill, ...more });
+const box = (x, y, width, height, fill, rx = 0) => svgNode("rect", { x, y, width, height, fill, rx });
+const at = (x, y, scale, turn, ...kids) =>
+  svgNode("g", { transform: `translate(${x} ${y}) rotate(${turn}) scale(${scale})` }, ...kids);
+
+/** Подложка: мягкое пятно цвета, на котором стоит сцена. */
+const backdrop = color => svgNode("rect", { x: -28, y: -12, width: 256, height: 159, rx: 22, fill: color });
+
+const heart = (x, y, scale, fill, turn = 0) =>
+  at(x, y, scale, turn, shape("M0 8C-14 -2 -9 -13 0 -6C9 -13 14 -2 0 8z", fill));
+
+const star = (x, y, scale, fill) =>
+  at(
+    x,
+    y,
+    scale,
+    0,
+    shape("M0 -10L2.6 -3.4L9.5 -3.1L4.1 1.3L5.9 8.1L0 4.2L-5.900 8.1L-4.1 1.3L-9.5 -3.1L-2.6 -3.4z", fill),
+  );
+
+const snow = () =>
+  [
+    [-14, 14],
+    [6, 44],
+    [30, 6],
+    [44, 62],
+    [156, 12],
+    [178, 24],
+    [214, 8],
+    [206, 52],
+    [192, 82],
+    [-18, 74],
+  ].map(([x, y], k) => dot(x, y, k % 3 ? 2 : 2.8, "#fff", { class: "drift d" + (k % 3) }));
+
+const snowdrift = () => shape("M-28 134Q20 122 66 134T150 132T228 130V147H-28z", "#fff");
+
+const spruce = (x, y, scale, lights) =>
+  at(
+    x,
+    y,
+    scale,
+    0,
+    box(-4, -8, 8, 10, "#92602f"),
+    ["M-27 -8L0 -40L27 -8z", "M-22 -28L0 -58L22 -28z", "M-16 -47L0 -74L16 -47z"].map(d => shape(d, "#15803d")),
+    lights && [
+      [
+        [-14, -14],
+        [4, -19],
+        [15, -12],
+        [-7, -33],
+        [9, -36],
+        [0, -53],
+      ].map(([a, b], k) => dot(a, b, 2.9, ["#facc15", "#dc2626", "#60a5fa"][k % 3], { class: "twinkle d" + (k % 3) })),
+      star(0, -76, 0.9, "#facc15"),
+    ],
+  );
+
+const snowman = (x, y) =>
+  at(
+    x,
+    y,
+    1,
+    0,
+    [
+      [-14, 18],
+      [-39, 13],
+      [-58, 10],
+    ].map(([cy, r]) => dot(0, cy, r, "#fff", { stroke: "#b8c4da" })),
+    stroke("M-12 -42L-25 -52M12 -42L25 -52", "#92602f"),
+    [-4, 4].map(cx => dot(cx, -60, 1.5, "#1b2333")),
+    shape("M0 -57L11 -55L0 -53.500z", "#f97316"),
+    [-43, -36].map(cy => dot(0, cy, 1.6, "#1b2333")),
+    shape("M-8 -67L-6 -80H6L8 -67z", "#dc2626"),
+    box(-11, -69, 22, 4, "#b91c1c", 2),
+  );
+
+const sun = (x, y, r) => [
+  svgNode(
+    "g",
+    { class: "twinkle" },
+    [0, 45, 90, 135, 180, 225, 270, 315].map(a => at(x, y, 1, a, stroke(`M${r + 4} 0h6`, "#fbbf24", 3))),
+  ),
+  dot(x, y, r, "#fbbf24"),
+];
+
+const cloud = (x, y, scale) =>
+  at(x, y, scale, 0, shape("M-18 6a8 8 0 0 1 3 -15a12 12 0 0 1 22 -3a9 9 0 0 1 9 18z", "#fff"));
+
+const tulip = (x, y, fill, turn) =>
+  at(
+    x,
+    y,
+    1,
+    turn,
+    stroke("M0 0V-26", "#15803d"),
+    shape("M0 -8Q9 -12 9 -22Q1 -18 0 -8", "#22a052"),
+    shape("M-7 -40Q-9 -26 0 -25Q9 -26 7 -40L3.500 -35L0 -41L-3.500 -35z", fill),
+  );
+
+const carnation = (x, y, turn) =>
+  at(
+    x,
+    y,
+    1,
+    turn,
+    stroke("M0 0V-30", "#15803d"),
+    shape("M-3.500 -30H3.500L2 -23H-2z", "#15803d"),
+    shape("M0 -28L-9 -34L-6 -36L-9 -41L-4 -41L-2 -45L0 -42L3 -45L4 -41L9 -41L6 -36L9 -34z", "#dc2626"),
+    stroke("M-4 -36L0 -31L4 -36M0 -40V-32", "#991b1b", 1.3),
+  );
+
+const balloon = (x, y, fill, k) =>
+  svgNode(
+    "g",
+    { class: "sway d" + k },
+    stroke(`M45 104Q${(x + 45) / 2 - 5} ${(y + 104) / 2} ${x} ${y + 17}`, "#8a93a6", 1.3),
+    oval(x, y, 12, 15, fill),
+    shape(`M${x - 3} ${y + 18}h6l-3 -4z`, fill),
+    oval(x - 4, y - 5, 2.4, 4, "#ffffff88"),
+  );
+
+const leaf = (x, y, scale, fill, turn, k = 0) =>
+  svgNode(
+    "g",
+    { class: "drift d" + k },
+    at(
+      x,
+      y,
+      scale,
+      turn,
+      shape("M0 -13L4 -6L11 -9L8 -1L13 4L4 5L0 9L-4 5L-13 4L-8 -1L-11 -9L-4 -6z", fill),
+      stroke("M0 -7V15", "#7c4a1e", 1.5),
+    ),
+  );
+
+const flower = (x, y, scale, petal) =>
+  at(
+    x,
+    y,
+    scale,
+    0,
+    [0, 72, 144, 216, 288].map(a => at(0, 0, 1, a, oval(0, -6, 4, 5.5, petal))),
+    dot(0, 0, 3.4, "#facc15"),
+  );
+
+const bareTree = (x, y) =>
+  stroke(
+    `M${x} ${y}V${y - 62}M${x} ${y - 28}l-17 -19M${x} ${y - 36}l17 -21M${x} ${y - 52}l-10 -14M${x} ${y - 60}l9 -13`,
+    "#92602f",
+    4,
+  );
+
+const santaHat = () => [
+  shape("M72 25q8 -25 36 -23q20 2 27 15q-13 -4 -10 8z", "#dc2626"),
+  svgNode("rect", { x: 68, y: 20, width: 62, height: 10, rx: 5, fill: "#fff", stroke: "#b8c4da" }),
+  dot(135, 20, 6.5, "#fff", { stroke: "#b8c4da" }),
+];
+
+/** Правая рука: протянута вперёд (предмет в точке 158, 95), поднята (160, 70) или опущена. */
+const armOut = () => stroke("M142 88q12 1 16 7", "#1e3a8a", 5);
+const armUp = () => stroke("M142 86q14 -2 18 -16", "#1e3a8a", 5);
+const armDown = () => stroke("M142 90q10 5 9 17", "#1e3a8a", 5);
+const waving = () => svgNode("g", { class: "wave" }, armUp());
+
+const cup = () => [
+  armOut(),
+  box(153, 88, 20, 19, "#f59e0b", 4),
+  stroke("M173 93q8 0 8 5t-8 5", "#f59e0b", 3),
+  svgNode("g", { class: "steam" }, stroke("M159 82q-3 -4 0 -8t0 -8M167 82q-3 -4 0 -8t0 -8", "#b8c4da", 2.2)),
+];
+
+const sparkler = () => [
+  armUp(),
+  stroke("M160 72L166 40", "#8a93a6", 2),
+  svgNode(
+    "g",
+    { class: "twinkle" },
+    [0, 45, 90, 135, 180, 225, 270, 315].map(a => at(167, 36, 1, a, stroke("M4 0H11", "#f59e0b", 2.2))),
+    dot(167, 36, 3.5, "#fde047"),
+  ),
+];
+
+const candle = () => [
+  armOut(),
+  svgNode("circle", { cx: 163, cy: 62, r: 14, fill: "#fde68a", opacity: 0.45, class: "twinkle" }),
+  box(159, 73, 9, 22, "#fff", 2),
+  shape("M163.500 54Q171 64 163.500 71Q156 64 163.500 54z", "#f59e0b"),
+  box(153, 94, 21, 4, "#facc15", 2),
+];
+
+const letter = () => [
+  armOut(),
+  at(
+    170,
+    88,
+    1,
+    8,
+    svgNode("rect", {
+      x: -17,
+      y: -12,
+      width: 34,
+      height: 23,
+      rx: 3,
+      fill: "#fff",
+      stroke: "#e58aa5",
+      "stroke-width": 1.5,
+    }),
+    stroke("M-16 -10L0 2L16 -10", "#e58aa5", 1.5),
+    heart(0, 1, 0.55, "#e11d48"),
+  ),
+];
+
+const blossomBranch = () => [
+  armUp(),
+  stroke("M158 78Q168 58 164 40M165 58l12 -9M165 50l-9 -7", "#92602f", 2.5),
+  [
+    [164, 38],
+    [178, 48],
+    [155, 42],
+    [170, 60],
+  ].map(([x, y]) => flower(x, y, 0.65, "#fff")),
+];
+
+const paperBoat = () => [
+  armOut(),
+  shape("M168 86L156 76L168 62L180 76z", "#fff", { stroke: "#9db4dd" }),
+  shape("M148 78L188 78L178 94H158z", "#dbe8fb", { stroke: "#9db4dd" }),
+];
+
+const iceCream = () => [
+  armOut(),
+  shape("M153 72H171L162 99z", "#e0a458"),
+  stroke("M157 74L165 88M167 74L159 88", "#b97a33", 1.2),
+  dot(162, 56, 8.5, "#fff7e6"),
+  dot(156, 67, 8.5, "#f9a8c0"),
+  dot(168, 67, 8.5, "#8b5a3c"),
+];
+
+const mushroomBasket = () => [
+  armOut(),
+  stroke("M152 104Q154 82 170 82Q186 82 188 104", "#92602f", 3),
+  [
+    [161, 0.9],
+    [178, 0.9],
+    [170, 1.1],
+  ].map(([x, k]) =>
+    at(x, 103, k, 0, box(-3, -9, 6, 10, "#fdf3e0", 2), shape("M-10 -7Q-8 -18 0 -18Q8 -18 10 -7z", "#b45309")),
+  ),
+  shape("M150 103H190L185 121H155z", "#d9a05b"),
+  stroke("M152 109H188M154 115H186", "#b97a33", 1.5),
+];
+
+const LOOKS = {
+  newyear: {
+    right: sparkler,
+    back: () => [backdrop("#dbe8fb"), snowdrift(), spruce(4, 142, 1.2, true), snow()],
+  },
+  christmas: {
+    right: candle,
+    back: () => [
+      backdrop("#6a86c8"),
+      snowdrift(),
+      spruce(2, 142, 0.95),
+      spruce(204, 140, 0.75),
+      snow(),
+      shape("M20 -9L23.500 7L38 10.500L23.500 14L20 38L16.500 14L2 10.500L16.500 7z", "#fde68a", { class: "twinkle" }),
+    ],
+    front: () => [
+      // домик со светом в окне
+      box(168, 118, 34, 27, "#a16207", 2),
+      shape("M162 120L185 100L208 120z", "#fff"),
+      box(179, 125, 12, 11, "#fde047", 1),
+      stroke("M185 125v11M179 130.500h12", "#a16207", 1.5),
+    ],
+  },
+  winter: {
+    back: () => [backdrop("#dbe8fb"), snowdrift(), snow(), snowman(8, 143)],
+    head: () => [
+      shape("M70 26Q72 0 101 0Q130 0 132 26z", "#2563eb"),
+      box(66, 19, 70, 11, "#93b4f5", 5.5),
+      dot(101, -2, 6.5, "#93b4f5"),
+    ],
+  },
+  valentine: {
+    right: letter,
+    back: () => [
+      backdrop("#fde8ef"),
+      [
+        [2, 24, 1.1, -14, 0],
+        [32, 56, 0.7, 10, 1],
+        [-10, 76, 0.7, -8, 2],
+        [178, 14, 0.9, 12, 1],
+        [208, 40, 1.2, -10, 2],
+        [200, 92, 0.7, 14, 0],
+      ].map(([x, y, s, a, k]) => svgNode("g", { class: "sway d" + k }, heart(x, y, s, "#f9a8c0", a))),
+    ],
+    front: () => heart(34, 104, 2, "#e11d48", -8),
+  },
+  defender: {
+    right: waving,
+    back: () => [
+      backdrop("#e3eef9"),
+      cloud(6, 28, 1),
+      cloud(206, 96, 0.8),
+      svgNode(
+        "g",
+        { class: "sway" },
+        stroke("M196 14Q216 4 226 -4M190 22Q206 18 222 10", "#fff", 3),
+        at(180, 22, 1.1, 24, shape("M-20 0L16 -12L6 10L0 3z", "#64748b"), shape("M-20 0L16 -12L0 3z", "#94a3b8")),
+      ),
+    ],
+    head: () => [
+      shape("M66 26L82 2Q104 -6 128 6L138 26z", "#4d6b3c"),
+      shape("M66 26Q100 8 138 26z", "#5f8249"),
+      star(101, 13, 0.75, "#dc2626"),
+    ],
+    front: () => [
+      // кораблик на волнах
+      shape("M-22 136H32L24 147H-14z", "#475569"),
+      box(-6, 125, 22, 11, "#94a3b8", 2),
+      box(4, 114, 5, 11, "#64748b"),
+      stroke("M-26 148q5 -4 10 0t10 0t10 0t10 0t10 0t10 0", "#3b82f6", 3),
+    ],
+  },
+  women: {
+    right: waving,
+    back: () => [
+      backdrop("#fdf0f6"),
+      sun(204, 16, 11),
+      [
+        [-8, 20],
+        [24, 44],
+        [212, 70],
+        [206, 112],
+      ].map(([x, y]) => flower(x, y, 0.8, "#f9c5dc")),
+    ],
+    head: () => [flower(78, 20, 1.2, "#f472b6"), flower(92, 15, 0.9, "#fbcfe8")],
+    front: () => [
+      tulip(39, 112, "#e11d48", -26),
+      tulip(41, 110, "#f59e0b", -9),
+      tulip(43, 112, "#d946ef", 9),
+      shape("M24 95L56 95L44 128H37z", "#fff", { stroke: "#f3b6d1" }),
+      stroke("M35 113h11", "#f472b6", 3.5),
+    ],
+  },
+  may: {
+    right: blossomBranch,
+    back: () => [
+      backdrop("#e6f4fd"),
+      sun(204, 16, 12),
+      cloud(172, 26, 0.7),
+      shape("M-28 136Q50 122 110 134T228 130V147H-28z", "#a7dba0"),
+      [186, 206].map((x, k) => flower(x, 136 - k * 3, 0.7, "#fff")),
+    ],
+    front: () => [balloon(-6, 42, "#ef4444", 0), balloon(20, 22, "#facc15", 1), balloon(44, 44, "#3b82f6", 2)],
+  },
+  victory: {
+    right: armDown,
+    back: () => [
+      backdrop("#6a86c8"),
+      [
+        [6, 20, "#facc15", 0],
+        [-4, 74, "#ffd0d0", 1],
+        [186, 14, "#e0f2ff", 2],
+        [208, 60, "#facc15", 1],
+      ].map(([x, y, color, k]) =>
+        svgNode(
+          "g",
+          { class: "twinkle d" + k },
+          [0, 45, 90, 135, 180, 225, 270, 315].map(a =>
+            at(x, y, 1, a, stroke("M6 0H13", color), dot(18, 0, 1.6, color)),
+          ),
+        ),
+      ),
+    ],
+    front: () => [carnation(40, 118, -24), carnation(43, 116, -4), carnation(46, 118, 16)],
+  },
+  unity: {
+    right: waving,
+    back: () => [
+      backdrop("#fbeedd"),
+      leaf(202, 20, 0.9, "#ea9a3e", 20, 1),
+      leaf(208, 108, 0.8, "#d9622b", -24, 2),
+      leaf(-12, 110, 0.8, "#ea9a3e", 14, 0),
+      leaf(214, 66, 0.7, "#e0b13a", 40, 0),
+    ],
+    front: () => [
+      stroke("M45 120V22", "#92602f", 3.5),
+      [
+        ["#fff", 24],
+        ["#2563eb", 35],
+        ["#dc2626", 46],
+      ].map(([color, y]) => shape(`M43 ${y}q-14 -6 -28 0t-28 0v11q14 6 28 0t28 0z`, color)),
+      dot(45, 20, 3, "#facc15"),
+    ],
+  },
+  spring: {
+    right: paperBoat,
+    back: () => [
+      backdrop("#e6f4fd"),
+      sun(204, 16, 12),
+      cloud(8, 22, 1),
+      shape("M-28 134Q50 122 110 134T228 130V147H-28z", "#a7dba0"),
+      // тающий сугроб и ручеёк
+      oval(200, 140, 24, 8, "#fff"),
+      stroke("M176 144q-10 -4 -18 0", "#60a5fa", 3),
+    ],
+    front: () =>
+      [-14, 6, 26].map((x, k) =>
+        at(
+          x,
+          146,
+          1,
+          k * 6 - 6,
+          stroke("M0 0V-22q0 -8 8 -8", "#15803d"),
+          shape("M0 0Q-9 -8 -7 -20Q0 -12 0 0", "#22a052"),
+          shape("M8 -31Q0 -22 4 -16L8 -20L12 -16Q16 -22 8 -31", "#fff", { stroke: "#9db4dd" }),
+        ),
+      ),
+  },
+  summer: {
+    right: iceCream,
+    back: () => [
+      backdrop("#dff3fd"),
+      sun(200, 14, 13),
+      cloud(10, 14, 0.9),
+      box(-28, 86, 256, 40, "#38a7de"),
+      stroke("M-14 98q6 -5 12 0t12 0M172 96q6 -5 12 0t12 0M192 110q6 -5 12 0t12 0", "#fff"),
+      // парусник
+      at(
+        14,
+        2,
+        1,
+        0,
+        shape("M176 82H210L203 91H183z", "#92602f"),
+        shape("M192 80V48L212 78z", "#fff"),
+        shape("M189 80V56L175 78z", "#fca5a5"),
+      ),
+      shape("M-28 122Q50 112 110 122T228 118V147H-28z", "#f6dfa4"),
+    ],
+    head: () => [
+      oval(101, 24, 53, 8, "#eab95a"),
+      shape("M74 23Q76 -4 101 -4Q126 -4 128 23z", "#f2cb77"),
+      shape("M74.500 17Q101 25 127.500 17L128 23Q101 31 74 23z", "#dc2626"),
+    ],
+    front: () => [
+      // зонтик и мяч
+      stroke("M18 144L8 74", "#92602f", 3),
+      shape("M-28 84Q-20 50 5 52Q32 50 42 74Q24 70 8 75Q-10 74 -28 84z", "#ef4444"),
+      shape("M-10 77Q-8 56 5 52Q18 54 24 72Q16 71 8 75Q0 73 -10 77z", "#fff"),
+      dot(186, 138, 10, "#fff", { stroke: "#b8c4da" }),
+      shape("M186 128a10 10 0 0 1 8.700 5L186 138z", "#ef4444"),
+      shape("M194.700 143a10 10 0 0 1 -8.700 5V138z", "#3b82f6"),
+      shape("M177.300 143a10 10 0 0 1 0 -10L186 138z", "#facc15"),
+    ],
+  },
+  autumn: {
+    right: mushroomBasket,
+    back: () => [
+      backdrop("#fbeedd"),
+      shape("M-28 136Q50 126 110 136T228 132V147H-28z", "#e9c58b"),
+      bareTree(8, 142),
+      [
+        [-9, 92, 0.7, "#ea9a3e", 10, 0],
+        [26, 82, 0.7, "#d9622b", -20, 1],
+        [0, 70, 0.7, "#e0b13a", 30, 2],
+        [18, 64, 0.6, "#ea9a3e", 0, 0],
+        [186, 18, 0.9, "#d9622b", 24, 1],
+        [210, 52, 0.8, "#e0b13a", -30, 2],
+        [208, 98, 0.7, "#ea9a3e", 44, 0],
+      ].map(x => leaf(...x)),
+    ],
+    head: () => [
+      leaf(84, 18, 0.9, "#d9622b", -28),
+      leaf(118, 18, 0.9, "#ea9a3e", 26),
+      leaf(101, 13, 1.1, "#e0b13a", 0),
+    ],
+    front: () => [
+      leaf(178, 142, 0.8, "#d9622b", 70),
+      leaf(200, 141, 0.9, "#ea9a3e", -60),
+      leaf(34, 143, 0.7, "#e0b13a", 80),
+    ],
+  },
+  weekend: {
+    back: () => [
+      backdrop("#f3efe6"),
+      // окно и цветок
+      box(-14, 8, 48, 52, "#fff", 4),
+      box(-10, 12, 40, 44, "#bfe0f7", 2),
+      dot(21, 23, 6, "#fbbf24"),
+      stroke("M10 12V56M-10 34H30", "#fff", 3),
+      shape("M190 122H214L210 146H194z", "#d97745"),
+      [
+        "M202 122Q184 108 188 90Q202 100 202 122",
+        "M202 122Q220 108 216 88Q202 98 202 122",
+        "M202 122Q194 98 202 78Q210 98 202 122",
+      ].map((d, k) => shape(d, k === 2 ? "#22a052" : "#15803d")),
+    ],
+    front: () => [
+      // кот на коврике
+      oval(12, 147, 40, 5, "#c7b8e8"),
+      stroke("M38 140q13 -1 9 -15", "#d9812e", 6),
+      oval(16, 133, 26, 13, "#f0a04b"),
+      stroke("M18 121v8M26 122v7", "#d9812e", 3),
+      dot(-6, 126, 11.5, "#f0a04b"),
+      shape("M-17 122L-15 108L-7 115zM5 122L4 108L-4 115z", "#f0a04b"),
+      stroke("M-12.500 126q2.500 2.500 5 0M-4 126q2.500 2.500 5 0", "#1b2333", 1.7),
+      shape("M-7.500 129.500h4l-2 2z", "#e11d48"),
+    ],
+  },
+};
+
+/** Есть ли в этот день в руке чашка: от этого зависит подпись. */
+const hasCup = day => !(LOOKS[occasionOn(day).look] || {}).right;
+
+// ===== src/page/panel/mascot-hammock.js =====
+/**
+ * Журнальчик в гамаке: на «Делах», когда всё сделано. Вокруг то время года, что и за окном.
+ */
+
+/** Ель: ствол, лапы, снег на лапах. */
+const snowyPine = x => [
+  box(x - 5, 40, 10, 106, "#8a5a36", 2),
+  [
+    [-16, 26, 30],
+    [4, 30, 36],
+    [26, 34, 42],
+  ].map(([y, half, h]) => [
+    shape(`M${x} ${y - 14}L${x + half} ${y + h - 14}Q${x} ${y + h - 6} ${x - half} ${y + h - 14}z`, "#2c8258"),
+    shape(
+      `M${x} ${y - 14}L${x + half * 0.5} ${y + h * 0.5 - 14}Q${x + half * 0.25} ${y + h * 0.4 - 14} ${x} ${y + h * 0.55 - 14}` +
+        `Q${x - half * 0.25} ${y + h * 0.4 - 14} ${x - half * 0.5} ${y + h * 0.5 - 14}z`,
+      "#fff",
+    ),
+  ]),
+];
+
+/** Лиственное дерево; colors — три цвета кроны, blossom — цвет цветков, если цветёт. */
+const roundTree = (x, side, colors, blossom) => [
+  shape(`M${x - 7} 146Q${x - 4} 90 ${x - 5} 20H${x + 5}Q${x + 4} 90 ${x + 8} 146z`, "#a87447"),
+  dot(x, 2, 31, colors[0]),
+  dot(x - 19 * side, 18, 20, colors[1]),
+  dot(x + 18 * side, 20, 19, colors[2]),
+  blossom &&
+    [
+      [-20, 6],
+      [-8, 24],
+      [6, 2],
+      [16, 22],
+      [-26, 24],
+      [22, 8],
+    ].map(([dx, dy]) => dot(x + dx, dy, 3.4, blossom)),
+];
+
+/** Что вокруг и из чего гамак: cloth — полотно, edge — кайма, stripes — полосы. */
+const HAMMOCK_SEASONS = {
+  winter: {
+    back: () => [
+      backdrop("#dce9f8"),
+      shape("M-28 122Q30 106 90 120T228 114V147H-28z", "#eef4fc"),
+      snowyPine(-2),
+      snowyPine(202),
+      snow(),
+      shape("M-28 138Q20 128 70 137T160 135T228 133V147H-28z", "#fff"),
+    ],
+    shadow: "#d5e1f1",
+    cloth: "#c8323c",
+    edge: "#a3222c",
+    stripes: "#f6d9b8",
+  },
+  spring: {
+    back: () => [
+      backdrop("#e6f5fb"),
+      sun(100, 6, 10),
+      cloud(52, 24, 0.7),
+      shape("M-28 134Q40 124 100 132T228 130V147H-28z", "#bfe3b0"),
+      roundTree(-4, 1, ["#7cc47a", "#95d28f", "#69b56b"], "#f7b6cf"),
+      roundTree(204, -1, ["#7cc47a", "#95d28f", "#69b56b"], "#f7b6cf"),
+    ],
+    shadow: "#a5d297",
+    cloth: "#8b7be0",
+    edge: "#6d5cc8",
+    stripes: "#e4dffb",
+  },
+  summer: {
+    back: () => [
+      backdrop("#e3f3fd"),
+      sun(100, 6, 11),
+      cloud(52, 26, 0.7),
+      cloud(146, 22, 0.6),
+      shape("M-28 134Q40 124 100 132T228 130V147H-28z", "#b9e0ad"),
+      roundTree(-4, 1, ["#2f9e57", "#3bb068", "#268a4a"]),
+      roundTree(204, -1, ["#2f9e57", "#3bb068", "#268a4a"]),
+    ],
+    shadow: "#9fcf92",
+    cloth: "#f0a63a",
+    edge: "#d98a2b",
+    stripes: "#fff1d6",
+  },
+  autumn: {
+    back: () => [
+      backdrop("#fbeedd"),
+      cloud(60, 12, 0.8),
+      shape("M-28 134Q40 124 100 132T228 130V147H-28z", "#e9c58b"),
+      roundTree(-4, 1, ["#ea9a3e", "#e0b13a", "#d9622b"]),
+      roundTree(204, -1, ["#d9622b", "#ea9a3e", "#e0b13a"]),
+      leaf(54, 140, 0.7, "#d9622b", 70),
+      leaf(150, 141, 0.7, "#e0b13a", -60),
+      leaf(48, 52, 0.6, "#ea9a3e", 30, 1),
+    ],
+    shadow: "#d9b071",
+    cloth: "#3f8f8a",
+    edge: "#2d716d",
+    stripes: "#dff0ee",
+  },
+};
+
+const seasonOf = day => ["winter", "spring", "summer", "autumn"][Math.floor((+day.slice(5, 7) % 12) / 3)];
+
+/** Шапка с помпоном для зимних дней без праздника. */
+const woolHat = () => [
+  shape("M66 26Q68 -8 101 -8Q134 -8 136 26z", "#c8323c"),
+  svgNode("rect", { x: 62, y: 20, width: 78, height: 11, rx: 5.5, fill: "#fff", stroke: "#dbe2ee" }),
+  dot(101, -9, 7, "#fff", { stroke: "#dbe2ee" }),
+];
+
+function mascotInHammock(day = today()) {
+  const name = seasonOf(day);
+  const season = HAMMOCK_SEASONS[name];
+  const limb = d => mascotLine(d, 5.5, "#1e3a8a");
+  const head = occasionOn(day).hat ? santaHat() : name === "winter" ? woolHat() : null;
+  return svgNode(
+    "svg",
+    { viewBox: "-30 -14 260 170", class: "buddy hammock", "aria-hidden": "true" },
+    svgNode("clipPath", { id: "hammock-frame" }, svgNode("rect", { x: -28, y: -12, width: 256, height: 159, rx: 22 })),
+    svgNode("g", { "clip-path": "url(#hammock-frame)" }, season.back()),
+    oval(100, 139, 50, 4, season.shadow),
+    svgNode(
+      "g",
+      { class: "swing" },
+      // верёвки и дальний край гамака
+      stroke("M0 58L36 80M0 58L30 92M200 58L164 80M200 58L170 92", "#8a5a36", 2),
+      shape("M34 78Q100 104 166 78L170 92H30z", season.edge),
+      // ноги лежат на краю
+      limb("M80 104Q70 86 56 82"),
+      limb("M90 104Q84 80 68 76"),
+      // ботинки носками вверх
+      shape("M50 86Q44 72 47 66Q54 62 57 69L61 82z", "#1e3a8a"),
+      shape("M62 80Q56 66 59 60Q66 56 69 63L73 76z", "#1e3a8a"),
+      at(
+        120,
+        66,
+        0.8,
+        20,
+        svgNode(
+          "g",
+          { transform: "translate(-101 -75)" },
+          limb("M64 68Q34 58 44 42Q52 32 66 30M138 68Q168 58 158 42Q150 32 136 30"), // руки под головой
+          mascotBody("rest"),
+          head,
+        ),
+      ),
+      // ближний край накрывает его, как плед
+      shape("M28 84Q100 106 172 84Q158 120 100 123Q42 120 28 84z", season.cloth),
+      stroke(
+        "M50 92Q56 108 68 117M74 96Q78 112 84 121M100 98V122M126 96Q122 112 116 121M150 92Q144 108 132 117",
+        season.stripes,
+        2.5,
+      ),
+      stroke("M28 84Q100 106 172 84", season.edge, 4),
+    ),
+  );
+}
+
+// ===== src/page/panel/diagnostics.js =====
+/**
+ * Отчёт для разработчика («Скопировать диагностику»). Без ключей входа и имён.
+ */
+
+/** Собрать отчёт. */
+const buildReport = () => {
+  const l = lessonById(state.selectedLessonId);
+  return JSON.stringify(
+    {
+      version: VERSION,
+      mesh_menu: siteMenu.note,
+      requests: recording || [],
+      session_end: sessionEndInfo,
+      load_ms: loadTimes,
+      hw_sample: settings.get().hwSample || null,
+      final_sample: settings.get().finSample || null,
+      actions_form: learningForm
+        ? { rows: [...learningForm.rows.keys()], pupil: !!learningForm.who, save: !!learningForm.save }
+        : null,
+      actions_requests: learningRequests,
+      survey: {
+        requests: surveyRequests,
+        // уроков за период и «Н» по ученикам, без имён и номеров
+        attendance: Object.values(surveys).map(
+          d => d.attendance && { held: d.attendance.held, missed: Object.values(d.attendance.missed) },
+        ),
+      },
+      profile_keys: profileKeys,
+      attach_field: settings.get().attKey || null,
+      nohw_sample: settings.get().nohwTpl ? redact(settings.get().nohwTpl) : null,
+      journal: {
+        open: meshClass,
+        url: location.pathname + location.search + location.hash,
+        template: settings.get().jurl || null,
+        known: Object.keys(settings.get().jmap || {}).length,
+      },
+      finals: {
+        debt: debtSample,
+        read: finalsInfo,
+        words: [...finalMarks.values()].filter(f => /[а-яa-z]/i.test(f.v)).length,
+        example: finalSample,
+        count: finalMarks.size,
+        off: finalsUnavailable,
+        set_by_us: settings.get().finSet || null,
+      },
+      screen: {
+        w: innerWidth,
+        k: zoomFactor,
+        want: requestedZoom,
+        docked: dockedWidth,
+        body: document.body.clientWidth,
+        content: document.body.scrollWidth,
+      },
+      attestation: attestationSamples,
+      periods: {
+        used: l ? { ...currentPeriod(l), raw: undefined } : null,
+        found: Object.fromEntries(Object.entries(meshPeriods).slice(0, 6)),
+        tried: [...periodsRequested].length,
+      },
+      last_error: lastFailure,
+      forms: l
+        ? (state.forms[workFormsKey(l)] || []).map(f => ({ id: f.id, name: f.name, gs: f.gs, src: f.src }))
+        : null,
+      forms_used: l ? usedWorkForms(l) : null,
+      lesson: l ? redact(l.raw) : null,
+      theme_seen_in: l && l.theme ? findThemeOccurrences(l.theme) : null,
+      theme_sources: themeDiagnostics(l),
+      site_flags: scheduleFlags,
+      lesson_by_group: l && l.raw2 ? redact(l.raw2) : null,
+    },
+    null,
+    1,
+  );
+};
+
+// Без токена, имён и учеников: где вообще в данных сайта встречаются темы
+function themeDiagnostics(l) {
+  if (!l) {
+    return null;
+  }
+  const src = [];
+  for (const { url, d } of seenResponses) {
+    let ex = null;
+    let n = 0;
+    walkObjects(d, o => {
+      if (themeIdIn(o)) {
+        n++;
+        ex = ex || o;
+      }
+    });
+    if (n) {
+      src.push({ url: redactUrl(url), count: n, example: redact(ex) });
+    }
+  }
+  return {
+    marks_today: (seenMarksByLesson[l.id] || []).map(m => ({
+      theme: themeIdIn(m),
+      form: m.control_form_id,
+      date: m.date,
+      deleted: m.deleted_by != null,
+    })),
+    choices: themeChoices(l),
+    sources: src.slice(0, 15),
+  };
+}
+
+/** Начать запись образца. */
+const startRecording = () => {
+  recording = [];
+  planVersion++;
+  state.plan = null;
+  state.message = null;
+  state.tab = "les";
+  render();
+};
+
+const recordingCard = () =>
+  el(
+    "div",
+    { className: "card" },
+    el("b", {}, `Идёт запись: ${recording.length}`),
+    el(
+      "div",
+      { className: "s" },
+      "Сделай в самом МЭШ то, что и так нужно: задай одно ДЗ. Потом скопируй отчёт. Ключ входа и имена в отчёт не попадают.",
+    ),
+    recording.length > 0 && el("pre", {}, JSON.stringify(recording, null, 1)),
+    el(
+      "div",
+      { className: "row" },
+      el(
+        "button",
+        {
+          className: "go",
+          disabled: !recording.length,
+          onclick: () => copyText(buildReport(), "Отчёт скопирован. Вставь его в чат с Claude."),
+        },
+        "Скопировать отчёт",
+      ),
+      el(
+        "button",
+        {
+          onclick: () => {
+            recording = null;
+            render();
+          },
+        },
+        "Закончить запись",
+      ),
+    ),
+  );
+
+// ===== src/page/panel/top-bar.js =====
+/**
+ * Верхняя строка панели: день, урок, календарь, лента дней.
+ */
+
+/** Открытый урок. Нажатие возвращает к списку уроков дня. */
+function lessonButton() {
+  const l = lessonById(state.selectedLessonId) || state.lessons[0];
+  const otherDay = viewedDay() !== today() && dayShort(viewedDay());
+  return el(
+    "button",
+    {
+      className: "les" + (l.sub ? " sub" : ""),
+      "data-lesson": l.id,
+      "aria-label": `К списку уроков. Открыт ${l.group}, ${dayName(viewedDay())}, ${l.begin}`,
+      title: `${l.group}. Нажми, чтобы вернуться к списку уроков`,
+      disabled: state.busy,
+      onclick: () => setTab("day"),
+    },
+    el("small", { "aria-hidden": "true" }, "‹"),
+    el("b", {}, `${core.nth(state.lessons, l)} · ${(core.classOf(l.group) || l.group).toUpperCase()}`),
+    // в чужой день дату видно сразу: отметка уйдёт туда
+    el("span", { className: otherDay ? "date" : "", "data-day": viewedDay() }, otherDay || l.begin),
+    lessonTag(l) ? el("em", {}, lessonTag(l)) : el("span", { className: "one" }, subjectTitle(l)),
+  );
+}
+
+/** Содержимое верхней строки. tab — вкладка, plan — предпросмотр команды, lesson — выбранный урок. */
+function topBar(tab, plan, lesson) {
+  const inLesson = (tab === "les" || !!plan) && state.lessons.length > 0;
+  const blocked = state.loading || state.busy || pendingClicks.size > 0;
+  return [
+    isLoggedIn() &&
+      el(
+        "div",
+        { className: "nav" },
+        !inLesson && [
+          el(
+            "button",
+            {
+              "aria-label": "Предыдущий день с уроками",
+              title: "Предыдущий день с уроками",
+              disabled: blocked,
+              onclick: () => stepDay(-1),
+            },
+            "‹",
+          ),
+          el(
+            "button",
+            {
+              className: "day",
+              title: state.chosenDate ? "Открыт не сегодняшний день. Нажми, чтобы выбрать другой" : "Выбрать день",
+              "data-day": viewedDay(),
+              "aria-label": "Выбрать день: " + dayName(viewedDay()),
+              "aria-expanded": String(!!state.calendarMonth),
+              disabled: blocked,
+              onclick: () =>
+                state.calendarMonth ? ((state.calendarMonth = null), render()) : openCalendar(viewedDay().slice(0, 7)),
+            },
+            viewedDay() === today() ? "Сегодня" : dayShort(viewedDay()),
+          ),
+          el(
+            "button",
+            {
+              "aria-label": "Следующий день с уроками",
+              title: "Следующий день с уроками",
+              disabled: blocked,
+              onclick: () => stepDay(1),
+            },
+            "›",
+          ),
+        ],
+        inLesson && lessonButton(),
+        tab === "les" && !plan && lesson && homeworkButton(lesson),
+      ),
+    state.calendarMonth && calendarCard(),
+    tab === "les" && !plan && lessonById(state.selectedLessonId) && dayStrip(lessonById(state.selectedLessonId)),
+    state.chosenDate > today() &&
+      tab !== "les" &&
+      el("div", { className: "s" }, "Этот день ещё не наступил, можно только смотреть."),
+    inLesson && mismatchNotice(lesson),
+  ].filter(Boolean);
+}
+
+// ===== src/page/panel/plan-card.js =====
+/**
+ * Предпросмотр команды: что именно будет сделано, вопросы к учителю, кнопка отправки.
+ */
+
+/** Одна строка плана: ученик и отметка. */
+function planLine(p, l) {
+  const one = l.cands.length === 1;
+  const st = l.cands.find(c => c.id === l.pick);
+  const have = st ? (state.marks[p.lesson.id] || {})[st.id] : null;
+  return el(
+    "div",
+    {},
+    el(
+      "div",
+      { className: "ln" },
+      one
+        ? el("span", {}, st.name)
+        : selectBox(
+            [["", `«${l.word}» — кто это?`], ...l.cands.map(c => [c.id, c.name])],
+            l.pick,
+            v => {
+              l.pick = v ? +v : "";
+              p.at = Date.now();
+              render();
+            },
+            "Ученик",
+          ),
+      el("span", { className: "g" + (l.del ? " cut" : "") }, (l.del ? "убрать " : p.point ? "•" : "") + l.grade),
+    ),
+    l.fuzzy && el("div", { className: "s" }, `⚠ Ты написала «${l.word}». Проверь, тот ли это ученик.`),
+    l.grade === "Н" &&
+      !l.del &&
+      st &&
+      (absences[p.lesson.id] || {})[st.id] &&
+      el("div", { className: "s" }, "Н уже стоит, второй раз не поставлю."),
+    l.del &&
+      l.grade === "Н" &&
+      st &&
+      isExcusedAbsence((absences[p.lesson.id] || {})[st.id]) &&
+      el("div", { className: "msg warn" }, EXCUSED_WARNING),
+    l.del &&
+      st &&
+      !p.wait &&
+      !lessonsToWrite(p, l).length &&
+      el("div", { className: "s" }, "На этом уроке такого нет, пропущу."),
+    l.fid && l.grade !== "Н" && !p.wait && el("div", { className: "s" }, formOfLine(p, l).name),
+    l.del &&
+      !l.fid &&
+      l.grade !== "Н" &&
+      !p.wait &&
+      markToRemove(p, l) &&
+      el("div", { className: "s" }, "За: " + workFormName(p.lesson, markToRemove(p, l).form)),
+    l.grade !== "Н" &&
+      !l.del &&
+      !p.wait &&
+      have &&
+      have.some(m => m.form === (l.fid || p.form)) &&
+      el(
+        "div",
+        { className: "s" },
+        `За этот вид уже стоит: ${have
+          .filter(m => m.form === (l.fid || p.form))
+          .map(m => m.v)
+          .join(", ")}. Добавлю ещё одну.`,
+      ),
+  );
+}
+
+/** Надпись на кнопке отправки. */
+function planButtonText(p, blocked) {
+  const n = p.kind === "marks" ? p.lines.length : 0;
+  return state.busy
+    ? state.progressText || "Отправляю…"
+    : blocked === "wait"
+      ? "Проверяю…"
+      : p.keep
+        ? `Отложить (${n})`
+        : p.kind === "hw"
+          ? isFutureDay()
+            ? "Сохранить заготовку"
+            : "Задать в МЭШ"
+          : p.kind === "nohw"
+            ? "Отметить в МЭШ"
+            : planPhotoWarning(p)
+              ? "Поставить, фото загружу сама"
+              : p.lines && p.lines.every(l => l.del)
+                ? n > 1
+                  ? `Убрать (${n})`
+                  : "Убрать"
+                : p.lines && p.lines.some(l => l.del)
+                  ? `Сохранить изменения (${n})`
+                  : (p.point ? "Поставить точку" : "Поставить") + (n > 1 ? ` (${n})` : "");
+}
+
+/** Карточка предпросмотра. blocked — ответ planBlocker(p). */
+function planCard(p, blocked) {
+  return el(
+    "div",
+    { className: "card" },
+    el(
+      "div",
+      {},
+      el("b", {}, (p.lessons || [p.lesson]).map(l => l.group).join(", ")),
+      !p.lessons && lessonTag(p.lesson) && el("em", {}, lessonTag(p.lesson)),
+      !p.lessons &&
+        el(
+          "div",
+          { className: "s" },
+          `${dayPhrase()}, ${core.nth(state.lessons, p.lesson)} урок, ${p.lesson.begin}–${p.lesson.end}` +
+            (core.mins(p.lesson.begin) > minuteOfViewedDay() ? " · урок ещё не начался" : ""),
+        ),
+    ),
+    p.kind === "nohw"
+      ? el("div", {}, "Отметить «без домашнего задания»")
+      : p.kind === "hw"
+        ? el(
+            "div",
+            {},
+            (p.lessons || [p.lesson]).map(l => {
+              const st = homeworkOf(l);
+              return el(
+                "div",
+                { className: "s" },
+                `${(core.classOf(l.group) || l.group).toUpperCase()}: ` +
+                  (st.p
+                    ? "смотрю в МЭШ…"
+                    : (st.items || []).length
+                      ? "ДЗ уже задано, второе не отправлю"
+                      : st.none
+                        ? "сейчас «без ДЗ», заменю на задание"
+                        : st.next
+                          ? "на " + dayShort(st.next)
+                          : "следующий урок не нашла"),
+              );
+            }),
+            "ДЗ: " + p.text,
+          )
+        : p.lines.filter(l => !l.all).map(l => planLine(p, l)),
+    p.many &&
+      !p.wait &&
+      el(
+        "div",
+        {},
+        el(
+          "div",
+          { className: "ln" },
+          el(
+            "span",
+            {},
+            `${p.lines.some(l => !l.all) ? "Остальным" : "Всем"}, кто на уроке: ${p.lines.filter(l => l.all).length}`,
+          ),
+          el("span", { className: "g" }, (p.point ? "•" : "") + p.all),
+        ),
+        el(
+          "div",
+          { className: "s" },
+          p.lines
+            .filter(l => l.all)
+            .map(l => l.cands[0].name)
+            .join(", "),
+        ),
+        p.away.length > 0 && el("div", { className: "s" }, "Нет на уроке, пропускаю: " + p.away.join(", ")),
+        p.have.length > 0 && el("div", { className: "s" }, `Уже стоит ${p.all}, пропускаю: ` + p.have.join(", ")),
+      ),
+    p.many &&
+      !p.wait &&
+      p.lines.some(l => l.fid) &&
+      el(
+        "div",
+        { className: "s" },
+        "Вид работы: " +
+          formOfLine(
+            p,
+            p.lines.find(l => l.fid),
+          ).name,
+      ),
+    p.until &&
+      el(
+        "div",
+        { className: "row", style: "flex-wrap:nowrap" },
+        el("span", { style: "flex:1" }, "Точка: не сдаст к этому дню, и отметка станет обычной"),
+        dateBox(
+          p.until,
+          day => {
+            if (choosePointDay(p.lesson.groupId, day)) {
+              p.until = day;
+              p.at = Date.now();
+              render();
+            }
+          },
+          "Срок точки",
+        ),
+      ),
+    p.grades &&
+      !p.wait &&
+      planNeedsForm(p) &&
+      p.forms.length > 0 &&
+      selectBox(
+        [
+          ["", "Вид работы…"],
+          ...[...p.forms]
+            .sort((a, c) => !!photoWarning(a) - !!photoWarning(c))
+            .map(f => [f.id, (photoWarning(f) ? "📷 " : "") + f.name]),
+        ],
+        p.form,
+        v => {
+          p.form = v ? +v : "";
+          p.at = Date.now();
+          render();
+        },
+        "Вид работы",
+      ),
+    p.grades &&
+      !p.wait &&
+      p.choices.length > 0 &&
+      selectBox(
+        [["", "Тема урока…"], ...p.choices.map(c => [c.t, c.label])],
+        p.theme,
+        v => {
+          p.theme = v ? +v : "";
+          p.at = Date.now();
+          render();
+        },
+        "Тема урока",
+      ),
+    p.anyAbs &&
+      !p.wait &&
+      p.twin.length > 0 &&
+      el(
+        "label",
+        { className: "row" },
+        el("input", {
+          type: "checkbox",
+          checked: !!p.both,
+          disabled: state.busy,
+          onchange: e => {
+            p.both = e.target.checked;
+            p.at = Date.now();
+            render();
+          },
+        }),
+        "«Н» и на другие уроки класса в этот день: " + p.twin.map(l => l.begin).join(", "),
+      ),
+    p.killMark &&
+      !p.wait &&
+      el("div", { className: "msg warn" }, "Убранную отметку вернуть не получится, только поставить новую."),
+    planPhotoWarning(p) && el("div", { className: "msg warn" }, planPhotoWarning(p)),
+    blocked && blocked !== "wait" && el("div", { className: "msg bad" }, blocked),
+    blocked &&
+      blocked.includes("Записать образец") &&
+      !recording &&
+      el("button", { onclick: startRecording }, "Записать образец"),
+    blocked &&
+      blocked.includes(REPORT.send) &&
+      el(
+        "button",
+        { onclick: () => copyText(buildReport(), REPORT.copied) },
+        FOR_SHARING ? "Скопировать отчёт" : "Скопировать диагностику",
+      ),
+    el(
+      "div",
+      { className: "row", style: "flex-wrap:nowrap" },
+      el(
+        "button",
+        { className: "go", style: "flex:1", disabled: state.busy || !!blocked, onclick: sendPlan },
+        planButtonText(p, blocked),
+      ),
+      el(
+        "button",
+        {
+          disabled: state.busy,
+          onclick: () => {
+            planVersion++;
+            state.plan = null;
+            setCommandText("");
+            render();
+          },
+        },
+        "Отмена",
+      ),
+    ),
+  );
+}
+
+// ===== src/page/panel/lesson-tab.js =====
+/**
+ * Вкладка «Уроки», открытый урок: столбцы, список учеников с кнопками.
+ */
+
+/** «• Точка» и «Отложить»: что делает нажатие на отметку, пока кнопка включена. Обе выключены — просто ставить. */
+function modeButtons(L) {
+  const toggle = (key, other, text, title) =>
+    el(
+      "button",
+      {
+        className: "mode" + (state[key] ? " " + key : ""),
+        "aria-pressed": String(!!state[key]),
+        title,
+        onclick: () => {
+          state[key] = !state[key];
+          state[other] = false;
+          state.closingPoint = state.message = null;
+          render();
+          if (state.pointMode) {
+            loadNextLessonDay(L.groupId).then(render, () => {});
+          }
+        },
+      },
+      text,
+    );
+  return [
+    toggle(
+      "pointMode",
+      "postponeMode",
+      "• Точка",
+      "Предполагаемая отметка со сроком: не сдаст, и МЭШ сделает её обычной",
+    ),
+    toggle("postponeMode", "pointMode", "Отложить", "Запомнить отметку здесь, в МЭШ не отправлять"),
+  ];
+}
+
+const HOLD_MS = 1500; // меньше нельзя: убрать отметку неторопливым нажатием — обычное дело
+let holdTimer = null;
+
+/** Удержание стоящей отметки — ещё одна такая же. Отпустили раньше или увели мышь — не считается. */
+function startHold(e, s, g) {
+  if (e.button > 0) {
+    return;
+  }
+  const button = e.currentTarget;
+  const { clientX: x, clientY: y } = e;
+  const stop = () => {
+    clearTimeout(holdTimer);
+    button.classList.remove("hold");
+    ["pointerup", "pointercancel"].forEach(t => removeEventListener(t, stop, true));
+    removeEventListener("pointermove", moved, true);
+  };
+  const moved = m => Math.hypot(m.clientX - x, m.clientY - y) > 14 && stop();
+  clearTimeout(holdTimer);
+  button.style.setProperty("--hold", HOLD_MS + "ms");
+  button.classList.add("hold");
+  holdTimer = setTimeout(() => {
+    stop();
+    button.dataset.held = "1"; // отпускание после удержания — не нажатие
+    markTipSeen("hold");
+    toggleMark(s, g, false, true);
+  }, HOLD_MS);
+  ["pointerup", "pointercancel"].forEach(t => addEventListener(t, stop, true));
+  addEventListener("pointermove", moved, true);
+}
+
+/** Кнопка 5, 4, 3, 2 или Н у ученика. grades — отметки ученика в выбранном столбце. */
+function markButton(L, s, g, grades) {
+  const q = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
+  const qf = q && q.forms.find(f => f.id === q.form);
+  const ab = (absences[L.id] || {})[s.id];
+  const kn = isLessonLoaded(L.id);
+  const n = g === "Н" ? +!!ab : grades.filter(v => v === String(g)).length;
+  const dotted = state.pointMode && g !== "Н" && !n;
+  const canHold = n > 0 && g !== "Н" && !state.pointMode && !state.postponeMode;
+  const kept =
+    g === "Н" || !qf ? 0 : postponedFor(L).filter(x => x.sid === s.id && x.grade === g && x.form === qf.name).length;
+  const w = pendingClicks.has(`${L.id}|${s.id}|${g}`);
+  const up = g === "Н" && isExcusedAbsence(ab);
+  return el(
+    "button",
+    {
+      className:
+        (n ? "sel" : "") +
+        (g === "Н" ? " ab" : "") +
+        (up ? " up" : "") +
+        (kept ? " kept" : "") +
+        (dotted ? " dot" : "") +
+        (w ? " wait" : ""),
+      "aria-pressed": String(!!n),
+      title: !kn
+        ? "Ещё не загружено из МЭШ"
+        : w
+          ? "Сохраняю…"
+          : up
+            ? EXCUSED_WARNING
+            : kept
+              ? n
+                ? "В МЭШ стоит, и ещё одна такая же отложена"
+                : "Отложена, в МЭШ её нет"
+              : n
+                ? "Стоит. Нажми, чтобы убрать, или держи, пока кнопка не зальётся: поставлю ещё одну такую же"
+                : "Нажми, чтобы поставить",
+      "aria-label": `${s.name}: ${g}`,
+      disabled: !kn || state.busy || state.loading || (isFutureDay() && !(state.postponeMode && g !== "Н")),
+      onclick: e => e.currentTarget.dataset.held || toggleMark(s, g),
+      onpointerdown: e => canHold && startHold(e, s, g),
+      oncontextmenu: e => canHold && e.preventDefault(),
+    },
+    !absences[L.id] && g === "Н"
+      ? "?"
+      : state.postponeMode && kept > 1
+        ? `${g}×${kept}`
+        : n > 1
+          ? `${g}×${n}`
+          : dotted
+            ? "•" + g
+            : String(g),
+  );
+}
+
+/** Строка ученика. */
+function pupilRow(L, s, no, name) {
+  const q = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
+  const mk = state.marks[L.id] || {};
+  const ab = (absences[L.id] || {})[s.id];
+  const col = q && q.form;
+  const here = m => m.form === col && /^[2-5]$/.test(m.v);
+  const ms = (mk[s.id] || []).filter(m => here(m) && !m.until).map(m => m.v);
+  const other = (mk[s.id] || []).filter(m => !here(m) && !m.until);
+  const dots = pointsOf(L, s.id);
+  const closing = dots.find(p => p.id === state.closingPoint);
+  const cq = (markCounts[L.groupId] || {}).by;
+  const cn = cq ? (cq[s.id] || { n: 0 }).n : null;
+  const mn = minimumOf(L);
+  return el(
+    "div",
+    { className: "st" + (closing ? " closing" : "") },
+    el("small", {}, String(no + 1)),
+    el("span", { className: ab ? "off" : "", title: s.name }, closing ? "Сдал на…" : name),
+    dots.map(pointBadge),
+    !closing &&
+      other.length > 0 &&
+      el(
+        "i",
+        {
+          title: "Другие столбцы: " + other.map(m => `${workFormName(L, m.form)} — ${m.v}`).join(", "),
+        },
+        (k =>
+          (other.length > k ? "…" : "") +
+          other
+            .slice(-k)
+            .map(m => m.v)
+            .join(" "))(s.name.split(" ")[0].length > 9 ? 2 : 3),
+      ),
+    finalCodeOf(s.id)
+      ? el(
+          "b",
+          {
+            className: "cnt fin",
+            title: `${FINAL_CODE_NAMES[finalCodeOf(s.id)] || "Стоит: " + finalCodeOf(s.id)}. В минимум не идёт. Отметок за период: ${cn === null ? "?" : cn}`,
+          },
+          finalCodeOf(s.id),
+        )
+      : cn !== null &&
+          el(
+            "b",
+            {
+              className: "cnt" + (mn && cn < mn && periodEndsSoon(L) && !excludedReason(L, s.id) ? " low" : ""),
+              title:
+                `Отметок за период (${currentPeriod(L).name}): ${cn}` +
+                (mn ? `, минимум ${mn}` : "") +
+                (excludedReason(L, s.id) ? ". Отмечено «Не считать»" : ""),
+            },
+            mn ? `${cn}/${mn}` : String(cn),
+          ),
+    closing ? closingButtons(closing) : [5, 4, 3, 2, "Н"].map(g => markButton(L, s, g, ms)),
+  );
+}
+
+/** Пояснения к пометкам, которые есть в этом списке. Показывает инструкция. */
+function lessonLegend(L) {
+  const mn = minimumOf(L);
+  const cq = (markCounts[L.groupId] || {}).by;
+  const up = Object.values(absences[L.id] || {}).some(isExcusedAbsence);
+  return el(
+    "div",
+    { className: "s legend" },
+    el("span", {}, el("i", { className: "oth" }, "5"), "отметка в другом столбце"),
+    cq &&
+      el(
+        "span",
+        {},
+        el("b", { className: "cnt" }, mn ? `3/${mn}` : "3"),
+        (mn ? "отметок из минимума" : "отметок") +
+          (q => ` за ${q.name.toLowerCase()}, ${q.raw[0]} – ${q.raw[1]}`)(currentPeriod(L)) +
+          (mn ? ". Кому не хватает, покраснеет за две недели до конца" : ""),
+      ),
+    up && el("span", {}, el("b", { className: "lg" }, "Н"), "уважительная причина"),
+    [
+      ...new Set(
+        studentsOfLesson(L.id)
+          .map(x => finalCodeOf(x.id))
+          .filter(Boolean),
+      ),
+    ].map(v =>
+      el(
+        "span",
+        {},
+        el("b", { className: "cnt fin" }, v),
+        `${(FINAL_CODE_NAMES[v] || "отметка за период").toLowerCase()}, в минимум не идёт`,
+      ),
+    ),
+    studentsOfLesson(L.id).some(s => pointsOf(L, s.id).length) &&
+      el("span", {}, el("b", { className: "lg d" }, "•2"), "точка: сдал — нажми на неё. В минимум и средний не идёт"),
+    postponedFor(L).length > 0 && el("span", {}, el("b", { className: "lg k" }, "5"), "отложена, в МЭШ её нет"),
+  );
+}
+
+/** Вкладка целиком. */
+function lessonTab(L) {
+  const kids = [];
+  const mk = state.marks[L.id] || {};
+  const q = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
+  const qf = q && q.forms.find(f => f.id === q.form);
+  if (isHomeworkOpen(L)) {
+    kids.push(homeworkItem(L));
+  }
+  const kn = isLessonLoaded(L.id);
+  const going = state.loading || readingNow.get(L.id) > 0;
+  if (!kn && !going) {
+    kids.push(
+      el(
+        "div",
+        { className: "msg bad" },
+        el(
+          "div",
+          {},
+          "МЭШ не отдал отметки или Н этого урока. Что там стоит, я не знаю, поэтому нажимать пока нельзя.",
+        ),
+        el("button", { style: "margin-top:6px", onclick: () => reloadLesson(L.id) }, "Загрузить ещё раз"),
+      ),
+    );
+  }
+  kids.push(
+    el(
+      "div",
+      { className: "set stick" },
+      q && q.forms.length > 0
+        ? [formColumns(L, q, mk), state.formPickerOpen && formPicker(L, q, mk)]
+        : el("div", { className: "s" }, q ? "МЭШ не отдал виды работ для этого предмета." : "Узнаю вид работы и тему…"),
+      q &&
+        q.choices.length > 0 &&
+        selectBox(
+          [["", "Тема урока…"], ...q.choices.map(c => [c.t, c.label])],
+          q.theme,
+          v => {
+            q.theme = v ? +v : "";
+            if (v) {
+              L.theme = +v;
+              saveTheme(L.id, +v);
+            }
+            render();
+          },
+          "Тема для кнопок",
+        ),
+      photoWarning(qf) && el("div", { className: "msg warn" }, photoWarning(qf)),
+      (state.postponeMode || postponedFor(L).length > 0) &&
+        el(
+          "div",
+          { className: "msg warn row wait" }, // высота одна и та же, поэтому список не съезжает
+          el(
+            "span",
+            { style: "flex:1" },
+            postponedFor(L).length ? `Отложено: ${postponedFor(L).length}. В МЭШ не ушло` : "Отметки не уходят в МЭШ",
+          ),
+          postponedFor(L).length > 0 &&
+            el(
+              "button",
+              {
+                "aria-label": "Поставить на этот урок",
+                title: "Поставить отложенные на этот урок. Сначала покажу список",
+                disabled: !kn || state.busy || state.loading || isFutureDay() || pendingClicks.size > 0,
+                onclick: () => planPostponed(L),
+              },
+              "Поставить",
+            ),
+        ),
+      state.pointMode &&
+        el(
+          "div",
+          { className: "row note", style: "flex-wrap:nowrap" },
+          el("span", { className: "s" }, "Точка до"),
+          dateBox(
+            pointDayOf(L.groupId),
+            day => {
+              choosePointDay(L.groupId, day) && render();
+            },
+            "Срок точки",
+          ),
+          el(
+            "span",
+            { className: "s", style: "flex:1" },
+            pointDayOf(L.groupId) === nextLessonDay(L.groupId) ? "следующий урок" : dayShort(pointDayOf(L.groupId)),
+          ),
+        ),
+      el(
+        "div",
+        { className: "st all" },
+        modeButtons(L),
+        el("span", {}),
+        [5, 4, 3, 2].map(g =>
+          el(
+            "button",
+            {
+              "aria-label": `Всем: ${g}`,
+              title: `Подготовить ${g} всем, у кого нет Н. Отправится после подтверждения`,
+              disabled:
+                !kn || state.busy || state.loading || (isFutureDay() && !state.postponeMode) || pendingClicks.size > 0,
+              onclick: () => {
+                setCommandText(`${state.postponeMode ? "отложи " : ""}всем ${state.pointMode ? "точка " : ""}${g}`);
+                onCommandInput(state.commandText, true);
+              },
+            },
+            String(g),
+          ),
+        ),
+        el("i", { className: "noh" }, "всем"), // под этим местом столбец Н, всем сразу её не ставят
+      ),
+    ),
+  );
+  const ros = studentsOfLesson(L.id);
+  const oth = s =>
+    (mk[s.id] || []).filter(m => !m.until && !(m.form === (q && q.form) && /^[2-5]$/.test(m.v))).length +
+    pointsOf(L, s.id).length * 2;
+  const nm = nameFormatter(
+    ros.map(s => s.name),
+    Math.max(0, ...ros.map(oth)),
+  );
+  kids.push(
+    el(
+      "div",
+      {},
+      state.students[L.groupId]
+        ? ros.map((s, no) => pupilRow(L, s, no, nm(s.name)))
+        : el("div", { className: "s" }, "Загружаю список класса…"),
+    ),
+  );
+  return kids;
+}
+
+// ===== src/page/panel/messages.js =====
+/**
+ * Нижняя строка панели: что получилось, «Отменить», подсказка. На «Уроке» она есть всегда и одной высоты,
+ * поэтому список учеников не сдвигается. Ошибки и длинные сообщения раскрываются над ней, поверх списка.
+ */
+
+/** Сколько символов помещается в строку. Длиннее — над строкой. */
+const BRIEF_LENGTH = 48;
+
+const isImportant = m => !!(m.bad || m.warn || m.ask || m.load || m.diag);
+// «✓ …» говорит об одном ученике: имя видно, а хвост с видом работы можно и обрезать
+const isBrief = m => !isImportant(m) && m.t.length <= (m.t.startsWith("✓ ") ? 90 : BRIEF_LENGTH);
+
+let fadingMessage = null;
+let fadeTimer = null;
+
+/** Обычное сообщение гаснет само, чем длиннее, тем позже. Ошибка и вопрос остаются, пока их не закроют. */
+function fadeMessage(m) {
+  if (m === fadingMessage) {
+    return;
+  }
+  clearTimeout(fadeTimer);
+  fadingMessage = m;
+  if (!m || isImportant(m)) {
+    return;
+  }
+  fadeTimer = setTimeout(
+    () => {
+      if (state.message === m) {
+        state.message = null;
+        renderFoot();
+      }
+    },
+    Math.max(4000, m.t.length * 75),
+  );
+}
+
+/** Кнопки к сообщению: согласиться, повторить, скопировать диагностику. */
+function messageButtons(m) {
+  const close = () => {
+    state.message = null;
+    render();
+  };
+  return [
+    m.ask && [
+      el("button", { className: "on", onclick: m.ask.go }, m.ask.t),
+      el("button", { onclick: close }, "Оставить"),
+    ],
+    m.load &&
+      state.lessons.length > 0 &&
+      el(
+        "button",
+        {
+          disabled: state.busy || state.loading,
+          onclick: () => {
+            state.message = null;
+            loadDay(true);
+          },
+        },
+        "Попробовать ещё раз",
+      ),
+    m.diag &&
+      el(
+        "button",
+        { onclick: () => copyText(buildReport(), REPORT.copied) },
+        FOR_SHARING ? "Скопировать отчёт" : "Скопировать диагностику",
+      ),
+  ]
+    .flat()
+    .filter(Boolean);
+}
+
+/** Сообщение над строкой. */
+function messageBubble(m) {
+  const buttons = messageButtons(m);
+  return el(
+    "div",
+    { className: "bub msg" + (m.warn ? " warn" : m.bad ? " bad" : ""), role: m.bad ? "alert" : "status" },
+    el(
+      "div",
+      { className: "bubt" },
+      el("span", {}, m.t),
+      el(
+        "button",
+        {
+          className: "x",
+          "aria-label": "Закрыть сообщение",
+          onclick: () => {
+            state.message = null;
+            renderFoot();
+          },
+        },
+        "×",
+      ),
+    ),
+    buttons.length > 0 && el("div", { className: "row" }, buttons),
+  );
+}
+
+/** Что написано в строке, когда говорить не о чем: сколько уже стоит на уроке. */
+function lessonTotals(L) {
+  if (!isLessonLoaded(L.id)) {
+    return "";
+  }
+  const marks = Object.values(state.marks[L.id] || {}).flat().length;
+  const away = Object.keys(absences[L.id] || {}).length;
+  if (isFutureDay()) {
+    return "День ещё не наступил, можно только смотреть";
+  }
+  const twin = state.lessons.some(x => x.groupId === L.groupId && x.id !== L.id);
+  return `Отметок ${marks} · Н ${away}` + (state.absenceForAllLessons && twin ? " (на все уроки дня)" : "");
+}
+
+/** Нижняя строка целиком. L — открытый урок, если сейчас «Урок» со списком. */
+function statusLine(L) {
+  if (state.slowLoad) {
+    return [
+      el("span", { className: "say tip", role: "status" }, "МЭШ долго отвечает…"),
+      state.softSwitch &&
+        el("div", { className: "ftb" }, el("button", { className: "link", onclick: cancelDayLoad }, "Не ждать")),
+    ];
+  }
+  const m = state.message;
+  const brief = m && isBrief(m) ? m.t : "";
+  const hint = !brief && !(m && !isBrief(m)) && currentTip(L);
+  const un = L && undoForSelected();
+  const buttons = [
+    m && m.back && el("button", { className: "un short", "aria-label": "Вернуть", onclick: m.back }, "↶ Вернуть"),
+    hint &&
+      el(
+        "button",
+        {
+          className: "link",
+          onclick: () => {
+            markTipSeen(hint);
+            render();
+          },
+        },
+        "Понятно",
+      ),
+    un &&
+      el(
+        "button",
+        {
+          disabled: state.busy || state.loading || pendingClicks.size > 0,
+          onclick: undo,
+          "aria-label": "Отменить последнее",
+          title: "Твоё последнее действие на этом уроке: " + un.t,
+          className: "un" + (brief || hint ? " short" : ""),
+        },
+        "↶" + (hint ? "" : brief ? " Отменить" : " " + undoText(un)),
+      ),
+    (L ? state.journalStale : m && m.reload) &&
+      !recording &&
+      el(
+        "button",
+        {
+          className: "again",
+          disabled: state.busy || pendingClicks.size > 0,
+          onclick: () => {
+            saveTabState();
+            location.reload();
+          },
+          "aria-label": "Обновить журнал",
+          title: "Обновить журнал: таблица МЭШ сама не обновляется",
+        },
+        "↻",
+      ),
+  ].filter(Boolean);
+  const text = brief || (hint ? TIPS[hint] : L ? lessonTotals(L) : "");
+  if (!text && !buttons.length) {
+    return null;
+  }
+  return [
+    el(
+      "span",
+      { className: "say" + (brief ? " ok" : hint ? " tip" : ""), role: brief ? "status" : "note", title: text },
+      text,
+    ),
+    el("div", { className: "ftb" }, buttons),
+  ];
+}
+
+/** Перерисовать только низ: список под рукой не трогаем. */
+function renderFoot() {
+  const m = state.message;
+  if (m && m.reload) {
+    state.journalStale = true;
+  }
+  const L = state.tab === "les" && !state.plan && !state.helpTopic && !emptyScene() ? selectedLesson() : null;
+  const line = statusLine(L);
+  ui.foot.replaceChildren(...[m && !isBrief(m) && messageBubble(m), line].flat().filter(Boolean));
+  ui.foot.classList.toggle("bare", !line && !L);
+  ui.foot.hidden = !L && !line && !m;
+  fadeMessage(m);
+}
+
+const selectedLesson = () => lessonById(state.selectedLessonId) || null;
+
+// ===== src/page/panel/render.js =====
+/**
+ * Отрисовка. render() перестраивает панель по state целиком; поле команды не пересоздаётся.
+ */
+
+// Каждая задача — на своей подписанной вкладке
+const TABS = [
+  ["les", "Уроки"],
+  ["per", "Четверть"],
+  ["late", "Дела"],
+];
+
+/** Класс переходит с «Четверти» на «Урок» и обратно. Уходим с вкладки from на to. */
+function rememberClass(from, to) {
+  if (from === to) {
+    return;
+  }
+  if (from === "per") {
+    state.carriedClass = state.quarterShowAll ? null : quarterClass();
+    state.quarterGroupId = null;
+  }
+  const L = lessonById(state.selectedLessonId);
+  if (to === "per") {
+    const l = state.carriedClass || (from === "les" && !catchUpNeeded ? L : null);
+    state.quarterGroupId = l ? l.groupId : null;
+    if (from === "les" || from === "day") {
+      state.quarterShowAll = from === "day"; // из урока — к его классу, из списка уроков — к списку классов
+    }
+    state.carriedClass = null;
+  }
+}
+
+/** Вкладка «Уроки» — это список дня ("day") и открытый из него урок ("les"). */
+const onLessonsTab = () => state.tab === "les" || state.tab === "day";
+
+/** Нажали «Уроки»: из урока — к списку дня, с других вкладок — туда, где были; с «Четверти» — к тому же классу. */
+function openLessonsTab() {
+  const back = (state.tab === "per" && !state.quarterShowAll) || !state.lessonsList ? "les" : "day";
+  setTab(state.tab === "les" ? "day" : state.tab === "day" ? "day" : back);
+}
+
+/** Переключить вкладку. */
+function setTab(t) {
+  if (state.busy) {
+    return;
+  }
+  if (t === "per" && state.tab === "per") {
+    return openClassList();
+  }
+  if (state.plan) {
+    planVersion++;
+    state.plan = null;
+    setCommandText("");
+  }
+  const from = state.tab;
+  rememberClass(from, t);
+  if (onLessonsTab()) {
+    state.lessonsList = from === "day";
+  }
+  state.tab = t;
+  state.helpTopic = state.finalsConfirm = null;
+  state.calendarMonth = null;
+  state.formPickerOpen = false;
+  state.closingPoint = state.countOpen = null;
+  state.hint = null;
+  if (state.message && !state.message.load) {
+    state.message = null;
+  }
+  if (t === "les") {
+    catchUp(); // до отрисовки, чтобы не мелькнул прежний класс
+  }
+  render();
+  ui.box.querySelector(".bd").scrollTop = 0;
+  if (t === "day") {
+    // задать ДЗ могли и в самом МЭШ: то, что читали больше десяти секунд назад, спросим снова
+    Object.keys(homeworkInfo).forEach(
+      k => homeworkInfo[k].p || Date.now() - homeworkInfo[k].at < 10000 || delete homeworkInfo[k],
+    );
+    loadDaySummary();
+  }
+  if (t === "late") {
+    state.dealOpen = null;
+    ensureQuarterDeals();
+  }
+  if (t === "per") {
+    state.quarterShowAll || loadQuarterClass(quarterClass());
+    loadMyClasses(true).then(() => state.tab === "per" && !state.quarterShowAll && loadQuarterClass(quarterClass()));
+  }
+}
+
+/** Показать или спрятать панель. Если меняется масштаб вкладки, ждём его, чтобы всё сдвинулось одним кадром. */
+function updatePanelVisibility() {
+  if (panelVisible === isPanelWanted()) {
+    if (showTimer) {
+      clearTimeout(showTimer);
+      showTimer = null;
+    }
+  } else if (!showTimer) {
+    if (!zoomUnavailable && Math.abs(wantedZoom() - zoomFactor) > 0.005) {
+      showTimer = setTimeout(() => {
+        showTimer = null;
+        panelVisible = isPanelWanted();
+        render();
+      }, 600);
+    } else {
+      panelVisible = isPanelWanted();
+    }
+  }
+}
+
+/** Кнопка у края экрана, когда панель свёрнута. due — уроки без ДЗ. */
+function renderTabButton(due) {
+  const tt = recording ? `запись ${recording.length}` : due.length ? `ДЗ ${due.length}` : "";
+  if (ui.tab.dataset.t !== tt) {
+    ui.tab.dataset.t = tt;
+    ui.tab.setAttribute(
+      "aria-label",
+      "Открыть " + APP_NAME + (recording ? ", идёт запись" : due.length ? `, не задано ДЗ: ${due.length}` : ""),
+    );
+    ui.tab.title =
+      (due.length && !recording ? `Не задано ДЗ: ${due.length}. ` : "") +
+      "Открыть (Alt + M). Можно передвинуть вверх или вниз";
+    ui.tab.replaceChildren(
+      el(
+        "span",
+        { className: "pill" },
+        mascotFace(),
+        tt && el("span", { className: "bdg" }, tt),
+        el("span", { className: "nm", "aria-hidden": "true" }, APP_NAME),
+      ),
+    );
+  }
+}
+
+/** Перерисовать панель. */
+function render(quiet) {
+  if (!ui) {
+    return;
+  }
+  updatePanelVisibility();
+  const due =
+    state.lessons.length && state.day === today()
+      ? homeworkDue().filter(({ l }) => !isDealHidden("hw|" + l.groupId + "|" + today()))
+      : [];
+  ui.tab.hidden = panelVisible || !!showTimer; // панель вот-вот встанет, кнопке мелькать незачем
+  ui.box.hidden = !panelVisible;
+  ui.tab.className = "tab" + (due.length || recording ? " due" : "");
+  dockPanel(0, quiet === true);
+  renderTabButton(due);
+  if (!isPanelWanted()) {
+    return saveTabState();
+  }
+  ui.mic.textContent = state.micOn ? "■" : "🎤";
+  ui.mic.className = state.micOn ? "on" : "";
+  ui.mic.disabled = ui.inp.disabled = state.busy;
+  const L = lessonById(state.selectedLessonId);
+  const p = state.plan;
+  const kids = [];
+  let sc = emptyScene();
+  const t = state.tab;
+  const onLes = t === "les" || !!p;
+  const badge = { late: isLoggedIn() ? collectDeals().count : 0 };
+  const isOpen = k => t === k || (k === "les" && t === "day");
+  ui.tabs.hidden = !isLoggedIn();
+  ui.tabs.replaceChildren(
+    ...TABS.map(([k, n]) =>
+      el(
+        "button",
+        {
+          role: "tab",
+          "aria-selected": String(isOpen(k)),
+          className: isOpen(k) ? "sel" : "",
+          disabled: state.busy,
+          onclick: () => (k === "les" ? openLessonsTab() : setTab(k)),
+        },
+        n,
+        badge[k]
+          ? el("i", { className: k === "late" && allPoints().some(isPointDueSoon) ? "hot" : "" }, String(badge[k]))
+          : null,
+      ),
+    ),
+  );
+  if (t === "late" || t === "set" || t === "per") {
+    sc = !isLoggedIn() || (t === "per" && sessionEnded) ? sc : null;
+  }
+  if (p && sessionEnded) {
+    sc = null; // набранную команду не прячем
+  }
+  if (sc && sessionEnded && state.message && state.message.t.includes(SESSION_END_TEXT)) {
+    state.message = null; // то же самое сказано на экране
+  }
+  ui.cmd.hidden = !!sc || !onLes || !state.commandOpen;
+  ui.cb.hidden = !isLoggedIn() || !!sc;
+  ui.cb.className = "gear" + (state.commandOpen && t === "les" ? " onn" : "");
+  if (sc) {
+    kids.push(keepScene(sc));
+  }
+  for (const e of [ui.view, ui.cmd]) {
+    e.inert = !!(state.softSwitch && state.loading && t !== "per");
+    e.classList.toggle("dim", e.inert);
+  }
+  ui.top.className = "set top";
+  ui.top.hidden = !isLoggedIn() || t === "late" || t === "set" || (t === "per" && !p);
+  ui.top.replaceChildren(...topBar(t, p, L));
+  if (state.hint && !p) {
+    kids.push(el("div", { className: "s" }, state.hint));
+  }
+  if (p) {
+    kids.push(planCard(p, planBlocker(p)));
+  }
+  if (learningForm && !p) {
+    kids.unshift(learningCard());
+  }
+  if (recording) {
+    kids.push(recordingCard());
+  }
+  if (!p && t === "set") {
+    kids.push(settingsCard());
+  }
+  if (!p && t === "late") {
+    kids.push(todoTab());
+  }
+  if (!sc && !p && t === "day") {
+    kids.push(dayCard());
+  }
+  if (!sc && !p && t === "per") {
+    kids.push(...quarterTab());
+  }
+  if (L && !p && t === "les" && !sessionEnded) {
+    kids.push(...lessonTab(L));
+  }
+  const help = !!state.helpTopic && !p;
+  if (help) {
+    kids.splice(0, kids.length, helpScreen());
+    ui.top.hidden = ui.cmd.hidden = true;
+  }
+  ui.help.className = "gear" + (help ? " onn" : "");
+  ui.help.setAttribute("aria-expanded", String(help));
+  renderFoot();
+  // Пока печатают текст ДЗ, поле не трогаем
+  const act = ui.root.activeElement;
+  if (!(
+    act &&
+    (act.classList.contains("hwt") || act.classList.contains("keepf")) &&
+    (t === "set" || t === "les" || t === "day" || help)
+  )) {
+    ui.view.replaceChildren(...kids.filter(Boolean));
+  }
+  refreshDropdown();
+  saveTabState();
+}
+
+// ===== src/page/boot.js =====
+/**
+ * Запуск и периодические проверки.
+ */
+
+/** Вход узнали: загружаем день. */
+function onReady() {
+  noteLoadTime("login");
+  loadTeacherSettings();
+  render();
+  if (!state.lessons.length) {
+    loadDay();
+  }
+}
+
+const boot = () => {
+  mount();
+  // МЭШ при загрузке раскрывает своё меню: ловим его сразу, пока он не разложил по нему журнал
+  const quick = setInterval(() => {
+    try {
+      updateSiteMenu();
+    } catch {}
+    if (siteMenu.tries || Date.now() - startedAt > 20000) {
+      clearInterval(quick);
+    }
+  }, 100);
+  setInterval(() => {
+    try {
+      updateSiteMenu();
+    } catch (e) {
+      siteMenu.note = String(e.stack);
+    }
+  }, 700);
+  setInterval(() => {
+    try {
+      watchLearningForm();
+    } catch {}
+    try {
+      watchSchedulePage();
+    } catch {}
+  }, 1000);
+  setInterval(() => {
+    if (!ui.host.isConnected) {
+      document.documentElement.append(ui.host);
+    }
+    try {
+      followMesh();
+      ensureMyClasses();
+      ensureQuarterDeals();
+    } catch {}
+  }, 2000);
+  setInterval(() => {
+    if (state.day && state.day !== viewedDay() && !state.loading && !state.busy && !pendingClicks.size) {
+      state.lessons = [];
+      loadDay();
+    } else {
+      followBell();
+      autoSendHomework();
+      if (!state.open) {
+        render();
+      }
+    }
+  }, 30000);
+};
+
+document.body ? boot() : addEventListener("DOMContentLoaded", boot);
+
+})();
