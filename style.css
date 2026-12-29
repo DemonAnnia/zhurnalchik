@@ -88,6 +88,21 @@ footer { margin-top: 48px; font-size: 15px; color: var(--soft); }
 .more { max-width: 720px; margin: 0; padding-left: 22px; }
 .more li { margin: 0 0 8px; }
 .scene + h3 { margin-top: 28px; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: start; }
+.keycard { border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px 14px; }
+.keyhead { display: block; margin: 20px 0 6px; font-size: 18px; }
+.keycard > .keyhead:first-child { margin-top: 0; }
+.pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 58px; gap: 6px; margin: 12px 0; }
+.pk { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; color: #6b7589; font-size: 15px; line-height: 1.2; }
+.pk.act { background: #e8eefd; border: 1.5px solid var(--blue); color: #1e3a8a; font-size: 20px; font-weight: 700; }
+.pk small { font-size: 13px; font-weight: 500; }
+.pk.w { grid-column: span 2; }
+.pk.h { grid-row: span 2; }
+.keynote { color: var(--soft); font-size: 15px; margin: 0 0 8px; }
+.keyrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.keyset { flex: 0 0 136px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+kbd { font: 600 14px/1.4 system-ui, sans-serif; border: 1px solid #b9c3d6; border-bottom-width: 3px; border-radius: 6px; padding: 2px 8px; background: #fff; }
+@media (max-width: 480px) { .keycard { padding: 18px 16px 12px; } .pk.act.h { font-size: 17px; } .pk small { font-size: 12px; } .keyset { flex-basis: 124px; } }
 @media (max-width: 1000px) {
   .guide { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .guide main { padding-top: 16px; }
@@ -107,5 +122,5 @@ footer { margin-top: 48px; font-size: 15px; color: var(--soft); }
 @media print {
   .side, .bar { display: none; }
   .guide { display: block; }
-  .scene { break-inside: avoid; }
+  .scene, .keycard { break-inside: avoid; }
 }

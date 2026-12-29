@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Журнальчик для МЭШ
 // @namespace    zhurnalchik
-// @version      0.71.0
+// @version      0.74.0
 // @description  Отметки, «Н», ДЗ и подсчёт отметок за четверть прямо в журнале МЭШ. Быстро и без лишних окон. Неофициальное расширение.
 // @license      MIT
 // @icon         data:image/png;base64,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
@@ -1444,7 +1444,7 @@ window.__meshHelper = true;
  * Имя и версия программы, адреса API МЭШ. Версию подставляет сборка из static/manifest.json.
  */
 
-const VERSION = "0.71.0";
+const VERSION = "0.74.0";
 
 const APP_NAME = "Журнальчик"; // имя программы, меняется только здесь и в manifest.json
 
@@ -1710,6 +1710,7 @@ const state = {
   busy: false,
   loading: false,
   message: null,
+  replies: {}, // недописанные ответы на работы: «задание|ученик» → текст
   homeworkEdit: null, // заданное ДЗ, которое сейчас меняют, см. homework/homework-edit.js
   closingPoint: null, // точка, у которой в строке открыто «сдал на»
   journalStale: false, // в МЭШ записали, а таблица на странице ещё старая
@@ -4705,8 +4706,9 @@ function toggleMark(st, g, sure, again) {
 /**
  * Комментарий к отметке, любой: поле под учеником в списке урока.
  *
- * Новая отметка уходит в МЭШ сразу с комментарием. Как МЭШ меняет комментарий у стоящей, мы не видели, поэтому
- * ставим такую же отметку с новым текстом и, только когда она появилась в журнале, убираем прежнюю.
+ * Новая отметка уходит в МЭШ сразу с комментарием. У стоящей меняем текст, как сам МЭШ: PUT /marks/{id}, та же запись
+ * с новым комментарием (вид запроса — из кода страницы учителя, 29.12.2026). Не принял — ставим такую же отметку
+ * с новым текстом и, только когда она появилась в журнале, убираем прежнюю: этот способ проверен на настоящем МЭШ.
  *
  * state.comment: { lid, sid, markId, text } — открытое поле; text === null — его ещё не трогали.
  */
@@ -4733,6 +4735,30 @@ function toggleComment(L, sid) {
 function commentForNewMark(L, sid) {
   const open = commentOpenFor(L, sid);
   return open && !marksForComment(L, sid).length ? (open.text || "").trim() : "";
+}
+
+/**
+ * Поменять комментарий у той же отметки. mark — то, из чего markBody собирает запись, id — её номер в МЭШ.
+ * true — текст в журнале новый, false — МЭШ правку не принял и отметка прежняя. Непонятно, что вышло, — ошибка.
+ */
+async function rewriteComment(id, mark, text) {
+  let refusal = null;
+  await api("PUT", `${CORE_API}/marks/${id}`, { body: { ...markBody({ ...mark, comment: text }), id } }).catch(
+    e => (refusal = e),
+  );
+  const own = by => (by[mark.sid] || []).find(x => x.id === id);
+  const isDone = by => !!own(by) && (own(by).comment || "") === text;
+  const now = await readBack("правка комментария", () => loadMarks(mark.lid, true), isDone, refusal);
+  if (!own(now) || own(now).v !== String(mark.v)) {
+    throw new MeshError("отметка в журнале изменилась, проверь её в МЭШ");
+  }
+  if (isDone(now)) {
+    return true;
+  }
+  if (refusal && !(refusal.status >= 400 && refusal.status < 500)) {
+    throw refusal; // нет связи или сбой: вторую отметку вслепую не ставим
+  }
+  return false;
 }
 
 /** Сохранить комментарий у стоящей отметки m. */
@@ -4765,6 +4791,18 @@ async function saveComment(L, pupil, m, text) {
     const before = await loadMarks(L.id, true);
     if (!has(m.id)(before)) {
       throw new MeshError("этой отметки в журнале уже нет");
+    }
+    if (await rewriteComment(m.id, body, text)) {
+      state.undoStack.push({
+        lid: L.id,
+        ids: [],
+        rewritten: { id: m.id, mark: body, comment: m.comment || "" },
+        t: `${pupil.name}, комментарий к ${m.v}`,
+      });
+      state.comment = null;
+      state.message = { t: `✓ ${pupil.name} — комментарий к ${m.v} ${text ? "сохранён" : "убран"}`, reload: true };
+      state.busy = false;
+      return render();
     }
     const known = new Set((before[pupil.id] || []).map(x => x.id));
     const isNew = x => !known.has(x.id) && x.v === m.v && x.form === m.form;
@@ -5852,6 +5890,18 @@ async function undo() {
   }
   state.busy = true;
   render();
+  if (u.rewritten) {
+    const { id, mark, comment } = u.rewritten;
+    const isBack = await rewriteComment(id, mark, comment).catch(() => false);
+    if (isBack) {
+      state.undoStack = state.undoStack.filter(x => x !== u);
+    }
+    state.message = isBack
+      ? { reload: 1, t: "Отменила: " + u.t }
+      : { bad: 1, reload: 1, t: "Не отменилось, проверь журнал: " + u.t };
+    state.busy = false;
+    return render();
+  }
   const backM = [];
   for (const m of u.marks || []) {
     let ok = false;
@@ -9981,7 +10031,7 @@ function autoSendCard() {
 
 // ===== src/page/homework/pupil-works.js =====
 /**
- * Работы, которые ребята прислали к ДЗ: фото, файлы и текст ответа. Только чтение.
+ * Работы, которые ребята прислали к ДЗ: фото, файлы и текст ответа. Ответить на них — homework/work-reply.js.
  * Список ДЗ и присланное берём теми же запросами, что страница «Проверка задания» в МЭШ. У себя работы не храним.
  */
 
@@ -9992,7 +10042,7 @@ const TO_CHECK = 2; // статус МЭШ «Требует проверки»
 
 /**
  * { at, day, list, p — загружается }. list — [{ gid, to, total, sent, digital, ordinary, text }]: присланное всё вместе,
- * только к ЦДЗ и только к обычному заданию. Работа — { key, sid, name, files, answer, status }.
+ * только к ЦДЗ и только к обычному заданию. Работа — { key, sid, name, files, answer, status, reply }.
  */
 let worksBook = null;
 
@@ -10027,6 +10077,7 @@ function sentWork(r) {
         files,
         answer,
         status: (r.status || {}).id,
+        reply: replyOf(r),
       }
     : null;
 }
@@ -10068,6 +10119,7 @@ function gatherWorks(rows) {
             ...same,
             files: [...same.files, ...work.files],
             answer: [same.answer, work.answer].filter(Boolean).join("\n"),
+            reply: same.reply.answerId ? same.reply : work.reply,
             key: same.key + "+" + work.key,
             status: [same.status, work.status].includes(TO_CHECK) ? TO_CHECK : same.status,
           }
@@ -10353,6 +10405,105 @@ async function downloadWorks(works, title, pupilName) {
       ? { bad: 1, diag: 1, t: `Скачано файлов: ${ready.length}. Не скачались: ${missed.join(", ")}.` }
       : { bad: 1, diag: 1, t: `Файлы не скачались. ${FILE_HELP}` };
   render();
+}
+
+// ===== src/page/homework/work-reply.js =====
+/**
+ * Ответ ученику на присланную работу, без отметки: «Переделай № 3». В МЭШ это «Комментарий учителя» к ответу ученика.
+ *
+ * Запрос взят из кода страницы учителя (29.12.2026): POST /homework_entry_teacher_answer, правка — PUT туда же с номером.
+ * Привязан ответ не к файлу, а к текстовому ответу ученика: нет его — и на странице МЭШ кнопка отправки неактивна.
+ *
+ * work.reply: { entry — задание, sid — ученик, answerId — ответ ученика, id и text — что уже ответил учитель }.
+ */
+
+const replyKey = reply => reply.entry + "|" + reply.sid;
+
+/** Куда отвечать по записи МЭШ о работе ученика. */
+function replyOf(r) {
+  const said = (r.homework_entry || {}).homework_entry_student_answer || {};
+  const own = said.homework_entry_teacher_answer || {};
+  return {
+    entry: r.homework_entry_id,
+    sid: r.student_id,
+    answerId: said.id || null,
+    id: own.id || null,
+    text: String(own.answer || "").trim(),
+  };
+}
+
+/** Отправить ответ и увидеть его в МЭШ. */
+async function sendReply(work) {
+  const { reply, name } = work;
+  const text = (state.replies[replyKey(reply)] ?? reply.text).trim();
+  if (state.busy || !text || text === reply.text) {
+    return;
+  }
+  state.busy = true;
+  state.message = null;
+  render();
+  const url = CORE_API + "/homework_entry_teacher_answer";
+  const body = {
+    answer: text,
+    homework_entry_id: reply.entry,
+    homework_entry_student_answers_id: reply.answerId,
+    student_id: reply.sid,
+    updated_at: `${toRuDate(today())} ${new Date().toTimeString().slice(0, 5)}`,
+  };
+  let refusal = null;
+  await (reply.id ? api("PUT", `${url}/${reply.id}`, { body }) : api("POST", url, { body })).catch(e => (refusal = e));
+  try {
+    // верим не ответу на запрос, а тому, что теперь лежит у работы
+    const read = async () => {
+      const row = (await readPupilHomeworks([reply.entry])).find(r => String(r.student_id) === String(reply.sid));
+      return row ? replyOf(row) : null;
+    };
+    const now = await readBack("ответ на работу", read, x => !!x && x.text === text, refusal);
+    if (!now || now.text !== text) {
+      throw refusal || new MeshError("в МЭШ его не видно");
+    }
+    Object.assign(reply, now);
+    delete state.replies[replyKey(reply)];
+    state.message = { t: `✓ ${name} — ответ на работу отправлен` };
+  } catch (e) {
+    state.message = { bad: 1, diag: 1, t: `${name}, ответ не отправился: ${e.message}. Текст остался в поле.` };
+  }
+  state.busy = false;
+  render();
+}
+
+/** Поле ответа под работой. */
+function replyField(work) {
+  const { reply, name } = work;
+  if (!reply.answerId) {
+    return el("div", { className: "s" }, "Ответить нельзя: ученик не написал текст, а МЭШ отвечает только на него.");
+  }
+  const text = state.replies[replyKey(reply)] ?? reply.text;
+  const isSame = value => !value.trim() || value.trim() === reply.text;
+  const send = el(
+    "button",
+    { disabled: state.busy || isSame(text), onclick: () => sendReply(work) },
+    reply.text ? (isSame(text) ? "Ответ отправлен" : "Обновить ответ") : "Ответить",
+  );
+  return el(
+    "div",
+    { className: "reply" },
+    el("textarea", {
+      className: "keepf",
+      rows: 2,
+      "aria-label": `Ответ на работу: ${name}`,
+      placeholder: "Ответ на работу, отметка не нужна",
+      value: text,
+      disabled: state.busy,
+      oninput: e => {
+        lastTouchAt = Date.now();
+        state.replies = { ...state.replies, [replyKey(reply)]: e.target.value };
+        send.disabled = isSame(e.target.value);
+        send.textContent = reply.text ? "Обновить ответ" : "Ответить";
+      },
+    }),
+    send,
+  );
 }
 
 // ===== src/page/homework/results-access.js =====
@@ -11001,7 +11152,7 @@ function digitalSettingsCard() {
     percent("five", "5"),
     percent("four", "4"),
     percent("three", "3"),
-    settingsCheckbox(!o.two, "Вместо 2 ставить НВ, «не выполнено»", (all, on) => {
+    settingsCheckbox(!o.two, "За тест вместо 2 ставить НВ, «не выполнено»", (all, on) => {
       all.cdz = { ...all.cdz, two: !on };
     }),
     line(
@@ -11444,6 +11595,7 @@ function workDetails(x, r, parts) {
           ),
         ),
       ),
+    work && replyField(work),
     checkCommentField(x, r),
   );
 }
@@ -11718,7 +11870,8 @@ function checkDoneCard(x, send) {
       el(
         "button",
         {
-          className: "go",
+          className: "go donego",
+          title: "Клавиша Enter",
           disabled: state.busy || state.loading,
           onclick: () => {
             state.checkDone = null;
@@ -11911,11 +12064,17 @@ function markInViewer(value) {
   }
   state.checkPart = v.x.id; // в список — на тот столбец, куда ставили
   state.checkDone = v.x.key;
+  checkDoneAt = Date.now();
   closeViewer();
 }
 
-const lowMark = () => (digitalSettings().two ? "2" : "НВ");
-const viewerMarks = () => ["5", "4", "3", ...(digitalSettings().two ? ["2"] : []), "НВ", "См"];
+// все отметки, как в списке. «Вместо 2 ставить НВ» в настройках — только про автоматические за тест
+const VIEWER_MARKS = ["5", "4", "3", "2", "НВ", "См"];
+
+/** Клавиши отметок. НВ и См — и на цифровом блоке, под правую руку, и буквами Н и С в любой раскладке. */
+const MARK_KEYS = { 5: "5", 4: "4", 3: "3", 2: "2", 0: "НВ", ".": "См", ",": "См" };
+const MARK_LETTERS = { KeyY: "НВ", KeyC: "См" };
+const KEY_HINTS = { НВ: "Клавиша 0 или Н", См: "Клавиша «точка» или С" };
 
 const isBigPhoto = () => dockedWidth > 0;
 
@@ -12061,6 +12220,7 @@ function viewerPanel(v) {
         className: isNew && target === value ? "kept" : stands && stands.v === value ? "sel" : "",
         "aria-pressed": String((isNew ? target : (stands || {}).v) === value),
         "aria-label": `${row.pupil.name}: ${value}`,
+        title: KEY_HINTS[value] || `Клавиша ${value}`,
         disabled: state.busy || !x.form || x.day > today(),
         onclick: () => markInViewer(value),
       },
@@ -12098,8 +12258,9 @@ function viewerPanel(v) {
     info && info.text && el("div", { className: "s asked", title: info.text }, "Задано: " + info.text),
     row.work.answer && el("div", { className: "said" }, row.work.answer),
     !isBigPhoto() && [photoNode(v.file), photoTools(v)],
+    replyField(row.work),
     checkCommentField(x, row),
-    el("div", { className: "vmarks" }, viewerMarks().map(mark)),
+    el("div", { className: "vmarks" }, VIEWER_MARKS.map(mark)),
     el(
       "div",
       { className: "s" },
@@ -12111,7 +12272,7 @@ function viewerPanel(v) {
   );
 }
 
-// С клавиатуры: 5 4 3 2 — отметка, стрелки — фото, потом следующий ученик, Esc — закрыть. Пока открыто фото, странице МЭШ эти клавиши не нужны
+// С клавиатуры: 5 4 3 2 0 и точка — отметка, стрелки — фото, потом следующий ученик, Esc — закрыть. Пока открыто фото, странице МЭШ эти клавиши не нужны
 addEventListener(
   "keydown",
   e => {
@@ -12126,16 +12287,35 @@ addEventListener(
       Escape: closeViewer,
       ArrowLeft: () => stepPhoto(-1),
       ArrowRight: () => stepPhoto(1),
-      5: () => markInViewer("5"),
-      4: () => markInViewer("4"),
-      3: () => markInViewer("3"),
-      2: () => markInViewer(lowMark()),
     };
-    if (keys[e.key]) {
+    const mark = MARK_KEYS[e.key] || MARK_LETTERS[e.code];
+    const act = keys[e.key] || (mark && !state.busy && (() => markInViewer(mark)));
+    if (act) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      keys[e.key]();
+      act();
     }
+  },
+  true,
+);
+
+let checkDoneAt = 0; // когда показали «Работы закончились»
+
+// Enter после последней работы — «Поставить». Только то, что уже видно полсекунды, и только если фокус ни на чём другом
+addEventListener(
+  "keydown",
+  e => {
+    const button = e.key === "Enter" && ui && panelVisible && !state.viewer && ui.view.querySelector(".donego");
+    if (!button || e.repeat || e.ctrlKey || e.altKey || e.metaKey || Date.now() - checkDoneAt < 500) {
+      return;
+    }
+    const a = document.activeElement;
+    if (ui.root.activeElement || (a && a !== document.body && a !== ui.host)) {
+      return;
+    }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    button.click();
   },
   true,
 );
@@ -13816,11 +13996,12 @@ const HELP_TOPICS = [
       "**Проверить** — всё, что было задано к этому уроку. Там баллы ЦДЗ, фото, файлы и ответы. Число — сколько ребят ждут тебя. В списке дня о том же говорит скрепка или метка ЦДЗ. Проверенное остаётся здесь же, зелёным.",
       "Столбец вверху — куда уйдёт отметка: **ЦДЗ** за тест, **ДЗ** за присланные работы. Плюс рядом меняет столбец для работ, я его запомню.",
       "Пунктир — отметка ещё не в МЭШ. Зелёная — уже стоит. Нажми на отметку, чтобы выбрать другую. Уходят они все сразу кнопкой **Поставить**.",
-      "**Проверить работы подряд** внизу: фото открывается крупно слева, поставила отметку, и сразу следующая работа. С клавиатуры: 5 4 3 — отметка, стрелки — листать фото, а после последнего откроется следующий ученик, Esc — закрыть. Работы закончились — кнопка **Поставить** тут же. Боком — **Повернуть**, мелко — нажми на само фото.",
+      "**Проверить работы подряд** внизу: фото открывается крупно слева, поставила отметку, и сразу следующая работа. Работы закончились — кнопка **Поставить** тут же. Всё это можно и без мышки, смотри тему «Клавиши». Боком — **Повернуть**, мелко — нажми на само фото.",
       "За работу уходят две записи: отметка в ДЗ и См, «просмотрено», в ЦДЗ. Так и в МЭШ видно, что фото проверено. Если в ЦДЗ уже что-то стоит или там будет отметка за тест, См не добавляю.",
       "Прислали фото к самому ЦДЗ, а ты его ещё не открывала: сама отметку не предложу, даже если тест сделан.",
       "Нажми на фамилию: под ней файлы и комментарий. Он уйдёт вместе с отметкой.",
       "Три точки: **Только не сдавшие** оставит в списке тех, кто ничего не прислал, и «Поставить» уйдёт только им. **Скачать все работы** одним архивом, файлы названы по фамилиям. В столбце ЦДЗ там же «См и НВ» вместо отметок: сделал — просмотрено, не сделал — не выполнено.",
+      "Ответить на работу без отметки: под фото поле **Ответ на работу**, напиши «переделай № 3» и нажми **Ответить**. МЭШ позволяет это, только если ученик написал к работе текст.",
       "«Без теста»: работу прислал, а тест не проходил. ×2 рядом с баллами: проходил тест дважды. Наведи мышку, и увидишь все попытки. Какую считать, выбери в настройках.",
       "Стоит НВ, а ученик потом сделал: он появится в «Делах» с пометкой «досдал». Заменить решаешь ты, кнопка **Заменить НВ** подготовит отметки.",
       "«Настройки» → **ЦДЗ**: проценты на 5, 4 и 3, что ставить вместо 2 и тем, кто не сделал, и когда ставить автоматически. Автоматически ставлю, только пока открыта вкладка МЭШ, и только за задания к урокам после включения.",
@@ -13885,6 +14066,22 @@ const HELP_TOPICS = [
       "«Иванову за дз 5, за устный 4» · «Иванову точка 2».",
       "«дз 7-А: §12, №3» · «без дз 7-А».",
       "Сначала покажу, как поняла. Если неясно, за что отметка, спрошу. В МЭШ уйдёт только после кнопки.",
+    ],
+  },
+  {
+    id: "keys",
+    title: "Клавиши",
+    keys: "клавиатура кнопки нампад num lock цифровой блок без мышки горячие быстро enter esc alt стрелки",
+    lines: [
+      "**Alt + M** открывает и закрывает панель.",
+      "**Esc** возвращает из «Проверить» и «Задать ДЗ» к отметкам. Написанное не пропадёт.",
+      "Проверяешь работы подряд: **5 4 3 2** — отметка, **0** или **Н** — НВ, **точка** или **С** — См. Сразу откроется следующая работа.",
+      "Там же стрелки **влево** и **вправо** листают фото, а после последнего открывают следующего ученика. **Esc** закрывает фото.",
+      "Работы закончились: **Enter** — «Поставить». До него отметки в МЭШ не уходят.",
+      "Цифры справа на клавиатуре тоже работают, если включён **Num Lock**. Пока курсор в комментарии, цифры пишутся как текст: щёлкни мимо поля.",
+      "Строка команд: **Enter** покажет, что поставлю, второй **Enter** отправит. **Shift + Enter** — новая строка, **Esc** — очистить.",
+      "Комментарий к стоящей отметке: **Enter** сохраняет, **Esc** закрывает.",
+      "Списки и календарь: стрелки, **Enter** — выбрать, **Esc** — закрыть. В списке можно набрать начало слова.",
     ],
   },
   {
@@ -18721,6 +18918,25 @@ input[type="checkbox"] {
 .ln.done {
   padding: 5px 0;
   border-bottom: 1px solid #eef1f7;
+}
+
+/* ответ ученику на работу: отдельно от комментария к отметке */
+.reply {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.reply textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.reply button {
+  flex: none;
+  max-width: 92px;
+  white-space: normal;
 }
 `;
 
