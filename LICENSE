@@ -1,6 +1,29 @@
+Журнальчик. Все права защищены.
+Copyright (c) 2026 DemonAnnia
+
+Эти условия действуют для версий 0.74.1 и новее.
+
+Можно: бесплатно установить программу с сайта https://demonannia.github.io/zhurnalchik/
+и пользоваться ею в своей работе, делиться ссылкой на этот сайт.
+
+Нельзя без письменного согласия автора: копировать код программы и его части, изменять
+его, выкладывать и передавать саму программу или её переделки, продавать её, использовать
+код в других программах.
+
+Программа предоставляется «как есть», без гарантий. Автор не отвечает за убытки от её
+использования. Программа неофициальная и не связана с МЭШ.
+
+Эти условия не касаются части кода из программы mesh-pult: на неё действует лицензия MIT,
+её текст приведён ниже. Версии до 0.74.0 включительно вышли под лицензией MIT, и для них
+она остаётся в силе.
+
+---
+
+Часть кода взята из программы mesh-pult. Её лицензия:
+
 MIT License
 
-Copyright (c) 2026 DemonAnnia
+Copyright (c) 2026 Myrat Myradov
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,7 +42,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Часть кода взята из программы mesh-pult (Myrat Myradov), тоже под лицензией MIT: static/LICENSE-mesh-pult.txt
