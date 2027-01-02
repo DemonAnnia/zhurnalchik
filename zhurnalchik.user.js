@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Журнальчик для МЭШ
 // @namespace    zhurnalchik
-// @version      0.74.1
+// @version      0.76.0
 // @description  Отметки, «Н», ДЗ и подсчёт отметок за четверть прямо в журнале МЭШ. Быстро и без лишних окон. Неофициальное расширение.
 // @license      Все права защищены
 // @icon         data:image/png;base64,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
@@ -634,10 +634,10 @@ function parseCommand(raw, students, formNames = []) {
     const who = "(?:всем|всему|все|остальным|остальные)(?:\\s+(?:классу|ученикам|по))*";
     if (/(^|[\s,;])(всем|всему|все|остальным|остальные)(?=[\s,;]|$)/.test(t)) {
       const m =
-        t.match(new RegExp(`(^|[\\s,;])${who}\\s+(${num})(?=[\\s,;.!]|$)`)) ||
+        t.match(new RegExp(`(^|[\\s,;])${who}\\s+(${num}|н)(?=[\\s,;.!]|$)`)) || // «всем нет» не берём: слишком похоже на обычную речь
         t.match(new RegExp(`(^|[\\s,;])(${num})\\s+${who}(?=[\\s,;.!]|$)`));
       if (!m) {
-        return { error: "Всем сразу можно поставить только отметку: «всем 5» или «всем 5 кроме Иванова»." };
+        return { error: "Всем сразу можно поставить отметку или Н: «всем 5», «всем Н», «всем 5 кроме Иванова»." };
       }
       all = { grade: GRADE_WORDS[m[2]], except: [] };
       t = t.replace(m[0], " , ");
@@ -1441,7 +1441,7 @@ window.__meshHelper = true;
  * Имя и версия программы, адреса API МЭШ. Версию подставляет сборка из static/manifest.json.
  */
 
-const VERSION = "0.74.1";
+const VERSION = "0.76.0";
 
 const APP_NAME = "Журнальчик"; // имя программы, меняется только здесь и в manifest.json
 
@@ -1565,11 +1565,12 @@ const HEADERS_TO_KEEP = new Set([
 
 const nativeFetch = window.fetch.bind(window);
 
-/** Адрес принадлежит API этого же сайта. */
+/** Адрес принадлежит API этого же сайта или реестру фото работ. */
 const isApiUrl = u => {
   try {
     const x = new URL(u, location.href);
-    return x.origin === location.origin && x.pathname.startsWith("/api/");
+    const isPhotoWork = /(^|\.)mos\.ru$/.test(x.hostname) && (isPhotoStoreUrl(u) || isRegistryUrl(u));
+    return isPhotoWork || (x.origin === location.origin && x.pathname.startsWith("/api/"));
   } catch {
     return false;
   }
@@ -1581,6 +1582,12 @@ const clubHeaders = {};
 /** Запомнить заголовок запроса страницы, если он нужен для наших запросов. url — куда страница обращалась. */
 const learnHeader = (k, v, url) => {
   k = String(k).toLowerCase();
+  if (isPhotoStoreUrl(url)) {
+    return notePhotoStore(url, k, v); // ключ здесь — от одного файла, а не вход в МЭШ
+  }
+  if (isRegistryUrl(url)) {
+    return noteRegistryHeader(k, v, url);
+  }
   if (HEADERS_TO_KEEP.has(k) && k !== "authorization" && v && String(url).includes(CLUBS_API)) {
     const isNew = clubHeaders[k] !== String(v);
     clubHeaders[k] = String(v);
@@ -2049,6 +2056,15 @@ const ICONS = {
     iconShape("rect", { x: 2.8, y: 7, width: 18.4, height: 13, rx: 3 }),
     svgNode("circle", { cx: 12, cy: 13.4, r: 3.5, fill: "#fff" }),
   ],
+  cameraplus: () => [
+    iconPath("M8.3 7l1.4-2.6h4.6L15.7 7"),
+    iconShape("rect", { x: 2.8, y: 7, width: 18.4, height: 13, rx: 3 }),
+    iconPath("M12 10.2v6.4M8.8 13.4h6.4", 2),
+  ],
+  eraser: () => [
+    iconShape("path", { d: "M4.2 14.6L13.6 5a2 2 0 0 1 2.8 0l3.4 3.4a2 2 0 0 1 0 2.8l-8 8H8.2l-4-4z" }),
+    iconPath("M9.2 9.6l6 6M8 20h12"),
+  ],
   clip: () =>
     iconPath(
       "M19.5 11l-7.8 7.8a4.6 4.6 0 0 1-6.5-6.5l8.1-8.1a3.1 3.1 0 0 1 4.4 4.4l-7.9 7.9a1.5 1.5 0 0 1-2.2-2.2l6.9-6.9",
@@ -2176,6 +2192,7 @@ const isMarkRequest = (m, u) => m === "POST" && isApiUrl(u) && /\/marks$/.test(n
 
 /** Нужен ли образец этого запроса. */
 const isWorthSampling = (m, u) =>
+  (m === "POST" && isApiUrl(u) && /\/mark\/by_student_work\//.test(u)) ||
   isMarkRequest(m, u) ||
   isSurveyRequest(u) ||
   (learningForm && m !== "GET" && isApiUrl(u)) ||
@@ -2187,6 +2204,10 @@ const isWorthSampling = (m, u) =>
 
 /** Сохранить образец запроса, если он нам нужен. */
 function saveSample(method, url, body, status, resp) {
+  if (/\/mark\/by_student_work\//.test(url)) {
+    status < 300 && learnRegistryMark(url, body);
+    return;
+  }
   if (isMarkRequest(method, url) && status < 300) {
     learnWordMark(body);
   }
@@ -4329,6 +4350,10 @@ function formOfLesson(l, forms) {
       count[m.form] = (count[m.form] || 0) + 1;
     });
   const ids = Object.keys(count).sort((a, b) => count[b] - count[a]);
+  const kept = (settings.get().photoColumns || {})[l.id]; // столбец с фото: там могла остаться неотправленная работа
+  if (kept && forms.some(f => f.id === kept)) {
+    return kept;
+  }
   const mine = chosenForms[l.id];
   return mine && (!ids.length || count[mine]) ? mine : +ids[0] || "";
 }
@@ -4398,7 +4423,9 @@ const photoWarning = f =>
   !f
     ? null
     : core.needsPhoto(f.name)
-      ? `📷 «${f.name}»: по этой форме нужно загрузить фото работ. Программа фото не прикрепляет, загрузи их в МЭШ сама или выбери другую форму.`
+      ? isRegistryKnown()
+        ? `📷 «${f.name}»: к этой работе нужны фото. Добавь их в столбце «${f.name}»: фотоаппарат у фамилии.`
+        : `📷 «${f.name}»: по этой форме нужно загрузить фото работ. Загрузи их в «Реестре фото работ» МЭШ или выбери другую форму.`
       : core.isControl(f.name)
         ? "📷 Контрольная: работы загружаются отдельно, как обычно. Программа этого не делает."
         : null;
@@ -4409,8 +4436,13 @@ function setWorkForm(L, q, id) {
   lastTouchAt = Date.now();
   const o = settings.get();
   (o.forms = o.forms || {})[L.subjectId] = id;
+  const form = q.forms.find(f => f.id === id);
+  const columns = Object.entries(o.photoColumns || {}).filter(([lid]) => lid !== String(L.id));
+  form && core.needsPhoto(form.name) && columns.push([L.id, id]);
+  o.photoColumns = Object.fromEntries(columns.slice(-20));
   settings.set(o);
   render();
+  placeWantedMark(L);
 }
 
 // ===== src/page/journal/quick-buttons.js =====
@@ -4465,6 +4497,33 @@ const markBody = m => ({
  * Нажатие на 5 4 3 2 Н. sure — учитель подтвердил снятие уважительной причины.
  * again — ещё одна такая же, даже если уже стоит (удержание кнопки).
  */
+/** Нажали отметку, а вид работы не выбран: запоминаем её и подсвечиваем «За что?». Повторное нажатие — передумали. */
+function askWorkForm(l, st, g) {
+  const was = wantedMark(l);
+  state.wantedMark = was && was.sid === st.id && was.g === g ? null : { lid: l.id, sid: st.id, g, at: Date.now() };
+  state.message = null;
+  render();
+}
+
+/** Отметка, которая ждёт вида работы на этом уроке. Через две минуты забываем: иначе она встала бы неожиданно. */
+function wantedMark(l) {
+  const w = state.wantedMark;
+  return w && w.lid === l.id && Date.now() - w.at < 120000 ? w : null;
+}
+
+/** Вид работы выбран — ставим отложенное нажатие. */
+function placeWantedMark(l) {
+  const w = wantedMark(l);
+  state.wantedMark = null;
+  const pupil = w && studentsOfLesson(l.id).find(s => s.id === w.sid);
+  const photos = pupil && registryPart(l);
+  if (photos && photos.isStrict) {
+    state.message = { warn: 1, t: "К этой работе нужны фото. Сначала добавь их: фотоаппарат у фамилии." };
+    return render();
+  }
+  pupil && toggleMark(pupil, w.g);
+}
+
 function toggleMark(st, g, sure, again) {
   if (!again && state.postponeMode && g !== "Н") {
     return postponeMark(lessonById(state.selectedLessonId), st, g);
@@ -4490,8 +4549,7 @@ function toggleMark(st, g, sure, again) {
   const adding = again || !!until;
   const set = state.lessonSetup && state.lessonSetup.lid === l.id ? { ...state.lessonSetup } : null;
   if (g !== "Н" && set && set.forms.length && !set.form) {
-    state.message = { bad: 1, t: "Сначала выбери, за что отметка: кнопки над списком." };
-    return render();
+    return askWorkForm(l, st, g);
   }
   const reason = REASON_BY_TEACHER;
   if (g === "Н" && !sure && isExcusedAbsence((absences[l.id] || {})[st.id])) {
@@ -5453,7 +5511,9 @@ function planBlocker(p) {
     return "Не смогла узнать, кого нет на уроке, поэтому всем сразу не ставлю. Нажми «Настройки» → «Что-то не так?» → «Загрузить уроки заново».";
   }
   if (!p.lines.length) {
-    return "Ставить некому: у всех, кто на уроке, эта отметка уже есть.";
+    return p.all === "Н"
+      ? "Ставить некому: Н уже у всех."
+      : "Ставить некому: у всех, кто на уроке, эта отметка уже есть.";
   }
   if (p.anyAbs && !absences[p.lesson.id]) {
     return "Не смогла прочитать отметки об отсутствии. Нажми «Настройки» → «Что-то не так?» → «Загрузить уроки заново».";
@@ -6016,8 +6076,7 @@ function postponeMark(l, st, g) {
     state.lessonSetup.lid === l.id &&
     state.lessonSetup.forms.find(x => x.id === state.lessonSetup.form);
   if (!f) {
-    state.message = { bad: 1, t: "Сначала выбери, за что отметка: кнопки над списком." };
-    return render();
+    return askWorkForm(l, st, g);
   }
   const same = postponedLike(l, st, g, f.name)[0];
   const added = same ? null : newPostponed(l, st, g, f.name);
@@ -10299,6 +10358,9 @@ function learnFilePlace(address) {
 
 /** Скачать файл. Ключ входа отправляем только самому МЭШ. */
 async function fetchFile(file) {
+  if (file.uuid) {
+    return fetchRegistryPhoto(file);
+  }
   document
     .querySelectorAll('a[href*="/attachments/files/"], img[src*="/attachments/files/"]')
     .forEach(e => learnFilePlace(e.href || e.src));
@@ -11360,6 +11422,9 @@ const rowKey = (x, pupil) => x.key + "|" + pupil.id;
  * isUnseen — работу прислал, а её ещё не открывали. seen — вместе с отметкой уйдёт «См» в ЦДЗ.
  */
 function checkRows(x) {
+  if (x.id === "registry") {
+    return registryRows(x); // работы из реестра фото, см. photo-works
+  }
   const isPhoto = x.id === "photo";
   const test = isPhoto ? x.digital : x;
   const rules = test ? digitalRules(test) : digitalSettings();
@@ -11444,6 +11509,7 @@ function chooseMark(x, row, v) {
   }
   state.checkChoice = next;
   lastTouchAt = Date.now();
+  x.id === "registry" && keepRegistryChoice(key);
 }
 
 /** Забыть выбранное и написанное: ушло в МЭШ или поменяли столбец. */
@@ -11558,10 +11624,11 @@ const checkCommentField = (x, r) =>
     "aria-label": `Комментарий: ${r.pupil.name}`,
     placeholder: "Комментарий к отметке",
     value: state.checkComment[rowKey(x, r.pupil)] ?? r.comment,
-    disabled: state.busy || x.day > today(),
+    disabled: state.busy || x.day > today() || !!r.locked,
     oninput: e => {
       lastTouchAt = Date.now();
       state.checkComment = { ...state.checkComment, [rowKey(x, r.pupil)]: e.target.value };
+      x.id === "registry" && keepRegistryChoice(rowKey(x, r.pupil));
     },
     onkeydown: e => /^(Enter|Escape)$/.test(e.key) && !e.isComposing && e.target.blur(),
     // не сразу: нажатие, из-за которого поле потеряло фокус, должно дойти до своей кнопки
@@ -11839,11 +11906,10 @@ const bareNote = L =>
   );
 
 /** Отправить отметки столбца, но только тех, кто на экране. */
-const sendShown = (x, shown) =>
-  placeDigital(
-    x,
-    rowsToSend(x).filter(r => shown.some(s => s.pupil.id === r.pupil.id)),
-  );
+const sendShown = (x, shown) => {
+  const rows = rowsToSend(x).filter(r => shown.some(s => s.pupil.id === r.pupil.id));
+  return x.id === "registry" ? sendRegistry(x, rows) : placeDigital(x, rows);
+};
 
 /** Работы закончились: что выбрано и «Поставить» здесь же, искать кнопку в списке не нужно. */
 function checkDoneCard(x, send) {
@@ -11858,8 +11924,17 @@ function checkDoneCard(x, send) {
     el(
       "div",
       {},
-      send.map(r => el("div", { className: "ln done" }, el("span", {}, r.pupil.name), el("b", {}, r.target))),
+      send.map(r =>
+        el(
+          "div",
+          { className: "ln done" },
+          el("span", {}, r.pupil.name),
+          x.id === "registry" && el("small", {}, r.inked.length ? `пометки на ${r.inked.length} фото` : "без пометок"),
+          el("b", {}, r.target || (r.stands ? r.stands.v : "—")),
+        ),
+      ),
     ),
+    x.id === "registry" && registryDoneNote(x),
     sendingText(x, send) && el("div", { className: "s" }, sendingText(x, send)),
     el(
       "div",
@@ -11882,6 +11957,20 @@ function checkDoneCard(x, send) {
   );
 }
 
+/** «Проверить работы подряд: 3». Одна на все столбцы: и ДЗ, и фото с урока. sent — строки с работами. */
+function worksInRowButton(x, sent) {
+  const unseen = sent.filter(r => r.isUnseen);
+  return el(
+    "button",
+    {
+      className: "allw" + (unseen.length ? "" : " pale"),
+      onclick: () => openViewer(x, (unseen[0] || sent[0]).pupil.id),
+    },
+    icon("photo"),
+    unseen.length ? `Проверить работы подряд: ${unseen.length}` : `Работы подряд: ${sent.length}`,
+  );
+}
+
 /** Экран целиком. */
 function checkScreen(L, parts) {
   const x = parts.find(p => p.id === state.checkPart) || parts[0];
@@ -11899,7 +11988,6 @@ function checkScreen(L, parts) {
   const send = shown.filter(r => r.isNew); // уходит только то, что на экране
   const works = worksPart(parts);
   const sent = checkRows(works).filter(r => r.work);
-  const unseen = sent.filter(r => r.isUnseen);
   const late = rows.filter(r => r.late && !r.isChosen);
   const at = x.id === "digital" && !x.isBare ? digitalAutoAt(x) : null;
   const isAhead = x.day > today();
@@ -11973,16 +12061,7 @@ function checkScreen(L, parts) {
       {},
       shown.map(r => checkRow(x, r, rows.indexOf(r), name(r.pupil.name), parts)),
     ),
-    sent.length > 0 &&
-      el(
-        "button",
-        {
-          className: "allw" + (unseen.length ? "" : " pale"),
-          onclick: () => openViewer(works, (unseen[0] || sent[0]).pupil.id),
-        },
-        icon("photo"),
-        unseen.length ? `Проверить работы подряд: ${unseen.length}` : `Работы подряд: ${sent.length}`,
-      ),
+    sent.length > 0 && worksInRowButton(works, sent),
   );
 }
 
@@ -11998,7 +12077,10 @@ function checkScreen(L, parts) {
 function viewerNow() {
   const v = state.viewer;
   const L = v && state.tab === "les" && !state.plan && !state.helpTopic && lessonById(state.selectedLessonId);
-  const parts = L && isCheckOpen(L) && !isHomeworkOpen(L) && checkParts(L);
+  const isRegistry = !!L && v.key === registryKey(L);
+  const parts = isRegistry
+    ? [registryPart(L)].filter(Boolean)
+    : L && isCheckOpen(L) && !isHomeworkOpen(L) && checkParts(L);
   const x = parts && parts.find(p => p.key === v.key);
   if (!x) {
     return null;
@@ -12015,12 +12097,16 @@ function openViewer(x, sid, file) {
     return;
   }
   const first = row.work.files.findIndex(isImage);
-  state.viewer = { key: x.key, sid, file: file === undefined ? Math.max(0, first) : file, turn: 0, full: false };
+  const n = file === undefined ? Math.max(0, first) : file;
+  const shown = row.work.files[n];
+  state.viewer = { key: x.key, sid, file: n, turn: (shown && photoTurns.get(shown.id)) || 0, full: false };
   state.checkDone = null;
   lastTouchAt = Date.now();
-  markWorksSeen([row.work]);
+  x.id === "registry" || markWorksSeen([row.work]);
   render();
 }
+
+const photoTurns = new Map(); // id фото из реестра → как его повернули: так оно и уйдёт с пометками
 
 function closeViewer() {
   state.viewer = null;
@@ -12051,7 +12137,7 @@ const nextWork = ({ list, at, row }) => list[at + 1] || list.find(r => r.isUnsee
 /** Выбрали отметку: следующая работа, а после последней — «Поставить» здесь же. */
 function markInViewer(value) {
   const v = viewerNow();
-  if (!v || v.x.day > today() || !v.x.form) {
+  if (!v || v.x.day > today() || !v.x.form || v.row.locked) {
     return;
   }
   const next = nextWork(v);
@@ -12111,6 +12197,12 @@ function photoNode(file) {
     );
   }
   const { turn, full } = state.viewer;
+  if (file.uuid) {
+    return inkSheet(file, x.url, state.viewer, () => {
+      x.broken = true;
+      render();
+    });
+  }
   return el("img", {
     className: "photo" + (full ? " full" : "") + (turn % 180 ? " side" : ""),
     src: x.url,
@@ -12151,10 +12243,24 @@ function photoTools({ row, file }) {
         {
           onclick: () => {
             state.viewer.turn = (state.viewer.turn + 90) % 360;
+            file.uuid && photoTurns.set(file.id, state.viewer.turn);
             render();
           },
         },
         "Повернуть",
+      ),
+    file &&
+      file.uuid &&
+      isImage(file) &&
+      el(
+        "button",
+        {
+          onclick: () => {
+            state.viewer.full = !state.viewer.full;
+            render();
+          },
+        },
+        state.viewer.full ? "Уместить" : "Крупнее",
       ),
     file &&
       el(
@@ -12195,7 +12301,10 @@ function renderPhoto() {
   if (now !== photoShown) {
     photoShown = now;
     const node = photoNode(v.file);
-    ui.photo.replaceChildren(el("div", { className: "bigin" }, node), photoTools(v));
+    const drawn = inkFileNow();
+    ui.photo.replaceChildren(
+      ...[drawn && inkTools(drawn), el("div", { className: "bigin" }, node), photoTools(v)].filter(Boolean),
+    );
     const following = v.row.work.files[state.viewer.file + 1];
     if (known && known.url && following && isImage(following)) {
       shownFile(following); // следующее фото грузим заранее
@@ -12209,16 +12318,18 @@ function renderPhoto() {
 function viewerPanel(v) {
   const { x, row, list, at } = v;
   const { stands, target, isNew } = row;
-  const info = worksAt(x.gid, x.day);
+  const isRegistry = x.id === "registry";
+  const info = isRegistry ? null : worksAt(x.gid, x.day);
+  const drawn = isBigPhoto() ? null : inkFileNow();
   const mark = value =>
     el(
       "button",
       {
         className: isNew && target === value ? "kept" : stands && stands.v === value ? "sel" : "",
-        "aria-pressed": String((isNew ? target : (stands || {}).v) === value),
+        "aria-pressed": String((isNew && target ? target : (stands || {}).v) === value),
         "aria-label": `${row.pupil.name}: ${value}`,
         title: KEY_HINTS[value] || `Клавиша ${value}`,
-        disabled: state.busy || !x.form || x.day > today(),
+        disabled: state.busy || !x.form || x.day > today() || !!row.locked,
         onclick: () => markInViewer(value),
       },
       value,
@@ -12254,17 +12365,24 @@ function viewerPanel(v) {
     ),
     info && info.text && el("div", { className: "s asked", title: info.text }, "Задано: " + info.text),
     row.work.answer && el("div", { className: "said" }, row.work.answer),
+    drawn && inkTools(drawn),
     !isBigPhoto() && [photoNode(v.file), photoTools(v)],
-    replyField(row.work),
+    !isRegistry && replyField(row.work),
     checkCommentField(x, row),
     el("div", { className: "vmarks" }, VIEWER_MARKS.map(mark)),
     el(
       "div",
       { className: "s" },
-      x.day > today()
-        ? "Урока ещё не было, отметки поставишь потом."
-        : `Отметка в ${x.title}${row.seen ? " и См в ЦДЗ" : ""}. ${next ? "После неё откроется следующая работа" : "Это последняя работа"}. В МЭШ всё уйдёт одной кнопкой в конце.`,
+      row.locked
+        ? "МЭШ закрыл этот урок: работу можно только смотреть."
+        : x.day > today()
+          ? "Урока ещё не было, отметки поставишь потом."
+          : `${isRegistry ? `Отметка за «${x.form.name}»` : `Отметка в ${x.title}`}${row.seen ? " и См в ЦДЗ" : ""}. ${next ? "После неё откроется следующая работа" : "Это последняя работа"}. В МЭШ всё уйдёт одной кнопкой в конце.`,
     ),
+    isRegistry &&
+      !row.locked &&
+      row.work.files.length < PHOTOS_PER_PUPIL &&
+      el("button", { disabled: state.busy, onclick: () => pickPhotos(x, row) }, "Добавить фото"),
     el("button", { onclick: closeViewer }, "К списку"),
   );
 }
@@ -12316,6 +12434,1139 @@ addEventListener(
   },
   true,
 );
+
+// ===== src/page/photo-works/registry-api.js =====
+/**
+ * «Реестр фото работ» МЭШ: чьи работы с фото есть к уроку, сами фото, добавить, заменить, поставить отметку.
+ *
+ * Адреса раздела и заголовки не угадываем, а узнаём у самой страницы МЭШ, когда учитель один раз откроет реестр:
+ * settings.registry = { base, headers, store, storeHeaders, markKeys }. Ключей входа здесь нет, только способ их взять.
+ * Вид запросов — из открытого кода страницы реестра (29.12.2026). На настоящем МЭШ запись ещё не проверена.
+ */
+
+const REGISTRY_PAGE = "/teacher/study-process/works-registry";
+const PHOTO_WORK_TYPE = "INDEPENDENT_WORK"; // «Самостоятельная работа»: с этим типом страница заводит любую работу
+const PHOTO_STORE = "ezd-attachments";
+const PHOTO_MAX = 20 * 1024 * 1024;
+const PHOTOS_PER_PUPIL = 10;
+const REGISTRY_FRESH_MS = 600000;
+
+const REGISTRY_PATH = /\/(student_work(\/|$)|(files|mark)\/by_student_work\/)/;
+
+const registryNotes = { tries: [] }; // для отчёта, без имён
+const registryBook = {}; // урок → { at, p, err, rows: { ученик → строка } }
+const storeHeaders = {}; // только в памяти
+
+const registryAccess = () => settings.get().registry || {};
+const isRegistryKnown = () => !!registryAccess().base;
+
+const pathOf = url => new URL(url, location.href).pathname;
+const isRegistryUrl = url => REGISTRY_PATH.test(pathOf(url));
+/** Хранилище файлов: ключ у него свой, на каждый файл новый. За вход в МЭШ его принимать нельзя. */
+const isPhotoStoreUrl = url => pathOf(url).includes(`/${PHOTO_STORE}/`);
+
+function saveRegistryAccess(change) {
+  const o = settings.get();
+  const next = { ...o.registry, ...change };
+  if (settingsKey() && JSON.stringify(next) !== JSON.stringify(o.registry)) {
+    o.registry = next;
+    settings.set(o);
+    return true;
+  }
+  return false;
+}
+
+/** Страница МЭШ обратилась к реестру с этим заголовком. */
+function noteRegistryHeader(k, v, url) {
+  if (!v || /^(accept|content-type)$/.test(k)) {
+    return;
+  }
+  const u = new URL(url, location.href);
+  const base = u.origin + u.pathname.slice(0, u.pathname.search(REGISTRY_PATH));
+  const isNew = saveRegistryAccess({
+    base,
+    headers: { ...registryAccess().headers, [k]: describeHeader(k, String(v)) },
+  });
+  isNew && setTimeout(render, 500);
+}
+
+/** Страница МЭШ обратилась к хранилищу фото. */
+function notePhotoStore(url, k, v) {
+  const u = new URL(url, location.href);
+  const store = u.origin + u.pathname.slice(0, u.pathname.indexOf(`/${PHOTO_STORE}/`));
+  if (!/(^|\.)mos\.ru$/.test(u.hostname)) {
+    return;
+  }
+  const change = { store };
+  if (k && v && !/^(accept|content-type)$/.test(k)) {
+    storeHeaders[k] = String(v);
+    change.storeHeaders = { ...registryAccess().storeHeaders, [k]: describeHeader(k, String(v)) };
+  }
+  saveRegistryAccess(change);
+}
+
+/** Как МЭШ сам отправляет отметку из реестра: запоминаем названия полей, без значений. */
+function learnRegistryMark(url, body) {
+  try {
+    const [mark] = JSON.parse(body).marks;
+    /\/mark\/by_student_work\//.test(url) && saveRegistryAccess({ markKeys: Object.keys(mark) });
+  } catch {}
+}
+
+/** Заголовки по запомненному способу. */
+function headersBy(recipe, memory) {
+  const out = {};
+  for (const [k, x] of Object.entries(recipe || {})) {
+    const v = x === "?" ? memory[k] : x.v || (x.of === "token" ? bareToken() : authHeaders[x.of]);
+    v && (out[k] = v);
+  }
+  return out;
+}
+
+async function registryApi(method, path, body) {
+  const { base, headers } = registryAccess();
+  const only = { ...authHeaders, "x-mes-subsystem": "teacherweb", ...headersBy(headers, {}) };
+  try {
+    return await api(method, base + path, { body, only });
+  } catch (e) {
+    registryNotes.tries.push({ method, path: path.replace(/\d{3,}/g, "…"), status: e.status });
+    registryNotes.tries.splice(0, registryNotes.tries.length - 8);
+    throw e.status === 401 ? new MeshError("реестр фото работ меня не пустил, открой его в МЭШ ещё раз", 403) : e;
+  }
+}
+
+const extensionOf = name => (/\.([a-z0-9]+)$/i.exec(name || "") || [])[1] || "";
+
+const registryFile = f => ({
+  id: f.file_uuid,
+  uuid: f.file_uuid,
+  original: f.original_file_uuid || f.file_uuid,
+  name: f.file_name || "фото.jpg",
+  type: /^\.?(png|jpe?g)$/i.test(f.extension || extensionOf(f.file_name)) ? "image/" : "",
+  size: f.size,
+  order: f.order_number || 1,
+  link: f.link || f.file_link || f.url || null,
+  byPupil: f.uploaded_by === "student",
+});
+
+const readWorkFiles = async workId =>
+  asList(((await registryApi("GET", `/files/by_student_work/${workId}`)) || {}).files)
+    .map(registryFile)
+    .sort((a, b) => a.order - b.order);
+
+/** Прочитать реестр урока. */
+async function loadRegistry(L) {
+  const known = registryBook[L.id];
+  if (known && known.p) {
+    return known.p;
+  }
+  const x = (registryBook[L.id] = { rows: {}, ...known, at: Date.now(), err: null });
+  x.p = (async () => {
+    try {
+      const d = await registryApi("POST", "/student_work/registry", {
+        lesson_schedule_item_id: L.id,
+        work_type: PHOTO_WORK_TYPE,
+        page: 1,
+        per_page: 100,
+        sort_by: "name",
+        sort_direction: "asc",
+      });
+      const rows = {};
+      const list = ((d || {}).registry || []).filter(r => r.student_profile_id);
+      for (let k = 0; k < list.length; k += 4) {
+        await Promise.all(
+          list.slice(k, k + 4).map(async r => {
+            const w = r.student_work || {};
+            rows[r.student_profile_id] = {
+              locked: !!r.change_not_allowed,
+              workId: w.student_work_id || null,
+              marks: (w.marks || []).map(m => m.mark_id).filter(Boolean),
+              files: w.files_attached ? await readWorkFiles(w.student_work_id) : [],
+            };
+          }),
+        );
+      }
+      Object.assign(x, { rows, read: true });
+    } catch (e) {
+      x.err = e.message;
+    }
+    x.p = null;
+    x.at = Date.now();
+    restoreRegistryDrafts(L);
+    render();
+  })();
+  return x.p;
+}
+
+/** Реестр открытого урока; читает сам, когда пора. */
+function registryOf(L) {
+  if (!isRegistryKnown() || !isLoggedIn() || L.given || L.sub || dayOfLesson(L) > today()) {
+    return null;
+  }
+  const x = registryBook[L.id];
+  if (!state.busy && !state.loading && (!x || (!x.p && !x.err && Date.now() - x.at > REGISTRY_FRESH_MS))) {
+    loadRegistry(L);
+  }
+  return registryBook[L.id] || null;
+}
+
+const photoPath = uuid => `${academicYearId()}/student_works/${PHOTO_WORK_TYPE}/${uuid}`;
+
+/** Само фото. Способов войти в хранилище несколько, чтение ничего не меняет. */
+async function fetchRegistryPhoto(file) {
+  document.querySelectorAll(`img[src*="/${PHOTO_STORE}/"]`).forEach(e => notePhotoStore(e.src));
+  const { store, storeHeaders: recipe } = registryAccess();
+  if (!store && !file.link) {
+    throw new Error("Не знаю, где МЭШ хранит фото");
+  }
+  const url = new URL(file.link || `${store}/${PHOTO_STORE}/${photoPath(file.uuid)}`, location.origin);
+  const own = /(^|\.)mos\.ru$/.test(url.hostname);
+  for (const headers of own ? [headersBy(recipe, storeHeaders), { ...authHeaders }, {}] : [{}]) {
+    const r = await nativeFetch(url, { headers, credentials: own ? "include" : "omit" }).catch(() => null);
+    const type = r ? r.headers.get("content-type") || "" : "";
+    const blob = r && r.ok && !/text\/html|json/i.test(type) ? await r.blob() : null;
+    fileTries.push({ place: "реестр", status: r ? r.status : 0, type, isIt: !!blob });
+    fileTries.splice(0, fileTries.length - 12);
+    if (blob && blob.size) {
+      return blob;
+    }
+  }
+  throw new Error("Фото не открылось");
+}
+
+/** Положить файл в хранилище МЭШ. В работе он появится только после bind — отдельного запроса. */
+async function storePhoto(workId, blob, name) {
+  const { store } = registryAccess();
+  if (!store) {
+    throw new MeshError("не знаю, куда МЭШ кладёт фото. Открой в реестре любую работу с фото, я запомню", 400);
+  }
+  const place = await registryApi("POST", `/files/by_student_work/${workId}/storage_access`);
+  if (!place || !place.token || !place.file_uuid) {
+    throw new MeshError("МЭШ не дал места для фото", 400);
+  }
+  const form = new FormData();
+  form.append("content", blob, name);
+  const path = place.file_uri_part || photoPath(place.file_uuid);
+  const r = await nativeFetch(`${store}/${place.file_storage_name || PHOTO_STORE}/${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${place.token}` },
+    body: form,
+  }).catch(() => null);
+  if (!r || !r.ok) {
+    registryNotes.tries.push({ method: "POST", path: "хранилище", status: r ? r.status : 0 });
+    throw new MeshError(r ? `хранилище МЭШ не приняло фото (${r.status})` : "нет связи с МЭШ", r ? r.status : 0);
+  }
+  return { file_uuid: place.file_uuid, file_name: name, size: blob.size, extension: extensionOf(name).toLowerCase() };
+}
+
+/** Новая работа ученика на этом уроке: её номер. */
+async function createPhotoWork(L, pupil) {
+  const d = await registryApi("POST", "/student_work", {
+    lesson_schedule_item_id: L.id,
+    student_profile_id: pupil.id,
+    work_type: PHOTO_WORK_TYPE,
+  });
+  if (!d || !d.id) {
+    throw new MeshError("МЭШ не завёл работу", 400);
+  }
+  return d.id;
+}
+
+/** Отметка за работу из реестра. Поля те же, что у обычной; если видели, какие шлёт сам МЭШ, — ровно они. */
+function postWorkMark(workId, body) {
+  const { markKeys } = registryAccess();
+  const mark = markKeys ? Object.fromEntries(Object.entries(body).filter(([k]) => markKeys.includes(k))) : body;
+  return registryApi("POST", `/mark/by_student_work/${workId}`, { marks: [mark] });
+}
+
+// ===== src/page/photo-works/registry-rows.js =====
+/**
+ * Работы с фото в столбце урока: у кого фото есть, у кого ждут проверки, что уйдёт в МЭШ.
+ *
+ * Столбец похож на столбцы «Проверить» (homework/check-rows.js), только id у него "registry". Поэтому фото крупно,
+ * отметки и клавиши — те же, из homework/photo-viewer.js. Строгий столбец — вид работы, где фото обязательно:
+ * без фото отметку там не ставим.
+ */
+
+const registryKey = L => L.id + "|registry";
+
+/** Столбец с фото для выбранного вида работы или null: реестра не знаем, он не прочитан, или фото здесь ни при чём. */
+function registryPart(L) {
+  const setup = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
+  const form = setup && setup.forms.find(f => f.id === setup.form);
+  const book = form && !core.isControl(form.name) ? registryOf(L) : null;
+  if (!book || !book.read) {
+    return null;
+  }
+  return {
+    id: "registry",
+    key: registryKey(L),
+    gid: L.groupId,
+    day: dayOfLesson(L),
+    lesson: L,
+    form,
+    title: shortFormName(form, setup.forms),
+    isStrict: core.needsPhoto(form.name),
+    book,
+    stands: standsInForm(L, form),
+  };
+}
+
+function registryRows(x) {
+  const own = new Set(
+    Object.values(state.marks[x.lesson.id] || {})
+      .flat()
+      .filter(m => m.form !== x.form.id)
+      .map(m => String(m.id)),
+  );
+  return studentsOfLesson(x.lesson.id).map(pupil => {
+    const r = x.book.rows[pupil.id] || { files: [], marks: [], workId: null, locked: false };
+    const key = rowKey(x, pupil);
+    const stands = x.stands[pupil.id] || null;
+    const isElsewhere = !stands && r.marks.some(id => own.has(String(id))); // за эту работу отметка в другом столбце
+    const chosen = state.checkChoice[key];
+    const said = stands ? String((stands.raw || {}).comment || "").trim() : "";
+    const typed = state.checkComment[key];
+    const comment = typed === undefined ? said : typed.trim();
+    const target = chosen || (stands && comment !== said ? stands.v : null);
+    const inked = r.files.filter(f => inkOf(f).length);
+    const isDone = !!stands || isElsewhere;
+    return {
+      pupil,
+      result: null,
+      tries: [],
+      work: r.files.length ? { key: "reg", sid: pupil.id, name: pupil.name, files: r.files, answer: "" } : null,
+      workId: r.workId,
+      locked: r.locked,
+      stands,
+      isDone,
+      target,
+      isChosen: chosen !== undefined,
+      isUnseen: r.files.length > 0 && !r.locked && !isDone && !chosen,
+      comment,
+      inked,
+      isNew: !r.locked && (!!target || inked.length > 0),
+      seen: false,
+    };
+  });
+}
+
+// ——— Черновик: пометки и выбранные отметки переживают закрытие вкладки. Имён здесь нет ———
+
+const DRAFT_DAYS = 30;
+
+const registryDrafts = () => settings.get().photoDrafts || {};
+
+function saveRegistryDraft(key, change) {
+  const o = settings.get();
+  const fresh = Object.entries(o.photoDrafts || {}).filter(([, d]) => d.at >= shiftDay(today(), -DRAFT_DAYS));
+  o.photoDrafts = { ...Object.fromEntries(fresh) };
+  const next = { ...o.photoDrafts[key], ...change, at: today() };
+  const isEmpty = !(next.ink || []).length && !next.mark && !next.comment;
+  isEmpty ? delete o.photoDrafts[key] : (o.photoDrafts[key] = next);
+  settings.set(o);
+}
+
+/** Выбранное в прошлый раз возвращаем в память вкладки. */
+function restoreRegistryDrafts(L) {
+  for (const [key, d] of Object.entries(registryDrafts())) {
+    if (key.startsWith(registryKey(L) + "|")) {
+      d.mark && !(key in state.checkChoice) && (state.checkChoice = { ...state.checkChoice, [key]: d.mark });
+      d.comment && !(key in state.checkComment) && (state.checkComment = { ...state.checkComment, [key]: d.comment });
+    }
+  }
+}
+
+/** Запомнить выбранную отметку и комментарий этого ученика. */
+const keepRegistryChoice = key =>
+  saveRegistryDraft(key, { mark: state.checkChoice[key] || null, comment: state.checkComment[key] || null });
+
+// ===== src/page/photo-works/ink.js =====
+/**
+ * Пометки учителя на фото. Хранятся фигурами, а не картинкой, поэтому их можно стереть и отменить, а оригинал цел,
+ * пока не нажали «Поставить».
+ *
+ * Координаты — в тысячных долях ширины фото. Фигуры:
+ *   { t: "pen", c — цвет, p: [x, y, x, y…] }, { t: "sign" | "text", v — что написано, x, y, c, r — наклон }.
+ * r нужен, когда фото повёрнуто: учитель видит надпись прямо, а лежит она вдоль повёрнутого листа.
+ */
+
+const INK = { red: "#dc2626", green: "#15803d", black: "#111111" };
+const PEN_WIDTH = 5;
+const SIGN_SIZE = 74;
+const TEXT_SIZE = 42;
+const INK_FONT = "Arial, sans-serif";
+
+const inkHistory = new Map(); // id фото → прежние наборы фигур, для «Отменить»
+
+const inkKey = file => "ink|" + file.uuid;
+const inkOf = file => (file.uuid && (registryDrafts()[inkKey(file)] || {}).ink) || [];
+
+function setInk(file, shapes, isUndo) {
+  if (!isUndo) {
+    inkHistory.set(file.id, [...(inkHistory.get(file.id) || []).slice(-60), inkOf(file)]);
+  }
+  saveRegistryDraft(inkKey(file), { ink: shapes });
+  lastTouchAt = Date.now();
+  repaintInk();
+  render();
+}
+
+function undoInk(file) {
+  const before = inkHistory.get(file.id) || [];
+  before.length && setInk(file, before.pop(), true);
+}
+
+const sizeOf = s => (s.t === "sign" ? SIGN_SIZE : TEXT_SIZE);
+
+const penPath = p => {
+  let d = `M${p[0]} ${p[1]}`;
+  for (let k = 2; k < p.length; k += 2) {
+    d += ` L${p[k]} ${p[k + 1]}`;
+  }
+  return p.length === 2 ? d + ` l0.1 0` : d; // точка: нажали и отпустили
+};
+
+const inkNode = s =>
+  s.t === "pen"
+    ? svgNode("path", {
+        d: penPath(s.p),
+        fill: "none",
+        stroke: s.c,
+        "stroke-width": PEN_WIDTH,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      })
+    : svgNode(
+        "text",
+        {
+          x: s.x,
+          y: s.y,
+          fill: s.c,
+          stroke: "#fff",
+          "stroke-width": 7,
+          "stroke-linejoin": "round",
+          "paint-order": "stroke",
+          style: `font:700 ${sizeOf(s)}px ${INK_FONT}`, // не атрибутом: иначе размер возьмут стили панели
+          "text-anchor": s.t === "sign" ? "middle" : "start",
+          "dominant-baseline": "central",
+          transform: `rotate(${s.r || 0} ${s.x} ${s.y})`,
+        },
+        s.v,
+      );
+
+/** Ближайшая к точке фигура, если попали рядом. */
+function shapeAt(shapes, x, y) {
+  let best = -1;
+  let near = 45;
+  shapes.forEach((s, k) => {
+    let d = Infinity;
+    if (s.t === "pen") {
+      for (let i = 0; i < s.p.length; i += 2) {
+        d = Math.min(d, Math.hypot(s.p[i] - x, s.p[i + 1] - y));
+      }
+    } else {
+      const a = ((s.r || 0) * Math.PI) / 180;
+      const along = (x - s.x) * Math.cos(a) + (y - s.y) * Math.sin(a);
+      const across = Math.abs((y - s.y) * Math.cos(a) - (x - s.x) * Math.sin(a));
+      const long = s.t === "text" ? s.v.length * TEXT_SIZE * 0.55 : 0;
+      d = Math.hypot(Math.max(0, -along, along - long), across);
+    }
+    if (d < near) {
+      near = d;
+      best = k;
+    }
+  });
+  return best;
+}
+
+/** Фото вместе с пометками: новый файл JPEG. turn — как его повернул учитель. */
+async function photoWithInk(blob, shapes, turn) {
+  const img = await createImageBitmap(blob, { imageOrientation: "from-image" });
+  const [w, h] = [img.width, img.height];
+  const isSide = turn % 180 !== 0;
+  const canvas = document.createElement("canvas");
+  canvas.width = isSide ? h : w;
+  canvas.height = isSide ? w : h;
+  const g = canvas.getContext("2d");
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.translate(canvas.width / 2, canvas.height / 2);
+  g.rotate((turn * Math.PI) / 180);
+  g.translate(-w / 2, -h / 2);
+  g.drawImage(img, 0, 0);
+  g.scale(w / 1000, w / 1000);
+  g.lineCap = g.lineJoin = "round";
+  for (const s of shapes) {
+    if (s.t === "pen") {
+      g.strokeStyle = s.c;
+      g.lineWidth = PEN_WIDTH;
+      g.stroke(new Path2D(penPath(s.p)));
+      continue;
+    }
+    g.save();
+    g.translate(s.x, s.y);
+    g.rotate(((s.r || 0) * Math.PI) / 180);
+    g.font = `700 ${sizeOf(s)}px ${INK_FONT}`;
+    g.textAlign = s.t === "sign" ? "center" : "left";
+    g.textBaseline = "middle";
+    g.strokeStyle = "#fff";
+    g.lineWidth = 7;
+    g.strokeText(s.v, 0, 0);
+    g.fillStyle = s.c;
+    g.fillText(s.v, 0, 0);
+    g.restore();
+  }
+  for (const quality of [0.92, 0.8, 0.6]) {
+    const out = await new Promise(done => canvas.toBlob(done, "image/jpeg", quality));
+    if (out && out.size <= PHOTO_MAX) {
+      return out;
+    }
+  }
+  throw new MeshError("фото с пометками больше 20 МБ", 400);
+}
+
+// ===== src/page/photo-works/ink-board.js =====
+/**
+ * Рисование на фото: лист с пометками и ряд инструментов над ним.
+ * Значок не тащат, а выбирают и щёлкают по работе столько раз, сколько нужно.
+ */
+
+const SIGNS = [
+  ["✓", "Верно", INK.green],
+  ["✗", "Неверно", INK.red],
+  ["+", "Плюс", INK.green],
+  ["±", "Плюс-минус", INK.red],
+  ["−", "Минус", INK.red],
+];
+const INK_PHRASES = ["Молодец!", "Отлично!", "Хорошо", "Переделай", "Допиши", "Проверь вычисления"];
+const OWN_PHRASES = 5;
+
+/** Что сейчас в руке: { kind: "sign" | "phrase" | "text" | "pen" | "erase", v }. */
+const inkTool = { kind: "sign", v: "✓", color: INK.red };
+
+const ownPhrases = () => settings.get().inkPhrases || [];
+
+function rememberPhrase(text) {
+  if (!INK_PHRASES.includes(text)) {
+    const o = settings.get();
+    o.inkPhrases = [text, ...ownPhrases().filter(x => x !== text)].slice(0, OWN_PHRASES);
+    settings.set(o);
+  }
+}
+
+function takeTool(kind, v) {
+  Object.assign(inkTool, { kind, v });
+  repaintInk();
+}
+
+/** Фото этого экрана, на котором можно рисовать, или null. */
+function inkFileNow() {
+  const v = viewerNow();
+  return v && v.x.id === "registry" && !v.row.locked && v.file && isImage(v.file) ? v.file : null;
+}
+
+function inkTools(file) {
+  const tool = (label, kind, v, text, extra) =>
+    el(
+      "button",
+      {
+        className: inkTool.kind === kind && (v === undefined || inkTool.v === v) ? "sel" : "",
+        "aria-pressed": String(inkTool.kind === kind && (v === undefined || inkTool.v === v)),
+        "aria-label": label,
+        title: label,
+        onclick: () => takeTool(kind, v),
+        ...extra,
+      },
+      text,
+    );
+  const phrases = [...ownPhrases(), ...INK_PHRASES];
+  return el(
+    "div",
+    { className: "inktools", role: "toolbar", "aria-label": "Пометки на фото" },
+    SIGNS.map(([v, label]) => tool(label, "sign", v, v)),
+    el(
+      "select",
+      {
+        className: inkTool.kind === "phrase" ? "sel" : "",
+        "aria-label": "Готовая фраза",
+        title: "Готовая фраза: выбери и щёлкни по фото",
+        onchange: e => {
+          takeTool("phrase", e.target.value);
+        },
+      },
+      el("option", { value: "", disabled: true, selected: inkTool.kind !== "phrase" }, "Фраза"),
+      phrases.map(p => el("option", { value: p, selected: inkTool.kind === "phrase" && inkTool.v === p }, p)),
+    ),
+    tool("Своя надпись", "text", undefined, "Т"),
+    tool("Ручка", "pen", undefined, icon("pencil")),
+    Object.entries({ Красный: INK.red, Зелёный: INK.green, Чёрный: INK.black }).map(([name, c]) =>
+      el("button", {
+        className: "inkdot" + (inkTool.color === c ? " sel" : ""),
+        style: `--ink:${c}`,
+        "aria-label": `${name} цвет`,
+        "aria-pressed": String(inkTool.color === c),
+        title: `${name}: ручка и надписи`,
+        onclick: () => {
+          inkTool.color = c;
+          takeTool(/^(pen|text|phrase)$/.test(inkTool.kind) ? inkTool.kind : "pen", inkTool.v);
+        },
+      }),
+    ),
+    tool("Ластик", "erase", undefined, icon("eraser"), { title: "Ластик: щёлкни по пометке" }),
+    el(
+      "button",
+      {
+        "aria-label": "Отменить последнюю пометку",
+        title: "Отменить последнюю пометку",
+        disabled: !(inkHistory.get(file.id) || []).length,
+        onclick: () => undoInk(file),
+      },
+      icon("undo"),
+    ),
+  );
+}
+
+/** Обновить пометки и кнопки, не трогая само фото: иначе оно мигало бы на каждый щелчок. */
+function repaintInk() {
+  const v = ui && viewerNow();
+  if (!v || !v.file) {
+    return;
+  }
+  ui.root.querySelectorAll("svg.ink").forEach(svg => svg.replaceChildren(...inkOf(v.file).map(inkNode)));
+  const file = inkFileNow();
+  file && ui.root.querySelectorAll(".inktools").forEach(node => node.replaceWith(inkTools(file)));
+}
+
+/** Точка листа под мышкой, с учётом поворота. */
+function inkPoint(e, sheet, ratio, turn) {
+  const q = sheet.getBoundingClientRect();
+  const a = (e.clientX - q.left) / q.width;
+  const b = (e.clientY - q.top) / q.height;
+  const [x, y] = { 0: [a, b], 90: [b, 1 - a], 180: [1 - a, 1 - b], 270: [1 - b, a] }[turn];
+  return [Math.round(x * 1000), Math.round(y * 1000 * ratio)];
+}
+
+/** Поле для своей надписи прямо на фото. */
+function typeOnPhoto(file, sheet, [x, y], ratio, turn) {
+  let isOver = false;
+  const finish = isKept => {
+    if (isOver) {
+      return;
+    }
+    isOver = true;
+    const text = field.value.trim();
+    field.remove();
+    if (isKept && text) {
+      rememberPhrase(text);
+      setInk(file, [...inkOf(file), { t: "text", v: text, x, y, c: inkTool.color, r: -turn }]);
+    }
+  };
+  const field = el("input", {
+    type: "text",
+    className: "inktext",
+    maxLength: 80,
+    "aria-label": "Надпись на фото",
+    placeholder: "Напиши и нажми Enter",
+    style: `left:${x / 10}%;top:${y / 10 / ratio}%;rotate:${-turn}deg`,
+    onblur: () => finish(true),
+    onpointerdown: e => e.stopPropagation(),
+    onkeydown: e => {
+      e.stopPropagation();
+      if (/^(Enter|Escape)$/.test(e.key) && !e.isComposing) {
+        finish(e.key === "Enter");
+      }
+    },
+  });
+  sheet.append(field);
+  setTimeout(() => field.focus(), 0);
+}
+
+/** Нажали на фото: поставить значок, писать, стереть или вести линию. */
+function onInkDown(e, file, sheet, ratio, turn) {
+  if (e.button || state.busy || !inkFileNow()) {
+    return;
+  }
+  e.preventDefault();
+  const [x, y] = inkPoint(e, sheet, ratio, turn);
+  const shapes = inkOf(file);
+  const { kind, v, color } = inkTool;
+  if (kind === "erase") {
+    const k = shapeAt(shapes, x, y);
+    return k >= 0 && setInk(file, shapes.toSpliced(k, 1));
+  }
+  if (kind === "text") {
+    return typeOnPhoto(file, sheet.querySelector(".inksheet"), [x, y], ratio, turn);
+  }
+  if (kind !== "pen") {
+    const isSign = kind === "sign";
+    const c = isSign ? SIGNS.find(s => s[0] === v)[2] : color;
+    return setInk(file, [...shapes, { t: isSign ? "sign" : "text", v, x, y, c, r: -turn }]);
+  }
+  const p = [x, y];
+  const line = inkNode({ t: "pen", c: color, p });
+  sheet.querySelector("svg.ink").append(line);
+  const move = m => {
+    const [a, b] = inkPoint(m, sheet, ratio, turn);
+    if (Math.hypot(a - p.at(-2), b - p.at(-1)) >= 3) {
+      p.push(a, b);
+      line.setAttribute("d", penPath(p));
+    }
+  };
+  const stop = () => {
+    removeEventListener("pointermove", move, true);
+    ["pointerup", "pointercancel"].forEach(t => removeEventListener(t, stop, true));
+    setInk(file, [...inkOf(file), { t: "pen", c: color, p }]);
+  };
+  addEventListener("pointermove", move, true);
+  ["pointerup", "pointercancel"].forEach(t => addEventListener(t, stop, true));
+}
+
+/** Фото работы с пометками. Размер считаем сами: повёрнутый лист иначе не вписать. */
+function inkSheet(file, url, { turn, full }, onBroken) {
+  const canDraw = !!inkFileNow();
+  const out = el("div", { className: "inkout" + (canDraw ? " draw" : "") });
+  const img = el("img", { src: url, alt: "Работа ученика", draggable: false, onerror: onBroken });
+  const sheet = el("div", { className: "inksheet" }, img);
+  out.append(sheet);
+  img.addEventListener("load", () => {
+    const { naturalWidth: w, naturalHeight: h } = img;
+    const isSide = turn % 180 !== 0;
+    const roomX = isBigPhoto() ? realWidth() - dockedWidth - 28 : panelWidth() - 48;
+    const roomY = isBigPhoto() ? realHeight() - 150 : 460;
+    const k = full ? 1 : Math.min(roomX / (isSide ? h : w), roomY / (isSide ? w : h), 3);
+    out.style.cssText = `width:${(isSide ? h : w) * k}px;height:${(isSide ? w : h) * k}px`;
+    sheet.style.cssText = `width:${w * k}px;height:${h * k}px;transform:translate(-50%,-50%) rotate(${turn}deg)`;
+    const svg = svgNode("svg", { class: "ink", viewBox: `0 0 1000 ${(1000 * h) / w}` }, ...inkOf(file).map(inkNode));
+    sheet.append(svg);
+    canDraw && out.addEventListener("pointerdown", e => onInkDown(e, file, out, h / w, turn));
+  });
+  return out;
+}
+
+// ===== src/page/photo-works/send-registry.js =====
+/**
+ * Запись в реестр: добавить фото, отправить пометки и отметки.
+ *
+ * Порядок важен: МЭШ при любой замене фото сбрасывает отметку за работу. Поэтому сначала фото, потом отметка, а стоявшую
+ * раньше возвращаем. Верим журналу: каждую отметку ищем в нём, а не в ответе МЭШ. Вслепую ничего не повторяем.
+ */
+
+/** Стоявшие отметки, которые МЭШ снял вместе со старым фото, ставим заново. was — [{ workId, sid, v, comment, … }]. */
+async function restoreWorkMarks(lesson, form, theme, was) {
+  if (!was.length) {
+    return [];
+  }
+  const now = await readDigitalMarks(lesson.id, form.id);
+  const gone = was.filter(m => !now[m.sid]);
+  for (const m of gone) {
+    await postWorkMark(m.workId, workMarkBody(lesson, form, theme, m)).catch(() => {});
+  }
+  const after = gone.length
+    ? await readBack(
+        "отметки после замены фото",
+        () => readDigitalMarks(lesson.id, form.id),
+        by => gone.every(m => by[m.sid]),
+      )
+    : now;
+  return was.filter(m => !after[m.sid]);
+}
+
+const workMarkBody = (lesson, form, theme, { sid, v, comment }) =>
+  markBody({ lid: lesson.id, sid, v, form: form.id, gs: form.gs, theme, comment });
+
+/** Добавить ученику фото с компьютера: уходят сразу. */
+async function addPhotos(x, row, list) {
+  const files = [...list];
+  const have = row.work ? row.work.files.length : 0;
+  const bad = files.find(f => !/\.(png|jpe?g)$/i.test(f.name) || f.size > PHOTO_MAX);
+  const refusal = bad
+    ? `«${bad.name}» не подойдёт: МЭШ берёт JPG и PNG до 20 МБ.`
+    : have + files.length > PHOTOS_PER_PUPIL
+      ? `МЭШ хранит до ${PHOTOS_PER_PUPIL} фото на ученика, сейчас их ${have}.`
+      : "";
+  if (!files.length || state.busy) {
+    return;
+  }
+  if (refusal) {
+    state.message = { bad: 1, t: refusal };
+    return render();
+  }
+  state.busy = true;
+  state.message = null;
+  const { lesson, form } = x;
+  try {
+    const { theme } = await prepareLesson(lesson);
+    const workId = row.workId || (await createPhotoWork(lesson, row.pupil));
+    const ready = [];
+    for (const [k, file] of files.entries()) {
+      state.progressText = `Загружаю фото ${k + 1} из ${files.length}…`;
+      render();
+      ready.push({ ...(await storePhoto(workId, file, core.safeFileName(file.name))), order_number: have + k + 1 });
+    }
+    await registryApi("POST", `/files/by_student_work/${workId}`, { files: ready });
+    const now = await readWorkFiles(workId);
+    if (!ready.every(f => now.some(n => n.uuid === f.file_uuid))) {
+      throw new MeshError("МЭШ принял фото, но в реестре их нет", 400);
+    }
+    const { stands } = row;
+    const lost = await restoreWorkMarks(
+      lesson,
+      form,
+      theme,
+      stands ? [{ workId, sid: row.pupil.id, v: stands.v, comment: row.comment }] : [],
+    );
+    state.message = lost.length
+      ? {
+          bad: 1,
+          diag: 1,
+          t: `Фото добавлены, но МЭШ снял отметку ${stands.v}: ${row.pupil.name}. Поставь её ещё раз.`,
+        }
+      : { t: `✓ ${row.pupil.name}: фото добавлено` };
+  } catch (e) {
+    state.message = { bad: 1, diag: 1, t: `${row.pupil.name}: ${e.message}` };
+  }
+  await afterRegistryWrite(lesson);
+}
+
+/** Выбрать файлы и добавить. */
+function pickPhotos(x, row) {
+  el("input", {
+    type: "file",
+    multiple: true,
+    accept: "image/png,image/jpeg",
+    onchange: e => addPhotos(x, row, e.target.files),
+  }).click();
+}
+
+async function afterRegistryWrite(lesson) {
+  state.busy = false;
+  state.progressText = null;
+  registryBook[lesson.id] && (registryBook[lesson.id].p = null);
+  await Promise.all([loadRegistry(lesson), loadMarks(lesson.id).catch(() => {})]);
+  render();
+}
+
+/** Одно фото с пометками вместо прежнего. Оригинал МЭШ хранит сам. */
+async function sendInk(workId, file, turn) {
+  const known = fileUrls.get(file.id);
+  const blob = known && known.url ? await (await nativeFetch(known.url)).blob() : await fetchRegistryPhoto(file);
+  const name = file.name.replace(/\.[^.]*$/, "") + ".jpg";
+  const ready = await photoWithInk(blob, inkOf(file), turn);
+  const stored = await storePhoto(workId, ready, name);
+  await registryApi("PUT", `/files/by_student_work/${workId}`, {
+    files: [{ original_file_uuid: file.original, order_number: file.order, ...stored }],
+  });
+  const now = await readWorkFiles(workId);
+  if (!now.some(f => f.uuid === stored.file_uuid)) {
+    throw new MeshError("МЭШ принял фото с пометками, но в реестре его нет", 400);
+  }
+  saveRegistryDraft(inkKey(file), { ink: [] }); // пометки теперь на самом фото
+  inkHistory.delete(file.id);
+}
+
+/** Отправить фото с пометками и отметки учеников из rows. */
+async function sendRegistry(x, rows) {
+  if (state.busy || state.loading || !rows.length) {
+    return;
+  }
+  state.busy = true;
+  state.message = null;
+  const { lesson, form } = x;
+  const bad = [];
+  const sent = []; // чьи отметки ищем в журнале
+  const kept = []; // стояли раньше, после замены фото проверяем
+  let photos = 0;
+  let failure = null;
+  try {
+    await allWritesDone();
+    const { theme } = await prepareLesson(lesson);
+    if (!theme) {
+      throw new MeshError("в расписании МЭШ не указана тема урока. Поставь одну отметку в самом МЭШ, потом повтори");
+    }
+    for (const [k, r] of rows.entries()) {
+      state.progressText = `Отправляю ${k + 1} из ${rows.length}…`;
+      render();
+      try {
+        for (const file of r.inked) {
+          await sendInk(r.workId, file, photoTurns.get(file.id) || 0);
+          photos++;
+        }
+        const mark = { workId: r.workId, sid: r.pupil.id, name: r.pupil.name, comment: r.comment };
+        const stands =
+          r.stands && (r.inked.length ? (await readDigitalMarks(lesson.id, form.id))[r.pupil.id] : r.stands);
+        if (r.target && stands) {
+          const body = { ...workMarkBody(lesson, form, theme, { ...mark, v: r.target }), id: stands.id };
+          await api("PUT", `${CORE_API}/marks/${stands.id}`, { body });
+          sent.push({ ...mark, v: r.target });
+        } else if (r.target) {
+          await postWorkMark(r.workId, workMarkBody(lesson, form, theme, { ...mark, v: r.target }));
+          sent.push({ ...mark, v: r.target, isAdded: true });
+        } else if (r.stands) {
+          kept.push({ ...mark, v: r.stands.v });
+        }
+      } catch (e) {
+        bad.push(`${r.pupil.name}: ${e.message}`);
+        if (e.status === 401 || e.status === 0) {
+          throw e;
+        }
+      }
+    }
+  } catch (e) {
+    failure = e;
+  }
+  const done = [];
+  try {
+    const isThere = by => sent.every(m => by[m.sid] && by[m.sid].v === m.v);
+    const now = await readBack("отметки за фото", () => readDigitalMarks(lesson.id, form.id), isThere);
+    for (const m of sent) {
+      const got = now[m.sid];
+      got && got.v === m.v ? done.push({ ...m, id: got.id }) : bad.push(`${m.name}: отметки в журнале нет`);
+    }
+    if (kept.length) {
+      const { theme } = await prepareLesson(lesson);
+      const lost = await restoreWorkMarks(lesson, form, theme, kept);
+      bad.push(...lost.map(m => `${m.name}: МЭШ снял отметку ${m.v} вместе со старым фото`));
+    }
+  } catch (e) {
+    failure = failure || e;
+  }
+  const added = done.filter(m => m.isAdded).map(m => m.id);
+  if (added.length) {
+    state.undoStack.push({ lid: lesson.id, ids: added, marks: [], t: `${x.title}, отметок: ${added.length}` });
+  }
+  const keys = done.map(m => x.key + "|" + m.sid);
+  forgetChoices(keys);
+  keys.forEach(keepRegistryChoice);
+  const parts = [done.length > 0 && `отметок ${done.length}`, photos > 0 && `фото с пометками ${photos}`];
+  const t = [
+    parts.some(Boolean) && `✓ ${x.title}: ${parts.filter(Boolean).join(", ")}`,
+    failure && `${failure.message}.`,
+    bad.length > 0 && `Не получилось: ${bad.join("; ")}`,
+  ];
+  const isBad = !!failure || bad.length > 0;
+  state.message = { bad: isBad, diag: isBad, reload: done.length > 0, t: t.filter(Boolean).join("\n") };
+  await afterRegistryWrite(lesson);
+}
+
+// ===== src/page/photo-works/registry-view.js =====
+/**
+ * Фото работ в открытом уроке: ряд кнопок над списком, фотоаппарат у фамилии и отметки, которые ждут фото.
+ */
+
+/** Что сказать и чем заняться над списком, если к виду работы нужны фото или они уже есть. */
+function registryBar(L, form) {
+  const warning = photoWarning(form);
+  const isStrict = !!form && core.needsPhoto(form.name);
+  if (isStrict && !isRegistryKnown()) {
+    return el(
+      "div",
+      { className: "msg warn" },
+      el(
+        "div",
+        {},
+        `📷 К виду «${form.name}» нужны фото работ. Открой один раз «Реестр фото работ» в МЭШ и любую работу в нём: я запомню, где лежат фото, и покажу их здесь.`,
+      ),
+      el("button", { style: "margin-top:6px", onclick: () => location.assign(REGISTRY_PAGE) }, "Открыть реестр"),
+    );
+  }
+  const x = registryPart(L);
+  if (!x) {
+    const book = isStrict ? registryOf(L) : null;
+    return book && book.err
+      ? el(
+          "div",
+          { className: "msg warn" },
+          el("div", {}, `Фото работ не прочитались: ${book.err}.`),
+          el("button", { style: "margin-top:6px", onclick: () => loadRegistry(L) }, "Прочитать ещё раз"),
+        )
+      : book
+        ? el("div", { className: "s" }, "Смотрю фото работ…")
+        : warning && el("div", { className: "msg warn" }, warning);
+  }
+  const rows = registryRows(x);
+  const photos = rows.filter(r => r.work);
+  if (!photos.length && !x.isStrict) {
+    return null;
+  }
+  const isLocked = rows.length > 0 && rows.every(r => r.locked);
+  return isLocked
+    ? el("div", { className: "s" }, "МЭШ закрыл этот урок: фото можно только смотреть.")
+    : !photos.length && el("div", { className: "s" }, "Фото пока нет. Нажми на фотоаппарат у фамилии и добавь.");
+}
+
+/** «Поставить: 3» справа вверху — там же, где на проверке ДЗ. */
+function sendPhotosButton(L) {
+  const x = registryPart(L);
+  const rows = x ? registryRows(x) : [];
+  const send = rows.filter(r => r.isNew);
+  return (
+    rows.some(r => r.work && !r.locked) &&
+    el(
+      "button",
+      {
+        className: send.length ? "go" : "",
+        disabled: !send.length || state.busy || state.loading,
+        title: send.length ? "Отправить фото с пометками и отметки" : "Пометок и отметок к отправке нет",
+        onclick: () => sendRegistry(x, send),
+      },
+      state.busy && state.progressText ? "Ставлю…" : send.length ? `Поставить: ${send.length}` : "Поставить",
+    )
+  );
+}
+
+/** Под списком, как на проверке ДЗ: открыть работы крупно, одну за другой. */
+function photosInRowButton(x) {
+  const sent = registryRows(x).filter(r => r.work);
+  return sent.length > 0 && worksInRowButton(x, sent);
+}
+
+/** Фотоаппарат у фамилии. Зелёный — проверено, синий — ждёт, оранжевый — фото нет. */
+function photoBadge(x, r) {
+  if (!r.work && !x.isStrict) {
+    return null;
+  }
+  const n = r.work ? r.work.files.length : 0;
+  const text = !n
+    ? r.locked
+      ? "фото нет, урок закрыт"
+      : "фото нет. Нажми, чтобы добавить"
+    : `фото: ${n}. ${r.isDone ? "Проверено" : r.locked ? "Урок закрыт" : "Ждёт проверки"}`;
+  return el(
+    "button",
+    {
+      className: "cam " + (!n ? "no" : r.isDone ? "ok" : "wait") + (r.isNew ? " new" : ""),
+      "aria-label": `${r.pupil.name}: ${text}`,
+      title: text[0].toUpperCase() + text.slice(1) + (r.isNew ? ". Есть неотправленное" : ""),
+      disabled: state.busy || (!n && r.locked),
+      onclick: () => (n ? openViewer(x, r.pupil.id) : pickPhotos(x, r)),
+    },
+    n ? [icon("camera"), String(n)] : icon("cameraplus"),
+  );
+}
+
+/** Отметка 5 4 3 2 за работу с фото. Уходит сразу, как и в других столбцах, но через реестр. */
+function registryMarkButton(x, r, g) {
+  const v = String(g);
+  const isOn = !!r.stands && r.stands.v === v;
+  const isKept = state.checkChoice[rowKey(x, r.pupil)] === v;
+  const noPhoto = !r.work && !r.stands;
+  return el(
+    "button",
+    {
+      className: (isOn ? "sel" : "") + (isKept ? " kept" : ""),
+      "aria-pressed": String(isOn),
+      "aria-label": `${r.pupil.name}: ${v}`,
+      title: noPhoto
+        ? "Сначала фото: нажми на фотоаппарат"
+        : isOn
+          ? "Стоит. Нажми, чтобы убрать"
+          : isKept
+            ? "Выбрана, в МЭШ её ещё нет"
+            : r.stands
+              ? `Поставить вместо ${r.stands.v}`
+              : "Нажми, чтобы поставить",
+      disabled: noPhoto || r.locked || state.busy || state.loading || !isLessonLoaded(x.lesson.id),
+      onclick: () => {
+        if (isOn) {
+          return toggleMark(r.pupil, g);
+        }
+        if (!r.workId) {
+          return toggleMark(r.pupil, g); // отметка стоит без фото: обычный путь
+        }
+        chooseMark(x, r, v);
+        sendRegistry(x, [registryRows(x).find(q => q.pupil.id === r.pupil.id)]);
+      },
+    },
+    v,
+  );
+}
+
+/** «5 всем»: сначала список, как и в других столбцах. Только тем, у кого есть фото и нет отметки. */
+function askPhotosForAll(x, g) {
+  state.photosForAll = { key: x.key, g: String(g) };
+  state.message = null;
+  render();
+}
+
+function photosForAllCard(x, g) {
+  const rows = registryRows(x);
+  const away = absences[x.lesson.id] || {};
+  const open = rows.filter(r => r.work && !r.isDone && !r.locked);
+  const ready = open.filter(r => !away[r.pupil.id]);
+  const gone = open.filter(r => away[r.pupil.id]);
+  const none = rows.filter(r => !r.work && !r.isDone);
+  const close = () => {
+    state.photosForAll = null;
+  };
+  return el(
+    "div",
+    { className: "card set" },
+    el("div", { className: "ln done" }, el("span", {}, `Всем, у кого есть фото: ${ready.length}`), el("b", {}, g)),
+    ready.length > 0 && el("div", { className: "s" }, ready.map(r => r.pupil.name).join(", ")),
+    gone.length > 0 &&
+      el("div", { className: "s" }, `Нет на уроке, пропускаю: ${gone.map(r => r.pupil.name).join(", ")}`),
+    none.length > 0 &&
+      el("div", { className: "s" }, `Без фото, им не ставлю: ${none.map(r => r.pupil.name).join(", ")}`),
+    el(
+      "div",
+      { className: "row pair" },
+      el(
+        "button",
+        {
+          className: "go",
+          disabled: !ready.length || state.busy || state.loading,
+          onclick: () => {
+            close();
+            ready.forEach(r => state.checkChoice[rowKey(x, r.pupil)] === g || chooseMark(x, r, g));
+            const ids = new Set(ready.map(r => r.pupil.id));
+            sendRegistry(
+              x,
+              registryRows(x).filter(r => ids.has(r.pupil.id)),
+            );
+          },
+        },
+        `Поставить: ${ready.length}`,
+      ),
+      el(
+        "button",
+        {
+          onclick: () => {
+            close();
+            render();
+          },
+        },
+        "Отмена",
+      ),
+    ),
+  );
+}
+
+/** Под списком «Работы закончились»: кого забыли. */
+function registryDoneNote(x) {
+  const names = list => list.map(r => r.pupil.name.split(" ")[0]).join(", ");
+  const rows = registryRows(x);
+  const none = rows.filter(r => !r.work && !r.isDone);
+  const left = rows.filter(r => r.isUnseen && !r.isNew);
+  const t = [x.isStrict && none.length && `Без фото: ${names(none)}.`, left.length && `Без отметки: ${names(left)}.`];
+  return t.some(Boolean) && el("div", { className: "s" }, t.filter(Boolean).join(" "));
+}
+
+/** Вместо списка класса: открытая работа или «Работы закончились». null — обычный список. */
+function registryScreen(L) {
+  const viewing = viewerNow();
+  if (viewing && viewing.x.id === "registry") {
+    return viewerPanel(viewing);
+  }
+  const all = state.photosForAll;
+  const part = all && all.key === registryKey(L) && !state.busy ? registryPart(L) : null;
+  if (part && part.isStrict) {
+    return photosForAllCard(part, all.g);
+  }
+  const x = state.checkDone === registryKey(L) && !state.busy ? registryPart(L) : null;
+  const send = x ? registryRows(x).filter(r => r.isNew) : [];
+  return send.length ? checkDoneCard(x, send) : null;
+}
 
 // ===== src/page/homework/check-deals.js =====
 /**
@@ -13913,9 +15164,9 @@ const HELP_TOPICS = [
     lines: [
       "Нажми цифру в строке ученика, и отметка сразу уйдёт в МЭШ. Нажми её ещё раз, и она уберётся.",
       "**Н** ставится и снимается так же. Н контуром — по уважительной причине. Перед тем как её убрать, я переспрошу: вернуть можно будет только обычную.",
-      "Если отметки на уроке уже есть, открывается их вид работы. Если нет, сначала выбери в строке **За что?**. Для Н выбирать не нужно. Плюс рядом со столбцами добавит другой. Столбцы подписаны коротко, как в МЭШ: ЦДЗ, ВП. Наведи мышку, и увидишь полное название.",
+      "Если отметки на уроке уже есть, открывается их вид работы. Если нет, сначала выбери в строке **За что?**. Можно и наоборот: нажать отметку, потом вид, и она встанет. Для Н выбирать не нужно. Плюс рядом со столбцами добавит другой. Столбцы подписаны коротко, как в МЭШ: ЦДЗ, ВП. Наведи мышку, и увидишь полное название.",
       "Две одинаковые за одну работу: держи стоящую отметку, пока кнопка не зальётся.",
-      "Одинаковая всему классу: цифра над списком, в строке **всем**. Сначала покажу список, поставлю после подтверждения.",
+      "Одинаковая всему классу: цифра или Н над списком, в строке **всем**. Сначала покажу список, поставлю после подтверждения.",
       "Нижняя строка говорит, что получилось. Там же **Отменить** для последнего действия.",
       "Таблица МЭШ показывает новые отметки сама, через пару секунд после последнего нажатия, и может коротко мигнуть. Не показала: нажми **↻** внизу.",
       "Поставила или убрала что-то прямо в МЭШ: я увижу это сама через пару секунд. Поправила с телефона — когда вернёшься на вкладку.",
@@ -14002,6 +15253,21 @@ const HELP_TOPICS = [
       "«Без теста»: работу прислал, а тест не проходил. ×2 рядом с баллами: проходил тест дважды. Наведи мышку, и увидишь все попытки. Какую считать, выбери в настройках.",
       "Стоит НВ, а ученик потом сделал: он появится в «Делах» с пометкой «досдал». Заменить решаешь ты, кнопка **Заменить НВ** подготовит отметки.",
       "«Настройки» → **ЦДЗ**: проценты на 5, 4 и 3, что ставить вместо 2 и тем, кто не сделал, и когда ставить автоматически. Автоматически ставлю, только пока открыта вкладка МЭШ, и только за задания к урокам после включения.",
+    ],
+  },
+  {
+    id: "photos",
+    title: "Фото работ с урока",
+    keys: "реестр фотографии самостоятельная тест диктант пометки рисовать галочка ручка ластик надпись прикрепить фотоаппарат",
+    lines: [
+      "Нужно для видов работ с 📷: там МЭШ ждёт фото. В первый раз открой в МЭШ «Реестр фото работ» и любую работу в нём, я запомню, где лежат фото.",
+      "Выбери вид работы с 📷, и у каждой фамилии появится фотоаппарат. Зелёный — проверено, синий — ждёт тебя, оранжевый — фото нет.",
+      "Нажми на оранжевый и выбери фото на компьютере: JPG или PNG, до 10 на ученика. Пока фото нет, 5 4 3 2 серые. Н ставится всегда.",
+      "**Проверить работы подряд** внизу открывает работу крупно. Выбери над фото галочку, крестик или фразу и щёлкай по заданиям. Есть ручка, своя надпись, ластик и отмена.",
+      "Нажала отметку — открылась следующая работа. Клавиши те же, что на проверке ДЗ.",
+      "В конце **Поставить**: фото с пометками уйдут в реестр, отметки в журнал. До этого в МЭШ ничего не меняется, а незаконченное сохранится.",
+      "Отметка из списка уходит сразу. **Добавить фото** под отметками — ещё лист той же работы.",
+      "Если урок уже закрыт в МЭШ, фото можно только смотреть. Вернуть оригинал или удалить фото можно в самом реестре.",
     ],
   },
   {
@@ -14208,7 +15474,9 @@ function currentHelpTopic() {
         ? "homework"
         : L && isCheckOpen(L) && checkParts(L)
           ? "check"
-          : "marks";
+          : L && registryPart(L) && (registryPart(L).isStrict || state.viewer)
+            ? "photos"
+            : "marks";
   }
   if (state.tab === "set") {
     const topics = { lessons: "marks", quarter: "quarter", homework: "homework", digital: "check", trouble: "trouble" };
@@ -18024,6 +19292,16 @@ em.live {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.cols.ask.hot {
+  border-radius: 14px;
+  background: #fff3e6;
+  box-shadow:
+    0 0 0 5px #fff3e6,
+    0 0 0 6.5px #ea8a2f;
+}
+.cols.ask.hot > span {
+  color: #9a3412;
+}
 .cols.ask .plus {
   flex: none;
 }
@@ -18476,7 +19754,7 @@ input[type="checkbox"] {
 }
 .sw button {
   display: inline-flex;
-  flex: 1 1 auto;
+  flex: 1 1 0; /* ширина не зависит от надписи, иначе кнопки ездят при переключении и листании */
   align-items: center;
   justify-content: center;
   gap: 5px;
@@ -18679,6 +19957,8 @@ input[type="checkbox"] {
 .step .day {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 96px; /* под «пт, 18 дек»: стрелки стоят на месте, какой день ни открой */
   gap: 3px;
   padding: 7px 6px;
 }
@@ -18934,6 +20214,128 @@ input[type="checkbox"] {
   flex: none;
   max-width: 92px;
   white-space: normal;
+}
+
+.regbar {
+  display: grid;
+  gap: 6px;
+}
+.st .cam {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: auto;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.st .cam.ok {
+  --icon: #14532d;
+  background: #e3f4e9;
+  border: 1.5px solid #15803d;
+  color: #14532d;
+}
+.st .cam.wait {
+  --icon: #1e3a8a;
+  background: #e8eefd;
+  border: 1.5px solid #1d4ed8;
+  color: #1e3a8a;
+}
+.st .cam.new {
+  border-style: dashed;
+  border-color: #1d4ed8;
+}
+.st .cam.no {
+  --icon: #9a3412;
+  background: #fff3e6;
+  border: 1.5px solid #ea8a2f;
+  color: #9a3412;
+}
+.inktools {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+.big .inktools {
+  background: #16203a;
+}
+.inktools button,
+.inktools select {
+  --icon: #1e3a8a;
+  min-width: 38px;
+  height: 36px;
+  padding: 0 9px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e2a44;
+  background: #fff;
+  border: 1.5px solid #cbd3e1;
+  border-radius: 8px;
+}
+.inktools select {
+  max-width: 150px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.inktools .sel {
+  background: #dbe6fe;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 2px #7ea2f5;
+}
+.inktools .inkdot {
+  position: relative;
+  min-width: 30px;
+  padding: 0;
+}
+.inktools .inkdot::before {
+  content: "";
+  position: absolute;
+  inset: 8px 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.inkout {
+  position: relative;
+  flex: none;
+}
+.inkout.draw {
+  cursor: crosshair;
+  touch-action: none;
+}
+.inksheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.inksheet img,
+.inksheet .ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.inksheet .ink {
+  pointer-events: none;
+}
+.inksheet .inktext {
+  position: absolute;
+  width: 230px;
+  margin-top: -18px;
+  transform-origin: 0 18px;
+  font-size: 16px;
+  color: #1e2a44;
+  background: #fff;
+  border: 2px solid #1d4ed8;
 }
 `;
 
@@ -20111,7 +21513,7 @@ function dayCard() {
   return el(
     "div",
     { className: "set" },
-    own.length > 0 && el("b", { className: "h2" }, heads.filter(Boolean).join(" · ")),
+    own.length > 0 && subs.length + given.length > 0 && el("b", { className: "h2" }, heads.filter(Boolean).join(" · ")),
     own.map(([, node]) => node),
     subs.length > 0 && el("b", { className: "h2 subh" }, `Замены: ${subs.length}`),
     subs.map(row),
@@ -21316,14 +22718,18 @@ function settingsCard() {
  */
 
 // «Журавлева Е.» и «Журавлёва С.» различимы, а «Журавлев…» — нет: если не влезает, сокращаем имя, не фамилию
-// Имена в списке — все в одном виде: либо у всех полностью, либо у всех «Фамилия И.». Полностью — только если совпали и фамилия, и буква
+// Имена в списке — все в одном виде: либо у всех полностью, либо у всех «Фамилия И.». Полностью — только если совпали и фамилия, и буква.
+// Исключение — строка с лишним значком (точка, другой столбец): если имя в ней не влезло, сокращаем только её
 const shortName = n => {
   const [f, ...im] = n.split(/\s+/);
   return im.length ? f + " " + im.map(x => x[0] + ".").join("") : f;
 };
 
+const nameRoom = extra =>
+  15 + Math.floor((panelWidth() - PANEL_WIDTH) / 7.8) - (extra ? 1 + Math.min(extra, 3) * 2 : 0);
+
 function nameFormatter(names, extra) {
-  const room = 15 + Math.floor((panelWidth() - PANEL_WIDTH) / 7.8) - (extra ? 1 + Math.min(extra, 3) * 2 : 0);
+  const room = nameRoom(extra);
   if (names.every(n => n.length <= room)) {
     return n => n;
   }
@@ -21366,10 +22772,11 @@ function formColumns(L, q, mk, isTight) {
     ids.push(q.form);
   }
   if (!ids.length) {
+    const wanted = wantedMark(L);
     return el(
       "div",
-      { className: "cols ask", role: "group", "aria-label": "Столбцы урока" },
-      el("span", {}, isLessonLoaded(L.id) ? "За что?" : "Смотрю, что уже стоит…"),
+      { className: "cols ask" + (wanted ? " hot" : ""), role: "group", "aria-label": "Столбцы урока" },
+      el("span", {}, isLessonLoaded(L.id) ? (wanted ? `За что ${wanted.g}?` : "За что?") : "Смотрю, что уже стоит…"),
       isLessonLoaded(L.id) && [
         suggestedForms(L, q.forms)
           .slice(0, isTight ? 1 : undefined)
@@ -22475,6 +23882,7 @@ const buildReport = () => {
       homework_addresses: [...homeworkAddresses],
       works: { ...worksNotes, place: settings.get().filePlace || null, tries: fileTries },
       digital: digitalNotes,
+      photo_registry: { ...registryNotes, ...registryAccess() },
       word_marks: settings.get().wordMarks || null,
       site_marks_requests: [...siteMarksRequests.values()].slice(0, 8),
       hw_hours: settings.get().hwHours || null, // когда МЭШ ещё давал и уже не давал менять ДЗ на завтра
@@ -22843,7 +24251,7 @@ function planCard(p, blocked) {
           el(
             "span",
             {},
-            `${p.lines.some(l => !l.all) ? "Остальным" : "Всем"}, кто на уроке: ${p.lines.filter(l => l.all).length}`,
+            `${p.lines.some(l => !l.all) ? "Остальным" : "Всем"}, ${p.all === "Н" ? "у кого нет Н" : "кто на уроке"}: ${p.lines.filter(l => l.all).length}`,
           ),
           el("span", { className: "g" }, (p.point ? "•" : "") + p.all),
         ),
@@ -22855,7 +24263,12 @@ function planCard(p, blocked) {
             .map(l => l.cands[0].name)
             .join(", "),
         ),
-        p.away.length > 0 && el("div", { className: "s" }, "Нет на уроке, пропускаю: " + p.away.join(", ")),
+        p.away.length > 0 &&
+          el(
+            "div",
+            { className: "s" },
+            (p.all === "Н" ? "Н уже стоит: " : "Нет на уроке, пропускаю: ") + p.away.join(", "),
+          ),
         p.have.length > 0 && el("div", { className: "s" }, `Уже стоит ${p.all}, пропускаю: ` + p.have.join(", ")),
       ),
     p.many &&
@@ -23018,7 +24431,10 @@ function modeAction(L) {
   if (state.pointMode) {
     return pointDayButton(L);
   }
-  return state.postponeMode && count > 0 && !isFutureDay() ? sendPostponedButton(L, count) : null;
+  if (state.postponeMode) {
+    return count > 0 && !isFutureDay() ? sendPostponedButton(L, count) : null;
+  }
+  return sendPhotosButton(L);
 }
 
 /**
@@ -23114,6 +24530,8 @@ function markButton(L, s, g, here) {
   const kept =
     g === "Н" || !qf ? 0 : postponedFor(L).filter(x => x.sid === s.id && x.grade === g && x.form === qf.name).length;
   const w = pendingClicks.has(`${L.id}|${s.id}|${g}`);
+  const wanted = wantedMark(L);
+  const isAsked = !!wanted && wanted.sid === s.id && wanted.g === g;
   const up = g === "Н" && isExcusedAbsence(ab);
   return el(
     "button",
@@ -23122,26 +24540,28 @@ function markButton(L, s, g, here) {
         (n ? "sel" : "") +
         (g === "Н" ? " ab" : "") +
         (up ? " up" : "") +
-        (kept ? " kept" : "") +
+        (kept || isAsked ? " kept" : "") +
         (dotted ? " dot" : "") +
         (said ? " noted" : "") +
         (w ? " wait" : ""),
       "aria-pressed": String(!!n),
       title:
         (said ? `Комментарий: ${said}\n` : "") +
-        (!kn
-          ? "Ещё не загружено из МЭШ"
-          : w
-            ? "Сохраняю…"
-            : up
-              ? EXCUSED_WARNING
-              : kept
-                ? n
-                  ? "В МЭШ стоит, и ещё одна такая же отложена"
-                  : "Отложена, в МЭШ её нет"
-                : n
-                  ? "Стоит. Нажми, чтобы убрать, или держи, пока кнопка не зальётся: поставлю ещё одну такую же"
-                  : "Нажми, чтобы поставить"),
+        (isAsked
+          ? "Ждёт: выбери над списком, за что отметка"
+          : !kn
+            ? "Ещё не загружено из МЭШ"
+            : w
+              ? "Сохраняю…"
+              : up
+                ? EXCUSED_WARNING
+                : kept
+                  ? n
+                    ? "В МЭШ стоит, и ещё одна такая же отложена"
+                    : "Отложена, в МЭШ её нет"
+                  : n
+                    ? "Стоит. Нажми, чтобы убрать, или держи, пока кнопка не зальётся: поставлю ещё одну такую же"
+                    : "Нажми, чтобы поставить"),
       "aria-label": `${s.name}: ${g}`,
       disabled: !kn || state.busy || state.loading || (isFutureDay() && !(state.postponeMode && g !== "Н")),
       onclick: e => e.currentTarget.dataset.held || toggleMark(s, g),
@@ -23161,7 +24581,7 @@ function markButton(L, s, g, here) {
 }
 
 /** Строка ученика. */
-function pupilRow(L, s, no, name) {
+function pupilRow(L, s, no, name, photos, photoRow) {
   const q = state.lessonSetup && state.lessonSetup.lid === L.id ? state.lessonSetup : null;
   const mk = state.marks[L.id] || {};
   const ab = (absences[L.id] || {})[s.id];
@@ -23235,7 +24655,14 @@ function pupilRow(L, s, no, name) {
             },
             mn ? `${cn}/${mn}` : String(cn),
           ),
-    closing ? closingButtons(closing) : [5, 4, 3, 2, "Н"].map(g => markButton(L, s, g, ms)),
+    !closing && photoRow && photoBadge(photos, photoRow),
+    closing
+      ? closingButtons(closing)
+      : [5, 4, 3, 2, "Н"].map(g =>
+          g !== "Н" && photoRow && (photos.isStrict || (photoRow.work && !photoRow.isDone))
+            ? registryMarkButton(photos, photoRow, g)
+            : markButton(L, s, g, ms),
+        ),
   );
   return [row, commentRow(L, s), movedLine(s, moved)];
 }
@@ -23292,6 +24719,12 @@ function lessonTab(L) {
     const parts = checkParts(L);
     return [parts ? checkScreen(L, parts) : nothingToCheck(L)];
   }
+  const photoScreen = registryScreen(L);
+  if (photoScreen) {
+    return [photoScreen];
+  }
+  const photos = state.pointMode || state.postponeMode ? null : registryPart(L);
+  const photoRows = photos ? new Map(registryRows(photos).map(r => [r.pupil.id, r])) : null;
   const kn = isLessonLoaded(L.id);
   const going = state.loading || readingNow.get(L.id) > 0;
   if (!kn && !going) {
@@ -23340,21 +24773,36 @@ function lessonTab(L) {
           },
           "Тема для кнопок",
         ),
-      photoWarning(qf) && el("div", { className: "msg warn" }, photoWarning(qf)),
+      registryBar(L, qf),
       el(
         "div",
         { className: "st all" },
         modeButtons(L),
         el("span", {}),
-        [5, 4, 3, 2].map(g =>
+        el("i", { className: "noh" }, "всем"),
+        [5, 4, 3, 2, "Н"].map(g =>
           el(
             "button",
             {
               "aria-label": `Всем: ${g}`,
-              title: `Подготовить ${g} всем, у кого нет Н. Отправится после подтверждения`,
+              title:
+                g === "Н"
+                  ? "Подготовить Н всем, у кого её нет. Отправится после подтверждения"
+                  : `Подготовить ${g} всем, у кого нет Н. Отправится после подтверждения`,
               disabled:
-                !kn || state.busy || state.loading || (isFutureDay() && !state.postponeMode) || pendingClicks.size > 0,
+                !kn ||
+                state.busy ||
+                state.loading ||
+                (isFutureDay() && !(state.postponeMode && g !== "Н")) ||
+                pendingClicks.size > 0,
               onclick: () => {
+                if (g === "Н") {
+                  setCommandText("всем Н");
+                  return onCommandInput(state.commandText, true);
+                }
+                if (photos && photos.isStrict) {
+                  return askPhotosForAll(photos, g);
+                }
                 setCommandText(`${state.postponeMode ? "отложи " : ""}всем ${state.pointMode ? "точка " : ""}${g}`);
                 onCommandInput(state.commandText, true);
               },
@@ -23362,7 +24810,6 @@ function lessonTab(L) {
             String(g),
           ),
         ),
-        el("i", { className: "noh" }, "всем"), // под этим местом столбец Н, всем сразу её не ставят
       ),
     ),
   );
@@ -23370,19 +24817,23 @@ function lessonTab(L) {
   const oth = s =>
     (mk[s.id] || []).filter(m => !m.until && !(m.form === (q && q.form) && /^[2-5]$/.test(m.v))).length +
     pointsOf(L, s.id).length * 2;
-  const nm = nameFormatter(
-    ros.map(s => s.name),
-    Math.max(0, ...ros.map(oth)),
-  );
+  const names = ros.map(s => s.name);
+  const nm = nameFormatter(names, photos ? 3 : 0);
+  const tight = nameFormatter([...names, "x".repeat(99)], 3); // всегда «Фамилия И.»
+  const nameIn = s => {
+    const extra = Math.min(3, oth(s) + (photos ? 3 : 0));
+    return nm(s.name).length > nameRoom(extra) ? tight(s.name) : nm(s.name);
+  };
   kids.push(
     el(
       "div",
       {},
       state.students[L.groupId]
-        ? ros.map((s, no) => pupilRow(L, s, no, nm(s.name)))
+        ? ros.map((s, no) => pupilRow(L, s, no, nameIn(s), photos, photoRows && photoRows.get(s.id)))
         : el("div", { className: "s" }, "Загружаю список класса…"),
     ),
   );
+  photos && kids.push(photosInRowButton(photos));
   return kids;
 }
 
